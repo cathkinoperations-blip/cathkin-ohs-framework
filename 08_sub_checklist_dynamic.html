@@ -168,6 +168,15 @@
             min-height: 42px;
         }
 
+        textarea.item-note-area {
+            min-height: 68px;
+            padding: 8px 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            line-height: 1.35;
+            resize: vertical;
+        }
+
         .ppe-container {
             grid-column: 1 / -1;
             display: flex;
@@ -211,6 +220,7 @@
         /* Desktop Table Styles */
         table {
             width: 100%;
+            table-layout: fixed;
             border-collapse: collapse;
             font-size: 0.95rem;
             margin-bottom: 10px;
@@ -271,8 +281,8 @@
 
         .status-toggle span {
             display: block;
-            padding: 8px 12px;
-            font-size: 0.85rem;
+            padding: 8px 10px;
+            font-size: 0.82rem;
             font-weight: 600;
             border-radius: 4px;
             transition: all 0.15s;
@@ -372,7 +382,7 @@
         @media (max-width: 768px) {
             body {
                 padding: 10px;
-                padding-bottom: 90px; /* Space for sticky submit button */
+                padding-bottom: 90px;
             }
 
             .card {
@@ -384,12 +394,10 @@
                 font-size: 1.25rem;
             }
 
-            /* Prevent iOS zoom on focus */
             input, select, textarea {
                 font-size: 16px !important;
             }
 
-            /* Full-width Mode Selector */
             .mode-selector {
                 width: 100%;
             }
@@ -399,7 +407,6 @@
                 font-size: 0.85rem;
             }
 
-            /* Stack Metadata Inputs */
             .meta-grid {
                 grid-template-columns: 1fr;
                 gap: 12px;
@@ -411,7 +418,6 @@
                 font-size: 0.85rem;
             }
 
-            /* Transform Checklist & Defect Tables into Stacked Mobile Cards */
             table.responsive-table thead {
                 display: none;
             }
@@ -439,7 +445,6 @@
                 text-align: left;
             }
 
-            /* Inline metadata row styling inside mobile card */
             table.responsive-table td[data-label="Component"] {
                 font-size: 1.05rem;
                 border-bottom: 1px solid #f1f5f9;
@@ -468,7 +473,6 @@
                 font-size: 0.8rem;
             }
 
-            /* Full-width easy-tap Status Toggle */
             .status-toggle {
                 width: 100%;
                 margin: 4px 0;
@@ -479,7 +483,6 @@
                 font-size: 0.9rem;
             }
 
-            /* Defect Table Labels on Mobile */
             table.defect-table td::before {
                 content: attr(data-label);
                 display: block;
@@ -490,7 +493,6 @@
                 margin-bottom: 4px;
             }
 
-            /* Full-width form & upload buttons */
             .dynamic-form-grid input,
             .dynamic-form-grid select,
             .dynamic-form-grid button,
@@ -502,7 +504,6 @@
                 flex: 1 1 100%;
             }
 
-            /* Sticky Mobile Submit Footer */
             .action-footer {
                 position: fixed;
                 bottom: 0;
@@ -618,12 +619,12 @@
         <table class="responsive-table">
             <thead>
                 <tr>
-                    <th style="width: 20%;">Component</th>
-                    <th style="width: 30%;">Action Required / Check Details</th>
-                    <th style="width: 12%;">Frequency</th>
+                    <th style="width: 19%;">Component</th>
+                    <th style="width: 27%;">Action Required / Check Details</th>
+                    <th style="width: 11%;">Frequency</th>
                     <th style="width: 8%;">Risk</th>
-                    <th style="width: 18%;">Status</th>
-                    <th style="width: 12%;">Notes / Defects</th>
+                    <th style="width: 17%;">Status</th>
+                    <th style="width: 18%;">Notes / Defects</th>
                 </tr>
             </thead>
             <tbody id="checklist-tbody">
@@ -771,7 +772,7 @@
                             <label class="status-na"><input type="radio" name="status-${item.id}" value="NA"><span>N/A</span></label>
                         </div>
                     </td>
-                    <td data-label="Notes"><input type="text" class="item-note" placeholder="Add note or defect..."></td>
+                    <td data-label="Notes"><textarea class="item-note item-note-area" rows="2" placeholder="Add note or defect..."></textarea></td>
                 </tr>
             `;
         });
