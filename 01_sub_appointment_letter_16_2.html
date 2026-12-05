@@ -1,132 +1,689 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Section 16(2) Legal Appointment | Cathkin Estates HOA</title>
-    <style>
-        body { 
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
-            line-height: 1.65; 
-            color: #2d3748; 
-            max-width: 950px; 
-            margin: 30px auto; 
-            padding: 30px; 
-            background-color: #ffffff; 
-            border: 1px solid #cbd5e0; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        }
-        .header { border-bottom: 3px solid #1a365d; padding-bottom: 12px; margin-bottom: 20px; }
-        .header h1 { font-size: 18pt; color: #1a365d; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; }
-        .header .subtitle { font-size: 11pt; color: #4a5568; margin-top: 4px; font-weight: bold; }
-        
-        h2 { font-size: 12.5pt; color: #1a365d; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-top: 22px; margin-bottom: 10px; text-transform: uppercase; }
-        p, li { font-size: 11pt; text-align: justify; margin-bottom: 10px; }
-        ul { margin-top: 6px; padding-left: 24px; }
-        li { margin-bottom: 6px; }
-        
-        .appointment-box { background-color: #f7fafc; border: 1px solid #e2e8f0; padding: 18px; margin: 18px 0; border-radius: 4px; font-size: 11pt; line-height: 1.8; }
-        
-        /* Editable Input Boxes Style */
-        .editable-input {
-            border: 1px dashed #a0aec0;
-            background-color: #ffffff;
-            color: #1a365d;
-            font-weight: bold;
-            font-family: inherit;
-            font-size: 10.5pt;
-            padding: 2px 8px;
-            border-radius: 4px;
-            display: inline-block;
-            margin: 0 2px;
-            outline: none;
-            transition: border-color 0.2s, background-color 0.2s;
-        }
-        .editable-input:focus {
-            border-color: #3182ce;
-            background-color: #ebf8ff;
-            border-style: solid;
-        }
-        
-        .signature-table { width: 100%; margin-top: 30px; border-collapse: collapse; page-break-inside: avoid; }
-        .signature-table td { width: 50%; vertical-align: top; padding: 12px; font-size: 10.5pt; }
-        .sig-line { border-bottom: 1px solid #2d3748; margin-top: 40px; margin-bottom: 6px; width: 85%; }
-        
-        .nav-link { display: inline-block; margin-bottom: 15px; color: #3182ce; text-decoration: none; font-weight: bold; font-size: 10pt; }
-        .nav-link:hover { text-decoration: underline; }
-        
-        .btn-print { background-color: #1a365d; color: white; padding: 9px 18px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; float: right; font-size: 9.5pt; }
-        .btn-print:hover { background-color: #2b6cb0; }
-        
-        @media print { 
-            .btn-print, .nav-link { display: none; } 
-            body { border: none; margin: 0; padding: 0; box-shadow: none; max-width: 100%; } 
-            .editable-input { border: none; border-bottom: 1px solid #a0aec0; background: transparent; padding: 0; border-radius: 0; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 16(2) Appointment Letter — Cathkin Park Estate</title>
+<!-- Signature Pad Library (Lightweight, Zero-Dependency) -->
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 14mm 16mm 14mm 16mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.42;
+    color: #1a1a1a;
+    background: #f0f2f5;
+    padding: 16px;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #fff;
+    padding: 14mm 16mm;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Header Table */
+  .header-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1.5pt solid #1B365D;
+    margin-bottom: 10pt;
+  }
+
+  .header-table td {
+    border: 0.75pt solid #1B365D;
+    padding: 4pt 7pt;
+    vertical-align: middle;
+    font-size: 8.5pt;
+  }
+
+  .header-brand {
+    background-color: #1B365D;
+    color: #fff;
+    font-weight: bold;
+    font-size: 11pt;
+    letter-spacing: 0.4pt;
+    padding: 6pt 8pt;
+  }
+
+  .header-sub {
+    background-color: #2c4f82;
+    color: #e8eef5;
+    font-size: 8pt;
+    padding: 3pt 8pt;
+  }
+
+  .header-label {
+    font-weight: bold;
+    color: #1B365D;
+    background-color: #eef2f7;
+    width: 22%;
+  }
+
+  .header-val {
+    width: 28%;
+  }
+
+  /* Document Title Banner */
+  .doc-title-bar {
+    background-color: #1B365D;
+    color: #fff;
+    text-align: center;
+    padding: 6pt 10pt;
+    font-size: 10.5pt;
+    font-weight: bold;
+    letter-spacing: 0.5pt;
+    text-transform: uppercase;
+    margin-bottom: 8pt;
+    border-radius: 2pt;
+  }
+
+  /* Appointment Details Grid */
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 9pt;
+  }
+
+  .meta-table td {
+    border: 0.75pt solid #b0bec5;
+    padding: 4.5pt 7pt;
+    font-size: 9pt;
+  }
+
+  .meta-label {
+    font-weight: bold;
+    background-color: #eef2f7;
+    color: #1B365D;
+    width: 28%;
+  }
+
+  .meta-input {
+    width: 72%;
+  }
+
+  .fill-field {
+    display: inline-block;
+    min-width: 140pt;
+    border-bottom: 1pt solid #1B365D;
+    padding: 1pt 4pt;
+    color: #1B365D;
+    font-weight: bold;
+    background-color: #f8fafc;
+    outline: none;
+  }
+
+  .fill-field:focus {
+    background-color: #eef6ff;
+  }
+
+  .fill-field[contenteditable="false"] {
+    background-color: transparent;
+    border-bottom: 1pt solid #555;
+    color: #000;
+  }
+
+  /* Section Headings */
+  .sec-heading {
+    font-size: 9.5pt;
+    font-weight: bold;
+    color: #1B365D;
+    border-bottom: 1.2pt solid #1B365D;
+    padding-bottom: 2pt;
+    margin: 7pt 0 5pt 0;
+    text-transform: uppercase;
+    letter-spacing: 0.3pt;
+  }
+
+  p {
+    margin-bottom: 6pt;
+    text-align: justify;
+  }
+
+  /* Responsibilities List */
+  .duties-list {
+    margin: 4pt 0 7pt 14pt;
+  }
+
+  .duties-list li {
+    margin-bottom: 3.5pt;
+    padding-left: 2pt;
+  }
+
+  .duties-list li strong {
+    color: #1B365D;
+  }
+
+  /* Statutory Note Box */
+  .stat-box {
+    background-color: #f4f7fb;
+    border-left: 3pt solid #1B365D;
+    border-top: 0.5pt solid #c5d1e0;
+    border-right: 0.5pt solid #c5d1e0;
+    border-bottom: 0.5pt solid #c5d1e0;
+    padding: 5pt 8pt;
+    font-size: 8.5pt;
+    margin: 6pt 0 8pt 0;
+    color: #222;
+  }
+
+  /* Sign-off Block */
+  .signoff-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6pt;
+  }
+
+  .signoff-grid td {
+    width: 50%;
+    border: 0.75pt solid #1B365D;
+    padding: 6pt 8pt;
+    vertical-align: top;
+  }
+
+  .signoff-header {
+    background-color: #1B365D;
+    color: #fff;
+    font-weight: bold;
+    font-size: 8.5pt;
+    padding: 3.5pt 8pt;
+    text-transform: uppercase;
+  }
+
+  /* Interactive Signature Pad Styling */
+  .sig-pad-wrapper {
+    position: relative;
+    width: 100%;
+    height: 46pt;
+    border: 1pt dashed #90a4ae;
+    background-color: #fafcfe;
+    margin-bottom: 4pt;
+    border-radius: 2pt;
+  }
+
+  .sig-pad-wrapper.locked {
+    border: none;
+    border-bottom: 0.75pt solid #333;
+    background-color: transparent;
+  }
+
+  .sig-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .sig-clear-btn {
+    position: absolute;
+    top: 2pt;
+    right: 2pt;
+    font-size: 7pt;
+    padding: 1pt 5pt;
+    background: #eceff1;
+    border: 0.5pt solid #b0bec5;
+    color: #37474f;
+    cursor: pointer;
+    border-radius: 2pt;
+  }
+
+  .sig-clear-btn:hover {
+    background: #cfd8dc;
+  }
+
+  .sig-field {
+    font-size: 8.5pt;
+    margin-bottom: 3.5pt;
+    display: flex;
+    align-items: baseline;
+    gap: 4pt;
+  }
+
+  .sig-field span.lbl {
+    font-weight: bold;
+    color: #333;
+    white-space: nowrap;
+  }
+
+  .sig-field span.line {
+    flex: 1;
+    border-bottom: 0.75pt solid #555;
+    min-height: 11pt;
+    padding: 0 3pt;
+    color: #1B365D;
+    font-weight: bold;
+    background-color: #f8fafc;
+    outline: none;
+  }
+
+  .sig-field span.line:focus {
+    background-color: #eef6ff;
+  }
+
+  .sig-field span.line[contenteditable="false"] {
+    background-color: transparent;
+    color: #000;
+  }
+
+  /* Footer */
+  .doc-footer {
+    border-top: 1pt solid #1B365D;
+    padding-top: 4pt;
+    margin-top: 8pt;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    color: #555;
+  }
+
+  /* Action Bar (Screen Only) */
+  .action-bar {
+    width: 210mm;
+    margin: 0 auto 14px auto;
+    background: #1B365D;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .action-bar-info {
+    font-size: 9pt;
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 7px 14px;
+    font-size: 9pt;
+    font-weight: bold;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-save {
+    background: #2e7d32;
+    color: #fff;
+  }
+
+  .btn-save:hover:not(:disabled) {
+    background: #1b5e20;
+  }
+
+  .btn-save:disabled {
+    background: #66bb6a;
+    cursor: not-allowed;
+    opacity: 0.85;
+  }
+
+  .btn-print {
+    background: #fff;
+    color: #1B365D;
+  }
+
+  .btn-print:hover {
+    background: #e8eef5;
+  }
+
+  .status-banner {
+    width: 210mm;
+    margin: 0 auto 12px auto;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 9pt;
+    font-weight: bold;
+    display: none;
+  }
+
+  .status-banner.success {
+    display: block;
+    background: #e8f5e9;
+    border: 1px solid #2e7d32;
+    color: #1b5e20;
+  }
+
+  .status-banner.error {
+    display: block;
+    background: #ffebee;
+    border: 1px solid #c62828;
+    color: #b71c1c;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+    }
+    .page {
+      width: 100%;
+      min-height: auto;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+    .action-bar,
+    .status-banner,
+    .sig-clear-btn {
+      display: none !important;
+    }
+    .fill-field,
+    .sig-field span.line {
+      background-color: transparent !important;
+    }
+    .sig-pad-wrapper {
+      border: none;
+      border-bottom: 0.75pt solid #333;
+      background-color: transparent;
+    }
+  }
+</style>
 </head>
 <body>
-    <button class="btn-print" onclick="window.print()">🖨️ Print Legal Appointment</button>
-    <a href="01_ohs_policy_governance.html" class="nav-link">&larr; Back to Module 01</a>
-    
-    <div class="header">
-        <h1>CATHKIN ESTATES HOA – SECTION 16(2) APPOINTMENT</h1>
-        <div class="subtitle">Assignment of Duties in terms of Section 16(2) of the Occupational Health & Safety Act (Act 85 of 1993)</div>
-    </div>
 
-    <div class="appointment-box">
-        I, <span contenteditable="true" class="editable-input" style="min-width: 220px;">[ CEO / Board Chairperson / Delegate ]</span>, in my capacity as the person in overall control of <strong>Cathkin Estates Homeowners Association (HOA)</strong>, hereby appoint <span contenteditable="true" class="editable-input" style="min-width: 200px;">[ Appointee Name ]</span>, in the position of <span contenteditable="true" class="editable-input" style="min-width: 180px;">[ Estate Manager / Operations Manager ]</span>, as a person assigned with duties in terms of <strong>Section 16(2) of the Occupational Health and Safety Act, 85 of 1993</strong>, with effect from <span contenteditable="true" class="editable-input" style="min-width: 140px;">[ Effective Date ]</span>.
-        <br><br>
-        This appointment applies to <strong>Cathkin Estates (All common areas, operations, maintenance facilities, water infrastructure, road networks, and administrative grounds)</strong> and remains in force until withdrawn in writing, amended, or replaced by a further written appointment.
-    </div>
+<!-- Screen-Only Action Bar -->
+<div class="action-bar" id="actionBar">
+  <div class="action-bar-info">
+    <strong>Digital Appointment Mode:</strong> Complete all highlighted fields and draw signatures below.
+  </div>
+  <div class="action-buttons">
+    <button type="button" class="btn btn-print" onclick="window.print()">Print / Save PDF</button>
+    <button type="button" class="btn btn-save" id="saveBtn" onclick="submitAppointment()">Save &amp; Finalize</button>
+  </div>
+</div>
 
-    <h2>1. Scope of Appointment</h2>
-    <p>The appointee is assigned responsibility, subject to the control and directions of the Chief Executive Officer / Employer, to assist in ensuring that the employer’s duties under the Occupational Health and Safety Act and its applicable regulations are properly discharged within the area of responsibility stated above.</p>
+<!-- Status Feedback Banner -->
+<div class="status-banner" id="statusBanner"></div>
 
-    <h2>2. Duties and Responsibilities</h2>
-    <p>The appointee shall perform the following statutory functions within their area of responsibility:</p>
-    <ul>
-        <li>Take reasonable steps to ensure that the workplace, systems of work, plant, machinery, equipment, and activities within the area of responsibility are safe and without risk to health, as far as is reasonably practicable.</li>
-        <li>Ensure that hazards are identified, risks are assessed, and appropriate control measures are implemented, monitored, and reviewed.</li>
-        <li>Ensure that employees, contractors, and other relevant persons receive appropriate health and safety information, instruction, training, and supervision.</li>
-        <li>Ensure that incidents, near misses, unsafe acts, and unsafe conditions are reported, investigated, and addressed within a reasonable period.</li>
-        <li>Promote compliance with applicable health and safety policies, procedures, safe work instructions, and statutory requirements.</li>
-        <li>Ensure that health and safety representatives, committees, and responsible persons are supported where applicable.</li>
-        <li>Report material health and safety risks, non-compliance, resource constraints, and corrective actions to the Chief Executive Officer or designated senior management.</li>
-        <li>Keep appropriate records of inspections, meetings, incidents, training, corrective actions, and other health and safety matters within the area of responsibility.</li>
-    </ul>
-
-    <h2>3. Authority and Resources</h2>
-    <p>The appointee is authorized to take reasonable and necessary steps within the area of responsibility to give effect to this appointment, including requiring compliance with health and safety procedures, escalating non-compliance, requesting appropriate resources, and stopping or referring unsafe work where there is an immediate or serious risk to health or safety.</p>
-
-    <h2>4. Reporting</h2>
-    <p>The appointee must report to <span contenteditable="true" class="editable-input" style="min-width: 240px;">[ Executive Committee / Board Chairperson ]</span> on health and safety matters at intervals reasonably required by the employer, and must immediately escalate any serious incident, imminent danger, statutory non-compliance, or material resource constraint.</p>
-
-    <h2>5. Acknowledgment by Appointee</h2>
-    <p>I, <span contenteditable="true" class="editable-input" style="min-width: 200px;">[ Appointee Name ]</span>, confirm that I understand the nature and scope of this appointment, the duties assigned to me, and that I will act subject to the control and directions of the Chief Executive Officer or designated senior management. I further confirm that I will bring to management’s attention any material limitation, lack of authority, lack of competency, lack of information, or lack of resources that may prevent me from properly fulfilling these duties.</p>
-
-    <!-- SIGNATURE SECTION -->
-    <table class="signature-table">
-        <tr>
-            <td>
-                <strong>FOR AND ON BEHALF OF THE EMPLOYER:</strong>
-                <div class="sig-line"></div>
-                Signature
-                <br><br>
-                <strong>Name:</strong> <span contenteditable="true" class="editable-input" style="min-width: 180px;">[ Full Name ]</span><br><br>
-                <strong>Designation:</strong> <span contenteditable="true" class="editable-input" style="min-width: 180px;">[ Title / Position ]</span><br><br>
-                <strong>Date:</strong> <span contenteditable="true" class="editable-input" style="min-width: 140px;">[ Date ]</span>
-            </td>
-            <td>
-                <strong>ACCEPTANCE BY APPOINTEE:</strong>
-                <div class="sig-line"></div>
-                Signature
-                <br><br>
-                <strong>Name:</strong> <span contenteditable="true" class="editable-input" style="min-width: 180px;">[ Full Name ]</span><br><br>
-                <strong>Designation:</strong> <span contenteditable="true" class="editable-input" style="min-width: 180px;">[ Title / Position ]</span><br><br>
-                <strong>Date:</strong> <span contenteditable="true" class="editable-input" style="min-width: 140px;">[ Date ]</span>
-            </td>
-        </tr>
+<div class="page">
+  <div>
+    <!-- Controlled Document Header -->
+    <table class="header-table">
+      <tr>
+        <td colspan="4" class="header-brand">CATHKIN PARK ESTATE (PTY) LTD</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="header-sub">Occupational Health &amp; Safety Management System &mdash; Statutory Appointments Register</td>
+      </tr>
+      <tr>
+        <td class="header-label">Document No.:</td>
+        <td class="header-val">CPE-OHS-APPT-16.2</td>
+        <td class="header-label">Revision / Date:</td>
+        <td class="header-val">Rev 01 &mdash; March 2026</td>
+      </tr>
+      <tr>
+        <td class="header-label">Statutory Ref.:</td>
+        <td class="header-val">OHS Act 85 of 1993, Sec. 16(2)</td>
+        <td class="header-label">Classification:</td>
+        <td class="header-val">Controlled Statutory Record</td>
+      </tr>
     </table>
+
+    <!-- Document Title -->
+    <div class="doc-title-bar">
+      Statutory Appointment: Assistant to Chief Executive Officer &mdash; Section 16(2)
+    </div>
+
+    <!-- Appointment Particulars -->
+    <table class="meta-table">
+      <tr>
+        <td class="meta-label">Appointing Authority (Sec. 16(1)):</td>
+        <td class="meta-input"><span id="appointingAuthority" class="fill-field" contenteditable="true" data-placeholder="Full Name &amp; Title of CEO / Managing Director"></span></td>
+      </tr>
+      <tr>
+        <td class="meta-label">Appointee Name (Sec. 16(2)):</td>
+        <td class="meta-input"><span id="appointeeName" class="fill-field" contenteditable="true" data-placeholder="Full Name of Appointee"></span></td>
+      </tr>
+      <tr>
+        <td class="meta-label">Designation / Position:</td>
+        <td class="meta-input"><span id="appointeePosition" class="fill-field" contenteditable="true" data-placeholder="e.g. Estate Manager / Operations Director"></span></td>
+      </tr>
+      <tr>
+        <td class="meta-label">Area of Responsibility:</td>
+        <td class="meta-input">Cathkin Park Estate &mdash; All Operational Zones, Facilities, Infrastructure &amp; Contractors</td>
+      </tr>
+      <tr>
+        <td class="meta-label">Effective Date of Appointment:</td>
+        <td class="meta-input"><span id="effectiveDate" class="fill-field" contenteditable="true" data-placeholder="DD Month YYYY"></span></td>
+      </tr>
+      <tr>
+        <td class="meta-label">Reporting To:</td>
+        <td class="meta-input"><span id="reportingTo" class="fill-field" contenteditable="true" data-placeholder="Chief Executive Officer (Section 16(1) Appointee)"></span></td>
+      </tr>
+    </table>
+
+    <!-- Section 1: Legal Authority -->
+    <div class="sec-heading">1. Statutory Authority &amp; Delegation</div>
+    <p>
+      In terms of <strong>Section 16(2) of the Occupational Health and Safety Act, 1993 (Act No. 85 of 1993)</strong>, I, the undersigned Chief Executive Officer / Section 16(1) Appointee of <strong>Cathkin Park Estate (Pty) Ltd</strong>, hereby formally appoint you, as identified above, to assist me in the execution of my statutory duties imposed by Section 16(1) of the Act within your designated area of operational control.
+    </p>
+    <p>
+      This appointment is exercised subject to my overall control and directions, and does not relieve me of my overarching statutory accountability as Chief Executive Officer under Section 16(1) of the Act.
+    </p>
+
+    <!-- Section 2: Duties and Responsibilities -->
+    <div class="sec-heading">2. Duties, Powers &amp; Responsibilities</div>
+    <p>
+      Within your scope of authority and operational control at Cathkin Park Estate, you are empowered and required to ensure reasonable compliance with the OHS Act and its Regulations, specifically to:
+    </p>
+    <ol class="duties-list">
+      <li><strong>Compliance Management:</strong> Implement, enforce, and maintain the Estate&rsquo;s Occupational Health and Safety Management System, policies, Safe Work Procedures (SWPs), and statutory registers.</li>
+      <li><strong>Hazard Identification &amp; Risk Assessment (HIRA):</strong> Ensure baseline and issue-based risk assessments are conducted, documented, reviewed, and communicated prior to operational activities.</li>
+      <li><strong>Subordinate Statutory Appointments:</strong> Recommend and oversee mandatory appointments (including Section 16(2) subordinates, Section 17 Health &amp; Safety Representatives, Section 19 Committees, GMR 2(1) Machinery Supervisors, Construction Regulation appointees, First Aiders, and Fire Marshals).</li>
+      <li><strong>Contractor &amp; Visitor Control (Sec. 37(2)):</strong> Enforce Section 37(2) written mandatory agreements, safety file approvals, inductions, and permit-to-work systems for all contractors operating on the Estate.</li>
+      <li><strong>Plant, Machinery &amp; Facilities:</strong> Ensure all machinery, vehicles, electrical installations, pressure equipment, and estate infrastructure are maintained in a safe condition and inspected per statutory schedules.</li>
+      <li><strong>Incident Reporting &amp; Investigation (Sec. 24 &amp; GAR 9):</strong> Ensure all workplace injuries, occupational diseases, and near-misses are promptly reported, recorded, investigated, and where applicable, reported to the Department of Employment and Labour.</li>
+      <li><strong>Training &amp; PPE:</strong> Verify that employees receive job-specific OHS training, competency verification, and appropriate Personal Protective Equipment (PPE) free of charge.</li>
+      <li><strong>Authority to Stop Unsafe Work:</strong> Exercise immediate authority to suspend any activity, plant, or contractor operation that poses an imminent threat to health or safety until corrective action is verified.</li>
+    </ol>
+
+    <!-- Statutory Notice -->
+    <div class="stat-box">
+      <strong>Statutory Reference &mdash; Section 16(2) of Act 85 of 1993:</strong> <em>&ldquo;Without derogating from his responsibility or liability in terms of subsection (1), a chief executive officer may assign any duty contemplated in the said subsection, to any person under his control, which person shall act subject to the control and directions of the chief executive officer.&rdquo;</em> You are required to familiarize yourself thoroughly with the provisions of the OHS Act and its applicable Regulations.
+    </div>
+  </div>
+
+  <!-- Sign-Off & Acceptance Block -->
+  <div>
+    <div class="sec-heading">3. Appointment &amp; Acceptance Sign-Off</div>
+    <table class="signoff-grid">
+      <tr>
+        <td class="signoff-header">Part A: Employer Appointment (Section 16(1))</td>
+        <td class="signoff-header">Part B: Appointee Acceptance (Section 16(2))</td>
+      </tr>
+      <tr>
+        <td>
+          <p style="font-size:8pt; margin-bottom:5pt;">
+            I hereby make this appointment in terms of Section 16(2) of the OHS Act 85 of 1993 and confirm that the appointee holds the requisite authority and resources to discharge these duties.
+          </p>
+          <div class="sig-pad-wrapper" id="employerSigWrapper">
+            <canvas id="employerSigCanvas" class="sig-canvas"></canvas>
+            <button type="button" class="sig-clear-btn" onclick="clearSig('employer')">Clear</button>
+          </div>
+          <div style="font-size:7.5pt; color:#444; margin-bottom:5pt; text-align:center;">Signature of Chief Executive Officer (Sec. 16(1))</div>
+          <div class="sig-field"><span class="lbl">Full Name:</span><span id="employerFullName" class="line" contenteditable="true"></span></div>
+          <div class="sig-field"><span class="lbl">Designation:</span><span id="employerDesignation" class="line" contenteditable="true"></span></div>
+          <div class="sig-field"><span class="lbl">Date:</span><span id="employerSignedDate" class="line" contenteditable="true"></span></div>
+        </td>
+        <td>
+          <p style="font-size:8pt; margin-bottom:5pt;">
+            I hereby accept this Section 16(2) appointment, acknowledge receipt of a copy hereof, and confirm that I understand the statutory duties, powers, and responsibilities assigned to me.
+          </p>
+          <div class="sig-pad-wrapper" id="appointeeSigWrapper">
+            <canvas id="appointeeSigCanvas" class="sig-canvas"></canvas>
+            <button type="button" class="sig-clear-btn" onclick="clearSig('appointee')">Clear</button>
+          </div>
+          <div style="font-size:7.5pt; color:#444; margin-bottom:5pt; text-align:center;">Signature of Appointee (Sec. 16(2))</div>
+          <div class="sig-field"><span class="lbl">Full Name:</span><span id="appointeeFullName" class="line" contenteditable="true"></span></div>
+          <div class="sig-field"><span class="lbl">Designation:</span><span id="appointeeDesignation" class="line" contenteditable="true"></span></div>
+          <div class="sig-field"><span class="lbl">Date:</span><span id="appointeeSignedDate" class="line" contenteditable="true"></span></div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- Controlled Footer -->
+    <div class="doc-footer">
+      <span id="footerRecordId">Cathkin Park Estate (Pty) Ltd &bull; OHS Management System</span>
+      <span>Original: OHS Statutory File &bull; Copy: Appointee</span>
+      <span>Page 1 of 1</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  let employerPad, appointeePad;
+
+  // Scale canvas properly for high-DPI / Retina displays
+  function resizeCanvas(canvas, pad) {
+    const ratio = Math.max(window.devicePixelRatio || 1, 1);
+    const data = pad ? pad.toData() : null;
+    canvas.width = canvas.offsetWidth * ratio;
+    canvas.height = canvas.offsetHeight * ratio;
+    canvas.getContext("2d").scale(ratio, ratio);
+    if (pad) {
+      pad.clear();
+      if (data && data.length > 0) pad.fromData(data);
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const empCanvas = document.getElementById("employerSigCanvas");
+    const appCanvas = document.getElementById("appointeeSigCanvas");
+
+    employerPad = new SignaturePad(empCanvas, { penColor: "#1B365D" });
+    appointeePad = new SignaturePad(appCanvas, { penColor: "#1B365D" });
+
+    resizeCanvas(empCanvas, employerPad);
+    resizeCanvas(appCanvas, appointeePad);
+
+    // Pre-fill today's date in signature date fields as a helpful default
+    const today = new Date().toLocaleDateString("en-ZA", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    });
+    document.getElementById("employerSignedDate").innerText = today;
+    document.getElementById("appointeeSignedDate").innerText = today;
+  });
+
+  window.addEventListener("resize", () => {
+    resizeCanvas(document.getElementById("employerSigCanvas"), employerPad);
+    resizeCanvas(document.getElementById("appointeeSigCanvas"), appointeePad);
+  });
+
+  function clearSig(who) {
+    if (who === "employer" && employerPad) employerPad.clear();
+    if (who === "appointee" && appointeePad) appointeePad.clear();
+  }
+
+  function showStatus(message, type) {
+    const banner = document.getElementById("statusBanner");
+    banner.textContent = message;
+    banner.className = "status-banner " + type;
+  }
+
+  function lockDocument(recordId) {
+    // Disable all contenteditable fields
+    document.querySelectorAll("[contenteditable='true']").forEach(el => {
+      el.setAttribute("contenteditable", "false");
+    });
+
+    // Lock signature pads & hide clear buttons
+    employerPad.off();
+    appointeePad.off();
+    document.getElementById("employerSigWrapper").classList.add("locked");
+    document.getElementById("appointeeSigWrapper").classList.add("locked");
+    document.querySelectorAll(".sig-clear-btn").forEach(btn => btn.style.display = "none");
+
+    // Stamp database record ID into footer for audit traceability
+    if (recordId) {
+      document.getElementById("footerRecordId").textContent =
+        `Cathkin Park Estate (Pty) Ltd • Digital Record ID: #${recordId}`;
+    }
+  }
+
+  async function submitAppointment() {
+    const saveBtn = document.getElementById("saveBtn");
+
+    const payload = {
+      appointing_authority: document.getElementById("appointingAuthority").innerText.trim(),
+      appointee_name: document.getElementById("appointeeName").innerText.trim(),
+      appointee_position: document.getElementById("appointeePosition").innerText.trim(),
+      effective_date: document.getElementById("effectiveDate").innerText.trim(),
+      reporting_to: document.getElementById("reportingTo").innerText.trim(),
+
+      employer_signature_base64: employerPad.isEmpty() ? "" : employerPad.toDataURL("image/png"),
+      employer_full_name: document.getElementById("employerFullName").innerText.trim(),
+      employer_designation: document.getElementById("employerDesignation").innerText.trim(),
+      employer_signed_date: document.getElementById("employerSignedDate").innerText.trim(),
+
+      appointee_signature_base64: appointeePad.isEmpty() ? "" : appointeePad.toDataURL("image/png"),
+      appointee_full_name: document.getElementById("appointeeFullName").innerText.trim(),
+      appointee_designation: document.getElementById("appointeeDesignation").innerText.trim(),
+      appointee_signed_date: document.getElementById("appointeeSignedDate").innerText.trim()
+    };
+
+    // Basic validation
+    const missingFields = Object.entries(payload)
+      .filter(([_, val]) => !val)
+      .map(([key]) => key.replace(/_/g, " "));
+
+    if (missingFields.length > 0) {
+      showStatus("Please complete all fields and both signatures before saving. Missing: " + missingFields.join(", "), "error");
+      return;
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+
+    try {
+      const response = await fetch("/api/save-appointment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Failed to save appointment.");
+      }
+
+      lockDocument(result.id);
+      saveBtn.textContent = "Saved ✓";
+      showStatus(`Appointment successfully saved and locked (Database Record ID: #${result.id}). You can now Print / Save PDF.`, "success");
+    } catch (err) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Save & Finalize";
+      showStatus("Error saving appointment: " + err.message, "error");
+    }
+  }
+</script>
+
 </body>
 </html>
