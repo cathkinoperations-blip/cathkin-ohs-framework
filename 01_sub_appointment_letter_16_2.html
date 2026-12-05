@@ -211,7 +211,7 @@
   .sig-pad-wrapper {
     position: relative;
     width: 100%;
-    height: 46pt;
+    height: 44pt;
     border: 1pt dashed #90a4ae;
     background-color: #fafcfe;
     margin-bottom: 4pt;
@@ -251,7 +251,7 @@
 
   .sig-field {
     font-size: 8.5pt;
-    margin-bottom: 3.5pt;
+    margin-bottom: 3pt;
     display: flex;
     align-items: baseline;
     gap: 4pt;
@@ -409,7 +409,7 @@
 <!-- Screen-Only Action Bar -->
 <div class="action-bar" id="actionBar">
   <div class="action-bar-info">
-    <strong>Digital Appointment Mode:</strong> Complete all highlighted fields and draw signatures below.
+    <strong>Digital Appointment Mode:</strong> Complete all highlighted fields, emails, and signatures below.
   </div>
   <div class="action-buttons">
     <button type="button" class="btn btn-print" onclick="window.print()">Print / Save PDF</button>
@@ -525,10 +525,11 @@
             <canvas id="employerSigCanvas" class="sig-canvas"></canvas>
             <button type="button" class="sig-clear-btn" onclick="clearSig('employer')">Clear</button>
           </div>
-          <div style="font-size:7.5pt; color:#444; margin-bottom:5pt; text-align:center;">Signature of Chief Executive Officer (Sec. 16(1))</div>
+          <div style="font-size:7.5pt; color:#444; margin-bottom:4pt; text-align:center;">Signature of Chief Executive Officer (Sec. 16(1))</div>
           <div class="sig-field"><span class="lbl">Full Name:</span><span id="employerFullName" class="line" contenteditable="true"></span></div>
           <div class="sig-field"><span class="lbl">Designation:</span><span id="employerDesignation" class="line" contenteditable="true"></span></div>
           <div class="sig-field"><span class="lbl">Date:</span><span id="employerSignedDate" class="line" contenteditable="true"></span></div>
+          <div class="sig-field"><span class="lbl">Email:</span><span id="employerEmail" class="line" contenteditable="true"></span></div>
         </td>
         <td>
           <p style="font-size:8pt; margin-bottom:5pt;">
@@ -538,10 +539,11 @@
             <canvas id="appointeeSigCanvas" class="sig-canvas"></canvas>
             <button type="button" class="sig-clear-btn" onclick="clearSig('appointee')">Clear</button>
           </div>
-          <div style="font-size:7.5pt; color:#444; margin-bottom:5pt; text-align:center;">Signature of Appointee (Sec. 16(2))</div>
+          <div style="font-size:7.5pt; color:#444; margin-bottom:4pt; text-align:center;">Signature of Appointee (Sec. 16(2))</div>
           <div class="sig-field"><span class="lbl">Full Name:</span><span id="appointeeFullName" class="line" contenteditable="true"></span></div>
           <div class="sig-field"><span class="lbl">Designation:</span><span id="appointeeDesignation" class="line" contenteditable="true"></span></div>
           <div class="sig-field"><span class="lbl">Date:</span><span id="appointeeSignedDate" class="line" contenteditable="true"></span></div>
+          <div class="sig-field"><span class="lbl">Email:</span><span id="appointeeEmail" class="line" contenteditable="true"></span></div>
         </td>
       </tr>
     </table>
@@ -558,7 +560,6 @@
 <script>
   let employerPad, appointeePad;
 
-  // Scale canvas properly for high-DPI / Retina displays
   function resizeCanvas(canvas, pad) {
     const ratio = Math.max(window.devicePixelRatio || 1, 1);
     const data = pad ? pad.toData() : null;
@@ -581,7 +582,6 @@
     resizeCanvas(empCanvas, employerPad);
     resizeCanvas(appCanvas, appointeePad);
 
-    // Pre-fill today's date in signature date fields as a helpful default
     const today = new Date().toLocaleDateString("en-ZA", {
       day: "2-digit",
       month: "long",
@@ -608,19 +608,16 @@
   }
 
   function lockDocument(recordId) {
-    // Disable all contenteditable fields
     document.querySelectorAll("[contenteditable='true']").forEach(el => {
       el.setAttribute("contenteditable", "false");
     });
 
-    // Lock signature pads & hide clear buttons
     employerPad.off();
     appointeePad.off();
     document.getElementById("employerSigWrapper").classList.add("locked");
     document.getElementById("appointeeSigWrapper").classList.add("locked");
     document.querySelectorAll(".sig-clear-btn").forEach(btn => btn.style.display = "none");
 
-    // Stamp database record ID into footer for audit traceability
     if (recordId) {
       document.getElementById("footerRecordId").textContent =
         `Cathkin Park Estate (Pty) Ltd • Digital Record ID: #${recordId}`;
@@ -641,25 +638,26 @@
       employer_full_name: document.getElementById("employerFullName").innerText.trim(),
       employer_designation: document.getElementById("employerDesignation").innerText.trim(),
       employer_signed_date: document.getElementById("employerSignedDate").innerText.trim(),
+      employer_email: document.getElementById("employerEmail").innerText.trim(),
 
       appointee_signature_base64: appointeePad.isEmpty() ? "" : appointeePad.toDataURL("image/png"),
       appointee_full_name: document.getElementById("appointeeFullName").innerText.trim(),
       appointee_designation: document.getElementById("appointeeDesignation").innerText.trim(),
-      appointee_signed_date: document.getElementById("appointeeSignedDate").innerText.trim()
+      appointee_signed_date: document.getElementById("appointeeSignedDate").innerText.trim(),
+      appointee_email: document.getElementById("appointeeEmail").innerText.trim()
     };
 
-    // Basic validation
     const missingFields = Object.entries(payload)
       .filter(([_, val]) => !val)
       .map(([key]) => key.replace(/_/g, " "));
 
     if (missingFields.length > 0) {
-      showStatus("Please complete all fields and both signatures before saving. Missing: " + missingFields.join(", "), "error");
+      showStatus("Please complete all fields, email addresses, and both signatures. Missing: " + missingFields.join(", "), "error");
       return;
     }
 
     saveBtn.disabled = true;
-    saveBtn.textContent = "Saving...";
+    saveBtn.textContent = "Saving & Emailing...";
 
     try {
       const response = await fetch("/api/save-appointment", {
@@ -668,15 +666,24 @@
         body: JSON.stringify(payload)
       });
 
-      const result = await response.json();
+      const rawText = await response.text();
+      let result;
+      try {
+        result = JSON.parse(rawText);
+      } catch {
+        throw new Error(`Server returned non-JSON (${response.status}): ${rawText.slice(0, 120)}`);
+      }
 
       if (!response.ok) {
         throw new Error(result.error || "Failed to save appointment.");
       }
 
       lockDocument(result.id);
-      saveBtn.textContent = "Saved ✓";
-      showStatus(`Appointment successfully saved and locked (Database Record ID: #${result.id}). You can now Print / Save PDF.`, "success");
+      saveBtn.textContent = "Saved & Emailed ✓";
+      showStatus(
+        `Appointment saved (Record #${result.id}) and PDF emailed to ${result.emailed_to.join(" & ")}.`,
+        "success"
+      );
     } catch (err) {
       saveBtn.disabled = false;
       saveBtn.textContent = "Save & Finalize";
