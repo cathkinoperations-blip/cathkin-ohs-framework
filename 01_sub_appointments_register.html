@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 16(2) Statutory Register — Cathkin Estates HOA NPC</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.5pt;
+    color: #1a1a1a;
+    background: #f0f2f5;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+  .header {
+    background: #1B365D;
+    color: #fff;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { font-size: 13pt; margin-bottom: 3px; }
+  .header p { font-size: 8.5pt; color: #dce6f2; }
+  .btn-new {
+    background: #2e7d32;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 3px;
+    font-weight: bold;
+    font-size: 9pt;
+  }
+  .btn-new:hover { background: #1b5e20; }
+  .content { padding: 20px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+  }
+  th {
+    background: #eef2f7;
+    color: #1B365D;
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 2px solid #1B365D;
+  }
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #dce3ec;
+    vertical-align: middle;
+  }
+  tr:hover { background: #f8fafc; }
+  .badge {
+    display: inline-block;
+    background: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #a5d6a7;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 8pt;
+    font-weight: bold;
+  }
+  .pdf-link {
+    display: inline-block;
+    background: #1B365D;
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 8pt;
+    font-weight: bold;
+  }
+  .pdf-link:hover { background: #2c4f82; }
+  .empty { text-align: center; padding: 30px; color: #555; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>CATHKIN ESTATES HOME OWNERS&rsquo; ASSOCIATION NPC</h1>
+      <p>Reg. No.: 2004/012469/08 &bull; OHS Act Section 16(2) Statutory Appointments Register</p>
+    </div>
+    <a href="01_sub_appointment_letter_16_2.html" class="btn-new">+ New Section 16(2) Appointment</a>
+  </div>
+
+  <div class="content">
+    <table id="registerTable">
+      <thead>
+        <tr>
+          <th>Record #</th>
+          <th>Appointee Name</th>
+          <th>Position</th>
+          <th>Appointing Authority</th>
+          <th>Effective Date</th>
+          <th>Signed Timestamp (SAST)</th>
+          <th>Status</th>
+          <th>Official PDF</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <tr><td colspan="8" class="empty">Loading statutory appointments...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  async function loadRegister() {
+    const tbody = document.getElementById("tableBody");
+    try {
+      const res = await fetch("/api/get-appointments");
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.error || "Failed to load records.");
+
+      if (!data.appointments || data.appointments.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="empty">No Section 16(2) appointments recorded yet.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = data.appointments.map(row => {
+        const signedAt = new Date(row.created_at).toLocaleString("en-ZA", {
+          timeZone: "Africa/Johannesburg",
+          dateStyle: "medium",
+          timeStyle: "short"
+        });
+        return `
+          <tr>
+            <td><strong>#${row.id}</strong></td>
+            <td><strong>${escapeHtml(row.appointee_name)}</strong></td>
+            <td>${escapeHtml(row.appointee_position)}</td>
+            <td>${escapeHtml(row.appointing_authority)}</td>
+            <td>${escapeHtml(row.effective_date)}</td>
+            <td>${signedAt}</td>
+            <td><span class="badge">Signed &amp; Active</span></td>
+            <td><a href="/api/get-appointments?id=${row.id}" target="_blank" class="pdf-link">View / Download PDF</a></td>
+          </tr>
+        `;
+      }).join("");
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="8" class="empty" style="color:#b71c1c;">Error: ${escapeHtml(err.message)}</td></tr>`;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  window.addEventListener("DOMContentLoaded", loadRegister);
+</script>
+
+</body>
+</html>
