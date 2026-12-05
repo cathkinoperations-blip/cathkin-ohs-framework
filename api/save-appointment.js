@@ -199,10 +199,15 @@ export default async function handler(req, res) {
       });
     }
 
+    const safeName = appointee_name.replace(/[^a-zA-Z0-9_-]/g, '_');
+    const pdfFilename = `CEHOA_Sec_16_2_Appointment_${safeName}_#${recordId}.pdf`;
+
     return res.status(200).json({
       success: true,
       id: recordId,
-      emailed_to: recipients
+      emailed_to: recipients,
+      filename: pdfFilename,
+      pdf_base64: pdfBuffer.toString('base64')
     });
   } catch (error) {
     console.error('Error saving appointment:', error);
