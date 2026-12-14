@@ -192,7 +192,6 @@ async function generateContentWithFallback(ai, { models, contents, config }, ret
                     throw err;
                 }
 
-                // If model ID isn't enabled on this API key (404), skip retries and move immediately to next model
                 const isNotFound = err?.status === 404 || errMessage.includes('404') || errMessage.includes('not found');
                 if (isNotFound || attempt === retriesPerModel) {
                     console.warn(`Model ${model} unavailable (${err?.status || 'transient'}). Switching to next fallback model...`);
@@ -320,7 +319,7 @@ export default async function handler(req, res) {
 
             const trimmedNotes = typeof remediation_notes === 'string' ? remediation_notes.trim() : '';
             const notesInstruction = trimmedNotes
-                ? `\nManager Remediation Notes (consider alongside visual evidence): "${trimmedNotes}"`
+                ? `\nManager Remediation Notes (evaluate and verify alongside the visual evidence): "${trimmedNotes}"`
                 : '';
 
             const response = await generateContentWithFallback(ai, {
@@ -496,7 +495,8 @@ export default async function handler(req, res) {
                 expected_close_date,
                 responsible_person,
                 description,
-                corrective_action
+                corrective_action,
+                remediation_notes
             } = req.body;
         
             const incidentId = Number(id);
@@ -513,7 +513,8 @@ export default async function handler(req, res) {
                     expected_close_date = COALESCE($5, expected_close_date),
                     responsible_person = COALESCE($6, responsible_person),
                     description = COALESCE($7, description),
-                    corrective_action = COALESCE($8, corrective_action)
+                    corrective_action = COALESCE($8, corrective_action),
+                    remediation_notes = COALESCE($9, remediation_notes)
                 WHERE id = $1
                 RETURNING *;
             `;
@@ -526,7 +527,8 @@ export default async function handler(req, res) {
                 expected_close_date,
                 responsible_person,
                 description,
-                corrective_action
+                corrective_action,
+                remediation_notes
             ]);
         
             if (result.rowCount === 0) {
@@ -592,8 +594,13 @@ export default async function handler(req, res) {
                     console.warn('Could not load stored evidence image for AI analysis:', src, imgErr);
                 }
             }
+
+            const existingNotes = typeof inc.remediation_notes === 'string' ? inc.remediation_notes.trim() : '';
+            const notesContext = existingNotes
+                ? ` Manager Remediation Notes: "${existingNotes}".`
+                : '';
         
-            const promptText = `You are an OHS compliance auditor. Evaluate this incident and its available evidence/remediation photos against the original incident description: "${inc.description || ''}" and planned corrective action: "${inc.corrective_action || ''}". Return strict JSON with keys: "satisfactory" (boolean true or false), "assessment_notes" (detailed justification explaining whether the incident/remediation is satisfactory or what deficiencies remain across the provided information and images).`;
+            const promptText = `You are an OHS compliance auditor. Evaluate this incident and its available evidence/remediation photos against the original incident description: "${inc.description || ''}" and planned corrective action: "${inc.corrective_action || ''}".${notesContext} Return strict JSON with keys: "satisfactory" (boolean true or false), "assessment_notes" (detailed justification explaining whether the incident/remediation is satisfactory or what deficiencies remain across the provided information and images).`;
         
             const response = await generateContentWithFallback(ai, {
                 models: [
@@ -630,11 +637,19 @@ export default async function handler(req, res) {
 
         // Action: Close Incident
         if (req.method === 'POST' && action === 'close') {
-            const { id, close_image_url, ai_close_assessment, verified_by } = req.body;
+            const { id, close_image_url, ai_close_assessment, verified_by, remediation_notes } = req.body;
+            const cleanedNotes = typeof remediation_notes === 'string' ? remediation_notes.trim() : null;
             
             const result = await pool.query(
-                `UPDATE incident_register SET status = 'Closed', verified_at = NOW(), close_image_url = $2, ai_close_assessment = $3 WHERE id = $1 RETURNING *;`, 
-                [id, close_image_url, ai_close_assessment]
+                `UPDATE incident_register 
+                 SET status = 'Closed', 
+                     verified_at = NOW(), 
+                     close_image_url = $2, 
+                     ai_close_assessment = $3,
+                     remediation_notes = $4
+                 WHERE id = $1 
+                 RETURNING *;`, 
+                [id, close_image_url, ai_close_assessment, cleanedNotes || null]
             );
 
             const closedInc = result.rows[0];
@@ -657,6 +672,13 @@ export default async function handler(req, res) {
                     aiFindingsText = ai_close_assessment;
                 }
             }
+
+            const managerNotesHtml = closedInc.remediation_notes
+                ? `<div style="background: #edf2f7; border-left: 4px solid #38a169; padding: 12px; margin: 16px 0; border-radius: 4px;">
+                       <strong style="color: #276749; display: block; margin-bottom: 4px;">📝 Manager Remediation Notes:</strong>
+                       <p style="margin: 0; font-size: 13px; color: #2d3748;">${closedInc.remediation_notes}</p>
+                   </div>`
+                : '';
 
             // Recipients: Reporter + HSE, Board, Tester roles
             const roleEmails = await getEmailsByRoles(['HSE', 'Board', 'Tester']);
@@ -688,6 +710,8 @@ export default async function handler(req, res) {
                     <p><strong>Location:</strong> ${closedInc.location}</p>
                     <p><strong>Verified By:</strong> ${verified_by || 'Estate Management'}</p>
                     
+                    ${managerNotesHtml}
+
                     <div style="background: #f7fafc; border-left: 4px solid #2b6cb0; padding: 12px; margin: 16px 0; border-radius: 4px;">
                         <strong style="color: #2b6cb0; display: block; margin-bottom: 6px;">🤖 AI Close-Out Verification Findings:</strong>
                         <div>${aiStatusBadge}</div>
