@@ -303,7 +303,7 @@ export default async function handler(req, res) {
             if (!ai) {
                 return res.status(500).json({ success: false, error: "GEMINI_API_KEY is missing from Environment Variables." });
             }
-            const { images, description, corrective_action } = req.body;
+            const { images, description, corrective_action, remediation_notes } = req.body;
 
             const imageParts = (images || []).map(img => {
                 let base64Data = img.imageBase64;
@@ -318,6 +318,11 @@ export default async function handler(req, res) {
                 };
             });
 
+            const trimmedNotes = typeof remediation_notes === 'string' ? remediation_notes.trim() : '';
+            const notesInstruction = trimmedNotes
+                ? `\nManager Remediation Notes (consider alongside visual evidence): "${trimmedNotes}"`
+                : '';
+
             const response = await generateContentWithFallback(ai, {
                 models: [
                     'gemini-4-hydrogen',
@@ -329,10 +334,10 @@ export default async function handler(req, res) {
                 contents: [
                     ...imageParts,
                     {
-                        text: `You are an OHS compliance auditor. Evaluate these remediation/close-out photos against the original incident description: "${description}" and planned corrective action: "${corrective_action}". 
+                        text: `You are an OHS compliance auditor. Evaluate these remediation/close-out photos against the original incident description: "${description}" and planned corrective action: "${corrective_action}".${notesInstruction}
                         Return strict JSON with keys: 
                         "satisfactory" (boolean true or false), 
-                        "assessment_notes" (detailed justification explaining why the fix is satisfactory or what deficiencies remain across the provided images).`
+                        "assessment_notes" (detailed justification explaining why the fix is satisfactory or what deficiencies remain across the provided images and remediation notes).`
                     }
                 ],
                 config: { responseMimeType: 'application/json' }
