@@ -118,6 +118,16 @@
             `;
         }
 
+        function renderRemediationNotesSection(notes) {
+            if (!notes || !String(notes).trim()) return '';
+            return `
+                <div class="section-block">
+                    <h3>Manager Remediation Notes</h3>
+                    <div class="text-box">${escapeHtml(notes)}</div>
+                </div>
+            `;
+        }
+
         function renderAiSection(rawAi) {
             if (!rawAi) return '';
             let badgeHtml = '';
@@ -160,7 +170,12 @@
                         <div class="form-group">
                             <label for="close-image">Close-Out Evidence (Photos &amp; PDFs, up to 5) <span class="required-star">*</span></label>
                             <input type="file" id="close-image" accept="image/*,application/pdf" multiple required />
-                            <div class="muted" style="margin-top: 4px;">Upload remediation evidence, then run AI close-out verification before closing.</div>
+                            <div class="muted" style="margin-top: 4px;">Upload remediation evidence, enter notes if desired, then run AI close-out verification before closing.</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="close-notes">Manager Remediation Notes <span class="required-star">*</span></label>
+                            <textarea id="close-notes" placeholder="Confirm how the issue was resolved..." required></textarea>
                         </div>
 
                         <div class="form-group">
@@ -168,11 +183,6 @@
                                 <button type="button" id="btn-eval-close" class="btn btn-blue">Run Close-Out Verification</button>
                             </div>
                             <div id="close-eval-status" class="eval-banner"></div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="close-notes">Manager Remediation Notes <span class="required-star">*</span></label>
-                            <textarea id="close-notes" placeholder="Confirm how the issue was resolved..." required></textarea>
                         </div>
 
                         <div class="auth-box">
@@ -199,6 +209,7 @@
 
         async function handleEvaluateCloseOut() {
             const fileInput = document.getElementById('close-image');
+            const notesField = document.getElementById('close-notes');
             const statusDiv = document.getElementById('close-eval-status');
             const btn = document.getElementById('btn-eval-close');
 
@@ -214,6 +225,8 @@
                 alert('A maximum of 5 files is allowed.');
                 return;
             }
+
+            const currentNotes = notesField ? notesField.value.trim() : '';
 
             statusDiv.style.display = 'block';
             statusDiv.style.background = '#eff6ff';
@@ -238,7 +251,8 @@
                         action: 'analyze-close',
                         images: imagesPayload,
                         description: activeIncident.description,
-                        corrective_action: activeIncident.corrective_action
+                        corrective_action: activeIncident.corrective_action,
+                        remediation_notes: currentNotes
                     })
                 });
                 const data = await res.json();
@@ -253,7 +267,6 @@
                 statusDiv.style.color = evalData.satisfactory ? '#166534' : '#991b1b';
                 statusDiv.innerHTML = `<strong>${evalData.satisfactory ? 'Remediation Approved' : 'Deficiencies Noted'}:</strong> ${escapeHtml(evalData.assessment_notes || '')}`;
 
-                const notesField = document.getElementById('close-notes');
                 if (notesField && !notesField.value.trim() && evalData.assessment_notes) {
                     notesField.value = evalData.assessment_notes;
                 }
@@ -320,6 +333,7 @@
                         action: 'close',
                         id: activeIncident.id,
                         close_image_url: filesBase64.join(','),
+                        remediation_notes: notes,
                         ai_close_assessment: currentCloseAiAssessment,
                         verified_by: authData.fullName || username
                     })
@@ -374,215 +388,131 @@
             return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
         }
 
-function renderEditSection(inc) {
-    return `
-        <div class="card detail-edit-card" id="edit-incident-card">
-            <h3 class="detail-edit-header">Edit Incident #${escapeHtml(inc.id)}</h3>
-            <form id="detail-edit-form">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="edit-type">Incident Type</label>
-                        <input type="text" id="edit-type" value="${escapeHtml(inc.incident_type || '')}" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="edit-severity">Severity</label>
-                        <select id="edit-severity">
-                            ${['Low', 'Moderate', 'High', 'Critical'].map(sev =>
-                                `<option value="${sev}" ${String(inc.severity || '').toLowerCase() === sev.toLowerCase() ? 'selected' : ''}>${sev}</option>`
-                            ).join('')}
-                        </select>
-                    </div>
+        function renderEditSection(inc) {
+            const hasRemediationNotes = inc.remediation_notes !== null && inc.remediation_notes !== undefined;
+            return `
+                <div class="card detail-edit-card" id="edit-incident-card">
+                    <h3 class="detail-edit-header">Edit Incident #${escapeHtml(inc.id)}</h3>
+                    <form id="detail-edit-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="edit-type">Incident Type</label>
+                                <input type="text" id="edit-type" value="${escapeHtml(inc.incident_type || '')}" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-severity">Severity</label>
+                                <select id="edit-severity">
+                                    ${['Low', 'Moderate', 'High', 'Critical'].map(sev =>
+                                        `<option value="${sev}" ${String(inc.severity || '').toLowerCase() === sev.toLowerCase() ? 'selected' : ''}>${sev}</option>`
+                                    ).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="edit-location">Location</label>
+                                <input type="text" id="edit-location" value="${escapeHtml(inc.location || '')}" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-expected-close">Expected Close-Out Date</label>
+                                <input type="datetime-local" id="edit-expected-close" value="${escapeHtml(toDatetimeLocalValue(inc.expected_close_date))}" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-responsible">Responsible Person</label>
+                            <input type="text" id="edit-responsible" value="${escapeHtml(inc.responsible_person || '')}" />
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-description">Description</label>
+                            <textarea id="edit-description" required>${escapeHtml(inc.description || '')}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-capa">CAPA / Corrective Action</label>
+                            <textarea id="edit-capa">${escapeHtml(inc.corrective_action || '')}</textarea>
+                        </div>
+                        ${hasRemediationNotes || String(inc.status || '').toLowerCase() === 'closed' ? `
+                        <div class="form-group">
+                            <label for="edit-remediation-notes">Manager Remediation Notes</label>
+                            <textarea id="edit-remediation-notes">${escapeHtml(inc.remediation_notes || '')}</textarea>
+                        </div>
+                        ` : ''}
+                        <div class="detail-edit-actions">
+                            <button type="button" id="btn-cancel-edit" class="btn btn-cancel-edit">Cancel</button>
+                            <button type="submit" id="btn-save-edit" class="btn btn-edit-incident">Save Changes</button>
+                        </div>
+                    </form>
                 </div>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="edit-location">Location</label>
-                        <input type="text" id="edit-location" value="${escapeHtml(inc.location || '')}" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="edit-expected-close">Expected Close-Out Date</label>
-                        <input type="datetime-local" id="edit-expected-close" value="${escapeHtml(toDatetimeLocalValue(inc.expected_close_date))}" />
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="edit-responsible">Responsible Person</label>
-                    <input type="text" id="edit-responsible" value="${escapeHtml(inc.responsible_person || '')}" />
-                </div>
-                <div class="form-group">
-                    <label for="edit-description">Description</label>
-                    <textarea id="edit-description" required>${escapeHtml(inc.description || '')}</textarea>
-                </div>
-                <div class="form-group">
-                    <label for="edit-capa">CAPA / Corrective Action</label>
-                    <textarea id="edit-capa">${escapeHtml(inc.corrective_action || '')}</textarea>
-                </div>
-                <div class="detail-edit-actions">
-                    <button type="button" id="btn-cancel-edit" class="btn btn-cancel-edit">Cancel</button>
-                    <button type="submit" id="btn-save-edit" class="btn btn-edit-incident">Save Changes</button>
-                </div>
-            </form>
-        </div>
-    `;
-}
-
-async function handleEditSubmit(e) {
-    e.preventDefault();
-    if (!activeIncident) return;
-
-    const saveBtn = document.getElementById('btn-save-edit');
-    saveBtn.disabled = true;
-
-    const expectedVal = document.getElementById('edit-expected-close').value;
-    const payload = {
-        action: 'update',
-        id: activeIncident.id,
-        incident_type: document.getElementById('edit-type').value.trim(),
-        severity: document.getElementById('edit-severity').value,
-        location: document.getElementById('edit-location').value.trim(),
-        expected_close_date: expectedVal ? new Date(expectedVal).toISOString() : null,
-        responsible_person: document.getElementById('edit-responsible').value.trim(),
-        description: document.getElementById('edit-description').value.trim(),
-        corrective_action: document.getElementById('edit-capa').value.trim()
-    };
-
-    try {
-        const res = await fetch('/api/incidents?action=update', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (!res.ok || !data.success) {
-            alert('Error updating incident: ' + (data.error || 'Server error'));
-            return;
+            `;
         }
-        alert('Incident updated successfully.');
-        await loadIncident(activeIncident.id);
-    } catch (err) {
-        console.error('Update incident error:', err);
-        alert('Failed to save incident changes.');
-    } finally {
-        const btn = document.getElementById('btn-save-edit');
-        if (btn) btn.disabled = false;
-    }
-}
 
+        async function handleEditSubmit(e) {
+            e.preventDefault();
+            if (!activeIncident) return;
 
-function renderEditSection(inc) {
-    return `
-        <div class="card detail-edit-card" id="edit-incident-card">
-            <h3 class="detail-edit-header">Edit Incident #${escapeHtml(inc.id)}</h3>
-            <form id="detail-edit-form">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="edit-type">Incident Type</label>
-                        <input type="text" id="edit-type" value="${escapeHtml(inc.incident_type || '')}" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="edit-severity">Severity</label>
-                        <select id="edit-severity">
-                            ${['Low', 'Moderate', 'High', 'Critical'].map(sev =>
-                                `<option value="${sev}" ${String(inc.severity || '').toLowerCase() === sev.toLowerCase() ? 'selected' : ''}>${sev}</option>`
-                            ).join('')}
-                        </select>
-                    </div>
-                </div>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="edit-location">Location</label>
-                        <input type="text" id="edit-location" value="${escapeHtml(inc.location || '')}" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="edit-expected-close">Expected Close-Out Date</label>
-                        <input type="datetime-local" id="edit-expected-close" value="${escapeHtml(toDatetimeLocalValue(inc.expected_close_date))}" />
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="edit-responsible">Responsible Person</label>
-                    <input type="text" id="edit-responsible" value="${escapeHtml(inc.responsible_person || '')}" />
-                </div>
-                <div class="form-group">
-                    <label for="edit-description">Description</label>
-                    <textarea id="edit-description" required>${escapeHtml(inc.description || '')}</textarea>
-                </div>
-                <div class="form-group">
-                    <label for="edit-capa">CAPA / Corrective Action</label>
-                    <textarea id="edit-capa">${escapeHtml(inc.corrective_action || '')}</textarea>
-                </div>
-                <div class="detail-edit-actions">
-                    <button type="button" id="btn-cancel-edit" class="btn btn-cancel-edit">Cancel</button>
-                    <button type="submit" id="btn-save-edit" class="btn btn-edit-incident">Save Changes</button>
-                </div>
-            </form>
-        </div>
-    `;
-}
+            const saveBtn = document.getElementById('btn-save-edit');
+            saveBtn.disabled = true;
 
-async function handleEditSubmit(e) {
-    e.preventDefault();
-    if (!activeIncident) return;
+            const expectedVal = document.getElementById('edit-expected-close').value;
+            const editNotesEl = document.getElementById('edit-remediation-notes');
+            const payload = {
+                action: 'update',
+                id: activeIncident.id,
+                incident_type: document.getElementById('edit-type').value.trim(),
+                severity: document.getElementById('edit-severity').value,
+                location: document.getElementById('edit-location').value.trim(),
+                expected_close_date: expectedVal ? new Date(expectedVal).toISOString() : null,
+                responsible_person: document.getElementById('edit-responsible').value.trim(),
+                description: document.getElementById('edit-description').value.trim(),
+                corrective_action: document.getElementById('edit-capa').value.trim(),
+                remediation_notes: editNotesEl ? editNotesEl.value.trim() : null
+            };
 
-    const saveBtn = document.getElementById('btn-save-edit');
-    saveBtn.disabled = true;
-
-    const expectedVal = document.getElementById('edit-expected-close').value;
-    const payload = {
-        action: 'update',
-        id: activeIncident.id,
-        incident_type: document.getElementById('edit-type').value.trim(),
-        severity: document.getElementById('edit-severity').value,
-        location: document.getElementById('edit-location').value.trim(),
-        expected_close_date: expectedVal ? new Date(expectedVal).toISOString() : null,
-        responsible_person: document.getElementById('edit-responsible').value.trim(),
-        description: document.getElementById('edit-description').value.trim(),
-        corrective_action: document.getElementById('edit-capa').value.trim()
-    };
-
-    try {
-        const res = await fetch('/api/incidents?action=update', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (!res.ok || !data.success) {
-            alert('Error updating incident: ' + (data.error || 'Server error'));
-            return;
-        }
-        alert('Incident updated successfully.');
-        await loadIncident(activeIncident.id);
-    } catch (err) {
-        console.error('Update incident error:', err);
-        alert('Failed to save incident changes.');
-    } finally {
-        const btn = document.getElementById('btn-save-edit');
-        if (btn) btn.disabled = false;
-    }
-}
-
-    function bindEditEvents() {
-        const toggleBtn = document.getElementById('btn-toggle-edit');
-        const cancelBtn = document.getElementById('btn-cancel-edit');
-        const editForm = document.getElementById('detail-edit-form');
-        const editCard = document.getElementById('edit-incident-card');
-    
-        if (toggleBtn && editCard) {
-            toggleBtn.addEventListener('click', () => {
-                const isHidden = editCard.style.display === 'none' || !editCard.style.display;
-                editCard.style.display = isHidden ? 'block' : 'none';
-                if (isHidden) {
-                    editCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            try {
+                const res = await fetch('/api/incidents?action=update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    alert('Error updating incident: ' + (data.error || 'Server error'));
+                    return;
                 }
-            });
+                alert('Incident updated successfully.');
+                await loadIncident(activeIncident.id);
+            } catch (err) {
+                console.error('Update incident error:', err);
+                alert('Failed to save incident changes.');
+            } finally {
+                const btn = document.getElementById('btn-save-edit');
+                if (btn) btn.disabled = false;
+            }
         }
-        if (cancelBtn && editCard) {
-            cancelBtn.addEventListener('click', () => {
-                editCard.style.display = 'none';
-            });
+
+        function bindEditEvents() {
+            const toggleBtn = document.getElementById('btn-toggle-edit');
+            const cancelBtn = document.getElementById('btn-cancel-edit');
+            const editForm = document.getElementById('detail-edit-form');
+            const editCard = document.getElementById('edit-incident-card');
+        
+            if (toggleBtn && editCard) {
+                toggleBtn.addEventListener('click', () => {
+                    const isHidden = editCard.style.display === 'none' || !editCard.style.display;
+                    editCard.style.display = isHidden ? 'block' : 'none';
+                    if (isHidden) {
+                        editCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                });
+            }
+            if (cancelBtn && editCard) {
+                cancelBtn.addEventListener('click', () => {
+                    editCard.style.display = 'none';
+                });
+            }
+            if (editForm) {
+                editForm.addEventListener('submit', handleEditSubmit);
+            }
         }
-        if (editForm) {
-            editForm.addEventListener('submit', handleEditSubmit);
-        }
-    }
         
         function renderIncident(inc) {
             activeIncident = inc;
@@ -640,6 +570,7 @@ async function handleEditSubmit(e) {
                         <div class="text-box">${escapeHtml(inc.corrective_action || 'Pending initial review')}</div>
                     </div>
 
+                    ${renderRemediationNotesSection(inc.remediation_notes)}
                     ${renderAiSection(inc.ai_close_assessment)}
                     ${renderEvidenceSection('Initial Incident Evidence', inc.incident_image_url)}
                     ${renderEvidenceSection('Close-Out / Remediation Evidence', inc.close_image_url)}
