@@ -165,6 +165,49 @@ function buildIncidentLinkHtml(incidentId, label = 'View Full Incident Record') 
     `;
 }
 
+// Helper: Resilient Gemini generation across multiple model tiers & capacity pools
+async function generateContentWithFallback(ai, { models, contents, config }, retriesPerModel = 1) {
+    const modelList = [...new Set((models || []).filter(Boolean))];
+
+    for (let mIdx = 0; mIdx < modelList.length; mIdx++) {
+        const model = modelList[mIdx];
+
+        for (let attempt = 0; attempt <= retriesPerModel; attempt++) {
+            try {
+                return await ai.models.generateContent({ model, contents, config });
+            } catch (err) {
+                const errMessage = String(err?.message || '');
+                const isTransientOrUnavailable =
+                    err?.status === 503 ||
+                    err?.status === 429 ||
+                    err?.status === 404 ||
+                    errMessage.includes('503') ||
+                    errMessage.includes('429') ||
+                    errMessage.includes('404') ||
+                    errMessage.includes('UNAVAILABLE') ||
+                    errMessage.includes('high demand') ||
+                    errMessage.includes('not found');
+
+                if (!isTransientOrUnavailable) {
+                    throw err;
+                }
+
+                // If model ID isn't enabled on this API key (404), skip retries and move immediately to next model
+                const isNotFound = err?.status === 404 || errMessage.includes('404') || errMessage.includes('not found');
+                if (isNotFound || attempt === retriesPerModel) {
+                    console.warn(`Model ${model} unavailable (${err?.status || 'transient'}). Switching to next fallback model...`);
+                    break;
+                }
+
+                const delayMs = 700 + Math.floor(Math.random() * 400);
+                await new Promise(resolve => setTimeout(resolve, delayMs));
+            }
+        }
+    }
+
+    throw new Error('All AI verification models are currently experiencing high demand. Please try again in a few moments.');
+}
+
 export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Credentials', true);
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -232,8 +275,14 @@ export default async function handler(req, res) {
                 ? `\n\nOptional reporter context/comments (use to clarify location, equipment, or context while verifying against visual evidence): "${trimmedComments}"`
                 : '';
 
-            const response = await ai.models.generateContent({
-                model: 'gemini-3.5-flash-lite',
+            const response = await generateContentWithFallback(ai, {
+                models: [
+                    'gemini-3.5-flash-lite',
+                    'gemini-4-hydrogen',
+                    'gemini-3.8-flash',
+                    'gemini-3.6-flash',
+                    'gemini-3.5-flash'
+                ],
                 contents: [
                     ...imageParts,
                     {
@@ -269,8 +318,14 @@ export default async function handler(req, res) {
                 };
             });
 
-            const response = await ai.models.generateContent({
-                model: 'gemini-3.5-flash',
+            const response = await generateContentWithFallback(ai, {
+                models: [
+                    'gemini-4-hydrogen',
+                    'gemini-3.8-flash',
+                    'gemini-3.5-flash',
+                    'gemini-3.6-flash',
+                    'gemini-3.5-flash-lite'
+                ],
                 contents: [
                     ...imageParts,
                     {
@@ -354,7 +409,7 @@ export default async function handler(req, res) {
                                 <p>Incident <strong>#${inc.id}</strong> at <strong>${inc.location}</strong> has passed its scheduled close-out date of <strong>${inc.expected_close_date}</strong>.</p>
                                 <p><strong>Type / Severity:</strong> ${inc.incident_type} | ${inc.severity}</p>
                                 <p><strong>Assigned Responsible Person:</strong> ${inc.responsible_person || 'Unassigned'}</p>
-                               <p><strong>Description:</strong> ${inc.description}</p>
+                                <p><strong>Description:</strong> ${inc.description}</p>
                                 ${buildIncidentLinkHtml(inc.id, 'Review Overdue Incident')}
                                 ${linksHtml}
                                 ${galleryHtml}
@@ -476,7 +531,6 @@ export default async function handler(req, res) {
             return res.status(200).json({ success: true, incident: result.rows[0] });
         }
 
-
         // Action: Run / Return AI Analysis for an Existing Incident
         if (req.method === 'POST' && action === 'run-ai-analysis') {
             if (!ai) {
@@ -536,8 +590,14 @@ export default async function handler(req, res) {
         
             const promptText = `You are an OHS compliance auditor. Evaluate this incident and its available evidence/remediation photos against the original incident description: "${inc.description || ''}" and planned corrective action: "${inc.corrective_action || ''}". Return strict JSON with keys: "satisfactory" (boolean true or false), "assessment_notes" (detailed justification explaining whether the incident/remediation is satisfactory or what deficiencies remain across the provided information and images).`;
         
-            const response = await ai.models.generateContent({
-                model: 'gemini-3.5-flash',
+            const response = await generateContentWithFallback(ai, {
+                models: [
+                    'gemini-4-hydrogen',
+                    'gemini-3.8-flash',
+                    'gemini-3.5-flash',
+                    'gemini-3.6-flash',
+                    'gemini-3.5-flash-lite'
+                ],
                 contents: [
                     ...imageParts,
                     { text: promptText }
@@ -562,6 +622,7 @@ export default async function handler(req, res) {
                 incident: updated.rows[0]
             });
         }
+
         // Action: Close Incident
         if (req.method === 'POST' && action === 'close') {
             const { id, close_image_url, ai_close_assessment, verified_by } = req.body;
