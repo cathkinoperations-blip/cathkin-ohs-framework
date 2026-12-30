@@ -2,692 +2,238 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <title>Dynamic Safety Inspection Log | Cathkin Estates HOA</title>
     <base target="_self">
     <link rel="stylesheet" href="style.css">
     <style>
-        :root {
-            --primary: #1e3a8a;
-            --accent: #2563eb;
-            --success: #16a34a;
-            --danger: #dc2626;
-            --warning: #b45309;
-            --bg-page: #f1f5f9;
-            --border: #cbd5e1;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            margin: 0 auto;
-            padding: 16px;
-            line-height: 1.4;
-            display: block;
-            width: 100%;
-            max-width: none;
-            border: none;
-            box-shadow: none;
-        }
-
-        .container {
-            max-width: 1100px;
-            width: 100%;
-            margin-left: auto;
-            margin-right: auto;
-            padding: 0 16px;
-            display: block;
-        }
-
-        /* Top Navigation */
-        .nav-footer-custom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--primary);
-            font-size: 0.95rem;
-            font-weight: 500;
-            padding: 6px 0;
-        }
-
-        /* Cards & Headers */
-        .card {
-            background: #ffffff;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border);
-            padding: 24px;
-            margin-bottom: 24px;
-            overflow-x: auto;
-        }
-
-        .header-bar {
-            margin-bottom: 18px;
-        }
-
-        .header-bar h1 {
-            margin: 0;
-            font-size: 1.5rem;
-            color: var(--text-main);
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 24px 0 12px 0;
-            font-size: 1.15rem;
-        }
-
-        /* Mode Switcher */
-        .mode-selector {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 20px;
-            background: #e2e8f0;
-            padding: 4px;
-            border-radius: 8px;
-            width: fit-content;
-        }
-
-        .mode-btn {
-            background: transparent;
-            border: none;
-            padding: 10px 16px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            border-radius: 6px;
-            color: #475569;
-            transition: all 0.2s;
-            min-height: 42px;
-        }
-
-        .mode-btn.active {
-            background: #ffffff;
-            color: var(--primary);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        /* Metadata Form Grid */
-        .meta-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            background: #f8fafc;
-            padding: 16px;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-            margin-bottom: 24px;
-        }
-
-        .meta-field label {
-            display: block;
-            font-weight: 600;
-            font-size: 0.8rem;
-            color: var(--text-main);
-            margin-bottom: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.02em;
-        }
-
-        .meta-field input,
-        .item-note,
-        .dynamic-form-grid input,
-        .dynamic-form-grid select {
-            width: 100%;
-            padding: 10px 12px;
-            font-size: 0.95rem;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            background: #fff;
-            min-height: 42px;
-        }
-
-        textarea.item-note-area {
-            min-height: 68px;
-            padding: 8px 10px;
-            font-family: inherit;
-            font-size: 0.9rem;
-            line-height: 1.35;
-            resize: vertical;
-        }
-
-        .ppe-container {
-            grid-column: 1 / -1;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px 18px;
-            padding-top: 14px;
-            border-top: 1px dashed var(--border);
-            margin-top: 4px;
-            align-items: center;
-        }
-
-        .ppe-title {
-            font-weight: 700;
-            font-size: 0.85rem;
-            color: var(--text-main);
-            width: 100%;
-        }
-
-        .ppe-container label {
-            font-weight: 600;
-            color: var(--text-main);
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            line-height: 1.2;
-            cursor: pointer;
-            background: #fff;
-            padding: 8px 12px;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            min-height: 40px;
-        }
-
-        .ppe-container input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            accent-color: var(--accent);
-        }
-
-        /* Desktop Table Styles */
-        table {
-            width: 100%;
-            table-layout: fixed;
-            border-collapse: collapse;
-            font-size: 0.95rem;
-            margin-bottom: 10px;
-        }
-
-        th {
-            background-color: #f1f5f9;
-            color: #334155;
-            padding: 12px;
-            text-align: left;
-            font-weight: 600;
-            font-size: 0.85rem;
-            border-bottom: 2px solid var(--border);
-        }
-
-        td {
-            padding: 12px;
-            border-bottom: 1px solid #e2e8f0;
-            vertical-align: middle;
-        }
-
-        tr:hover {
-            background-color: #f8fafc;
-        }
-
-        /* Badges & Status Toggles */
-        .risk-badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
+        .card { background: #ffffff; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border: 1px solid #cbd5e1; padding: 24px; margin-bottom: 24px; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .mode-selector { display: flex; gap: 8px; margin-bottom: 20px; background: #e2e8f0; padding: 4px; border-radius: 6px; width: fit-content; }
+        .mode-btn { background: transparent; border: none; padding: 8px 16px; font-size: 9.5pt; font-weight: 600; cursor: pointer; border-radius: 4px; color: #475569; transition: all 0.2s; }
+        .mode-btn.active { background: #ffffff; color: var(--primary-color, #1e3a8a); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; background: #f8fafc; padding: 16px; border-radius: 6px; border: 1px solid #e2e8f0; margin-bottom: 24px; }
+        .meta-field label { display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px; text-transform: uppercase; }
+        .meta-field input { width: 100%; padding: 8px 12px; font-size: 10pt; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; box-sizing: border-box; }
+        .ppe-container { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px; padding-top: 12px; border-top: 1px dashed #cbd5e1; margin-top: 4px; align-items: center; }
+        .ppe-container label { font-weight: 600; color: #1e293b; font-size: 9pt; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; font-size: 10pt; margin-bottom: 10px; }
+        th { background-color: #f1f5f9; color: #334155; padding: 10px 12px; text-align: left; font-weight: 600; font-size: 9pt; border-bottom: 2px solid #cbd5e1; }
+        td { padding: 12px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+        tr:hover { background-color: #f8fafc; }
+        .risk-badge { padding: 3px 8px; border-radius: 12px; font-size: 7.5pt; font-weight: 700; text-transform: uppercase; }
         .risk-high { background: #fee2e2; color: #991b1b; }
         .risk-med { background: #ffedd5; color: #9a3412; }
         .risk-low { background: #dcfce7; color: #166534; }
-
-        .status-toggle {
-            display: flex;
-            background: #e2e8f0;
-            border-radius: 6px;
-            padding: 3px;
-            gap: 3px;
-            width: fit-content;
-        }
-
-        .status-toggle label {
-            flex: 1;
-            text-align: center;
-            cursor: pointer;
-            margin: 0;
-        }
-
-        .status-toggle input {
-            display: none;
-        }
-
-        .status-toggle span {
-            display: block;
-            padding: 8px 10px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            border-radius: 4px;
-            transition: all 0.15s;
-            color: #475569;
-            user-select: none;
-        }
-
-        .status-toggle input:checked + span {
-            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-        }
-        .status-pass input:checked + span { color: #15803d; background: #dcfce7; }
-        .status-fail input:checked + span { color: #b91c1c; background: #fee2e2; }
-        .status-na input:checked + span { color: #334155; background: #ffffff; }
-
-        /* Buttons */
-        .btn {
-            padding: 10px 16px;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            min-height: 42px;
-            transition: opacity 0.2s;
-        }
-        .btn:active { opacity: 0.85; }
-        .btn-primary { background: var(--accent); color: white; }
+        .status-toggle { display: inline-flex; background: #e2e8f0; border-radius: 6px; padding: 2px; gap: 2px; }
+        .status-toggle label { padding: 6px 12px; font-size: 8.5pt; font-weight: 600; cursor: pointer; border-radius: 4px; transition: all 0.2s; color: #475569; }
+        .status-toggle input { display: none; }
+        .status-toggle input:checked + span { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .status-pass input:checked + span { color: #16a34a; background: #dcfce7; }
+        .status-fail input:checked + span { color: #dc2626; background: #fee2e2; }
+        .status-na input:checked + span { color: #64748b; background: #e2e8f0; }
+        .item-note { width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 9pt; box-sizing: border-box; font-family: inherit; line-height: 1.35; }
+        textarea.item-note { min-height: 46px; resize: vertical; }
+        .btn { padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; border: none; font-size: 9pt; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-primary { background: #2563eb; color: white; }
         .btn-secondary { background: #e2e8f0; color: #334155; }
-        .btn-success { background: var(--success); color: white; padding: 14px 28px; font-size: 1.05rem; }
-        .btn-sm { font-size: 0.82rem; padding: 6px 12px; min-height: 36px; }
+        .btn-success { background: #16a34a; color: white; padding: 12px 24px; font-size: 11pt; }
+        .dynamic-form-box { background: #f8fafc; padding: 16px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 20px; }
+        .dynamic-form-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+        .dynamic-form-grid input, .dynamic-form-grid select { padding: 8px; font-size: 9pt; border: 1px solid #cbd5e1; border-radius: 4px; flex: 1; min-width: 140px; }
+        .nav-footer-custom { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; flex-wrap: wrap; }
+        .action-footer { text-align: center; margin-top: 30px; }
 
-        /* Dynamic Add Item Box */
-        .dynamic-form-box {
-            background: #f8fafc;
-            padding: 16px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-
-        .dynamic-form-grid {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .dynamic-form-grid input,
-        .dynamic-form-grid select {
-            flex: 1;
-            min-width: 150px;
-        }
-
-        /* Manager Auth & AI Scan Boxes */
-        .auth-box {
-            background: #fffbeb;
-            border: 1px solid #f59e0b;
-            padding: 16px;
-            border-radius: 8px;
-            margin-top: 20px;
-            display: none;
-        }
-
-        .auth-inputs {
-            display: flex;
-            gap: 10px;
-            max-width: 550px;
-            flex-wrap: wrap;
-        }
-
-        .ai-scan-box {
-            background: #f8fafc;
-            border: 1px dashed var(--border);
-            margin-top: 24px;
-            padding: 18px;
-            border-radius: 8px;
-        }
-
-        .ai-upload-row {
-            display: flex;
-            gap: 10px;
-            align-items: stretch;
-            flex-wrap: wrap;
-        }
-
-        .action-footer {
-            text-align: center;
-            margin: 24px 0 40px 0;
-        }
-
-        /* =========================================================
-           MOBILE & TABLET RESPONSIVE OVERRIDES (<= 768px)
-           ========================================================= */
         @media (max-width: 768px) {
-            body {
-                padding: 10px;
-                padding-bottom: 90px;
-            }
+            .card { padding: 14px; margin-bottom: 16px; }
+            .header-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .header-bar h1 { font-size: 14.5pt; line-height: 1.25; }
+            .mode-selector { width: 100%; }
+            .mode-btn { flex: 1; text-align: center; padding: 9px 8px; }
+            .meta-grid { grid-template-columns: 1fr; padding: 12px; gap: 12px; }
+            .dynamic-form-grid { flex-direction: column; }
+            .dynamic-form-grid input, .dynamic-form-grid select, .dynamic-form-grid button { width: 100%; min-width: 0; }
+            .btn-success { width: 100%; justify-content: center; }
 
-            .card {
-                padding: 16px;
-                margin-bottom: 16px;
-            }
-
-            .header-bar h1 {
-                font-size: 1.25rem;
-            }
-
-            input, select, textarea {
-                font-size: 16px !important;
-            }
-
-            .mode-selector {
-                width: 100%;
-            }
-            .mode-btn {
-                flex: 1;
-                padding: 10px 8px;
-                font-size: 0.85rem;
-            }
-
-            .meta-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-                padding: 12px;
-            }
-
-            .ppe-container label {
-                flex: 1 1 calc(50% - 10px);
-                font-size: 0.85rem;
-            }
-
-            table.responsive-table thead {
-                display: none;
-            }
-
-            table.responsive-table,
-            table.responsive-table tbody,
-            table.responsive-table tr,
-            table.responsive-table td {
+            table.responsive-cards { display: block; width: 100%; overflow-x: visible; }
+            table.responsive-cards thead { display: none; }
+            table.responsive-cards tbody { display: block; width: 100%; }
+            table.responsive-cards tr {
                 display: block;
                 width: 100%;
-            }
-
-            table.responsive-table tr {
                 background: #ffffff;
-                border: 1px solid var(--border);
+                border: 1px solid #cbd5e1;
                 border-radius: 8px;
-                margin-bottom: 14px;
                 padding: 12px;
-                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+                margin-bottom: 12px;
+                box-shadow: 0 1px 2px rgba(0,0,0,0.04);
             }
-
-            table.responsive-table td {
-                padding: 6px 0;
-                border-bottom: none;
+            table.responsive-cards td {
+                display: block;
+                width: 100% !important;
+                border: none;
+                padding: 4px 0;
                 text-align: left;
             }
-
-            table.responsive-table td[data-label="Component"] {
-                font-size: 1.05rem;
-                border-bottom: 1px solid #f1f5f9;
-                padding-bottom: 8px;
-                margin-bottom: 4px;
-            }
-
-            table.responsive-table td[data-label="Action"] {
-                color: #334155;
-                font-size: 0.92rem;
-                padding-bottom: 8px;
-            }
-
-            table.responsive-table td[data-label="Frequency"],
-            table.responsive-table td[data-label="Risk"] {
-                display: inline-block;
-                width: auto;
-                margin-right: 12px;
-                padding: 4px 0 8px 0;
-            }
-
-            table.responsive-table td[data-label="Frequency"]::before {
-                content: "Freq: ";
-                font-weight: 600;
-                color: var(--text-muted);
-                font-size: 0.8rem;
-            }
-
-            .status-toggle {
-                width: 100%;
-                margin: 4px 0;
-            }
-
-            .status-toggle span {
-                padding: 10px 8px;
-                font-size: 0.9rem;
-            }
-
-            table.defect-table td::before {
+            table.responsive-cards td[data-label]::before {
                 content: attr(data-label);
                 display: block;
-                font-size: 0.78rem;
+                font-size: 7.5pt;
                 font-weight: 700;
                 text-transform: uppercase;
-                color: var(--text-muted);
-                margin-bottom: 4px;
+                color: #64748b;
+                margin-bottom: 3px;
+                margin-top: 4px;
             }
-
-            .dynamic-form-grid input,
-            .dynamic-form-grid select,
-            .dynamic-form-grid button,
-            .auth-inputs input,
-            .auth-inputs button,
-            .ai-upload-row input,
-            .ai-upload-row button {
-                width: 100%;
-                flex: 1 1 100%;
-            }
-
-            .action-footer {
-                position: fixed;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                background: #ffffff;
-                padding: 12px 16px;
-                margin: 0;
-                border-top: 1px solid var(--border);
-                box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.06);
-                z-index: 100;
-            }
-
-            .action-footer .btn-success {
-                width: 100%;
-            }
-        }
-
-        @media print {
-            body {
-                padding: 0;
-                margin: 0;
-                background: #fff;
-            }
-            .container {
-                max-width: 100%;
-                padding: 0;
-                margin: 0;
-            }
-            .nav-footer-custom, .action-footer, .ai-scan-box, .btn {
-                display: none !important;
-            }
-            .card {
-                box-shadow: none;
-                border: none;
-                padding: 0;
-            }
+            .status-toggle { display: flex; width: 100%; }
+            .status-toggle label { flex: 1; text-align: center; padding: 9px 6px; font-size: 9.5pt; }
+            textarea.item-note { min-height: 58px; font-size: 10pt; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
     <div class="nav-footer-custom">
-        <div class="nav-links">
-            <a href="08_checklists_inspections.html">&larr; Back to Hub</a>
-            <a href="08_inspection_history.html" style="font-weight: 600;">📊 Audit History</a>
+        <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+            <a href="08_checklists_inspections.html">&larr; Back to Module 08 Hub</a>
+            <a href="08_inspection_history.html" style="font-weight: 600;">📊 View Audit History</a>
+            <a href="08_notifications.html" style="font-weight: 600;">🔔 Notifications &amp; Contacts</a>
         </div>
-        <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ Print / PDF</button>
+        <button class="btn btn-secondary" onclick="window.print()">🖨️ Print / Save PDF</button>
     </div>
 
     <div class="card">
         <div class="header-bar">
-            <h1 id="form-title">Loading Checklist...</h1>
-            <p id="form-subtitle" style="margin: 4px 0 0 0; color: var(--text-muted); font-size: 0.9rem;">Operational Safety Check</p>
+            <div>
+                <h1 id="form-title">Loading Checklist...</h1>
+                <p id="form-subtitle" style="margin: 4px 0 0 0; color: #64748b; font-size: 9.5pt;">Operational Safety Check</p>
+            </div>
         </div>
 
         <div class="mode-selector">
             <button class="mode-btn active" id="mode-daily" onclick="switchMode('Daily')">☀️ Daily Pre-Start</button>
-            <button class="mode-btn" id="mode-weekly" onclick="switchMode('Weekly')">📅 Weekly / Monthly</button>
+            <button class="mode-btn" id="mode-weekly" onclick="switchMode('Weekly')">📅 Weekly / Monthly Service</button>
         </div>
 
         <div class="meta-grid">
             <div class="meta-field">
-                <label for="log-date">Inspection Date</label>
+                <label>Inspection Date</label>
                 <input type="date" id="log-date">
             </div>
             <div class="meta-field">
-                <label for="log-hours">Hours Meter / Usage</label>
-                <input type="text" id="log-hours" placeholder="e.g. 1420 hrs">
+                <label>Hours Meter / Usage</label>
+                <input type="text" id="log-hours">
             </div>
             <div class="meta-field">
-                <label for="log-operator">Operator / Inspector Name</label>
-                <input type="text" id="log-operator" placeholder="Full Name">
+                <label>Operator / Inspector Name</label>
+                <input type="text" id="log-operator">
             </div>
             <div class="meta-field">
-                <label for="log-manager">Manager Initials</label>
-                <input type="text" id="log-manager" placeholder="e.g. JD">
+                <label>Manager Initials</label>
+                <input type="text" id="log-manager" style="max-width: 100px;">
             </div>
             <div class="ppe-container" id="ppe-section">
-                <span class="ppe-title">PPE Worn & Inspected:</span>
-                <label><input type="checkbox" class="ppe-check" value="Boots"> 🥾 Safety Boots</label>
-                <label><input type="checkbox" class="ppe-check" value="Vest"> 🦺 Hi-Viz Vest</label>
-                <label><input type="checkbox" class="ppe-check" value="Glasses"> 🥽 Eye Protection</label>
-                <label><input type="checkbox" class="ppe-check" value="Earmuffs"> 🎧 Hearing Protection</label>
+                <span style="font-weight: 700; font-size: 9pt; color: #1e293b;">PPE Worn & Inspected:</span>
+                <label><input type="checkbox" class="ppe-check" value="Boots"> Safety Boots</label>
+                <label><input type="checkbox" class="ppe-check" value="Vest"> Hi-Viz Vest</label>
+                <label><input type="checkbox" class="ppe-check" value="Glasses"> Eye Protection</label>
+                <label><input type="checkbox" class="ppe-check" value="Earmuffs"> Hearing Protection</label>
             </div>
         </div>
 
-        <h2 class="section-header">
+        <h2 style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
             <span id="section-title-text">Checklist Items</span>
-            <button class="btn btn-secondary btn-sm" onclick="toggleAddRowForm()">+ Add Item</button>
+            <span style="display: inline-flex; gap: 8px; align-items: center;">
+                <button type="button" id="btn-add-item" class="btn btn-primary" onclick="toggleAddRowForm()" style="display: none; font-size: 8pt; padding: 5px 12px;">+ Add Item</button>
+                <button type="button" id="btn-unlock-edit" class="btn btn-secondary" onclick="openEditUnlockGate()" style="font-size: 8pt; padding: 5px 12px;">🔒 Unlock Item Editing</button>
+                <button type="button" id="btn-lock-edit" class="btn btn-secondary" onclick="lockEditMode()" style="display: none; font-size: 8pt; padding: 5px 12px; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;">🔓 Lock View (Operator Mode)</button>
+            </span>
         </h2>
+
+        <div id="edit-unlock-gate" style="display: none; background: #fffbeb; border: 1px solid #f59e0b; border-radius: 6px; padding: 14px 16px; margin-bottom: 14px;">
+            <h4 style="margin: 0 0 6px 0; color: #92400e; font-size: 9.5pt;">Conscious Confirmation Required to Edit Checklist</h4>
+            <p style="margin: 0 0 10px 0; font-size: 8.5pt; color: #78350f;">Operators can only fill out inspections in the default view. Type <strong>edit</strong> below to unlock adding, editing, or hiding checklist items.</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                <input type="text" id="edit-confirm-input" placeholder="Type edit to unlock..." autocomplete="off" style="padding: 7px 10px; font-size: 9pt; border: 1px solid #d97706; border-radius: 4px; background: #fff; min-width: 200px;">
+                <button type="button" class="btn btn-primary" onclick="confirmUnlockEdit()" style="background: #b45309;">Unlock Editing</button>
+                <button type="button" class="btn btn-secondary" onclick="closeEditUnlockGate()">Cancel</button>
+            </div>
+            <div id="edit-gate-error" style="display: none; margin-top: 6px; font-size: 8.5pt; color: #c53030; font-weight: 600;"></div>
+        </div>
+
+        <div id="edit-mode-banner" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px; font-size: 8.5pt;">
+            <strong>Edit Mode Active:</strong> You can add, edit, or delete (hide) checklist items. Deleting an item hides it from active checklists while preserving historical inspection records.
+        </div>
         
+        <div id="item-feedback" style="display: none; padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; font-size: 9pt;"></div>
+
         <div id="item-form-container" class="dynamic-form-box" style="display:none;">
-            <h4 style="margin:0 0 10px 0; font-size: 0.9rem;">Add Custom Checklist Item</h4>
+            <h4 style="margin:0 0 8px 0; font-size: 9pt;">Add Custom Checklist Item</h4>
             <div class="dynamic-form-grid">
                 <input type="text" id="new-comp" placeholder="Component" style="flex:2;">
                 <input type="text" id="new-desc" placeholder="Action Required" style="flex:3;">
-                <select id="new-freq">
-                    <option value="Daily">Daily</option>
-                    <option value="Weekly">Weekly</option>
-                    <option value="Monthly">Monthly</option>
-                </select>
-                <select id="new-risk">
-                    <option value="High">High Risk</option>
-                    <option value="Med">Med Risk</option>
-                    <option value="Low">Low Risk</option>
-                </select>
-                <button class="btn btn-primary" onclick="addNewItem()">Save Item</button>
+                <select id="new-freq"><option value="Daily">Daily</option><option value="Weekly">Weekly</option><option value="Monthly">Monthly</option></select>
+                <select id="new-risk"><option value="High">High</option><option value="Med">Med</option><option value="Low">Low</option></select>
+                <button type="button" id="save-item-btn" class="btn btn-primary" onclick="addNewItem()">Save Item</button>
+                <button type="button" class="btn btn-secondary" onclick="toggleAddRowForm(false)">Cancel</button>
             </div>
         </div>
 
-        <table class="responsive-table">
+        <table class="responsive-cards">
             <thead>
                 <tr>
-                    <th style="width: 19%;">Component</th>
-                    <th style="width: 27%;">Action Required / Check Details</th>
-                    <th style="width: 11%;">Frequency</th>
-                    <th style="width: 8%;">Risk</th>
-                    <th style="width: 17%;">Status</th>
-                    <th style="width: 18%;">Notes / Defects</th>
+                    <th style="width: 15%;">Component</th>
+                    <th style="width: 22%;">Action Required / Check Details</th>
+                    <th style="width: 9%;">Frequency</th>
+                    <th style="width: 7%;">Risk</th>
+                    <th style="width: 16%;">Status</th>
+                    <th style="width: 31%; min-width: 220px;">Notes / Defects</th>
+                    <th id="action-col-header" style="width: 10%; text-align: center; display: none;">Action</th>
                 </tr>
             </thead>
             <tbody id="checklist-tbody">
-                <tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 20px;">Loading items...</td></tr>
+                <tr><td colspan="6" style="text-align: center; color: #64748b; padding: 20px;">Loading items...</td></tr>
             </tbody>
         </table>
 
-        <!-- Defect Log & Authorization Section -->
-        <div class="screen-only-section" style="margin-top: 28px;">
-            <h2 class="section-header">
-                <span>Defect Remedy & Repair Log</span>
-                <button class="btn btn-secondary btn-sm" onclick="addDefectRow()">+ Add Defect</button>
+        <!-- Defect Log Section -->
+        <div class="screen-only-section" style="margin-top: 32px;">
+            <h2>
+                <span>Defect Remedy & Repair Action Log</span>
+                <button type="button" class="btn btn-secondary" onclick="addDefectRow()" style="font-size: 8pt; padding: 4px 10px;">+ Add Defect Entry</button>
             </h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin: -4px 0 12px 0;">
-                Note: If any defects or equipment failures are logged below, a Manager/Admin credential check is strictly required.
-            </p>
-            <table class="responsive-table defect-table">
+            <p style="font-size: 9pt; color: #64748b; margin-top: -6px;">Record any equipment defects or corrective actions identified during this inspection. Optionally attach a photo and click <strong>Analyse with AI</strong> for an automated severity and repair suggestion.</p>
+            <table class="responsive-cards">
                 <thead>
                     <tr>
-                        <th style="width: 35%;">Defect / Issue Identified</th>
-                        <th style="width: 35%;">Corrective Action Taken</th>
-                        <th style="width: 15%;">Target Date</th>
-                        <th style="width: 15%;">Manager Initials</th>
+                        <th style="width: 26%;">Defect / Issue Identified</th>
+                        <th style="width: 24%;">Photo &amp; Optional AI Analysis</th>
+                        <th style="width: 24%;">Corrective Action Taken</th>
+                        <th style="width: 13%;">Target Date</th>
+                        <th style="width: 13%;">Manager Sign-off Initials</th>
                     </tr>
                 </thead>
-                <tbody id="defect-tbody">
-                    <tr class="defect-row">
-                        <td data-label="Defect / Issue Identified"><input type="text" class="item-note def-desc" placeholder="Describe issue (leave blank if none)..."></td>
-                        <td data-label="Corrective Action Taken"><input type="text" class="item-note def-action" placeholder="Action taken..."></td>
-                        <td data-label="Target Date"><input type="date" class="item-note def-date"></td>
-                        <td data-label="Manager Initials"><input type="text" class="item-note def-sign" placeholder="Initials"></td>
-                    </tr>
-                </tbody>
+                <tbody id="defect-tbody"></tbody>
             </table>
         </div>
 
-        <div id="manager-auth-box" class="auth-box">
-            <h4 style="margin: 0 0 6px 0; color: var(--warning); font-size: 0.95rem;">🔒 Database Manager Defect Authorization Required</h4>
-            <p style="font-size: 0.85rem; color: #92400e; margin: 0 0 12px 0;">Defects have been flagged. Please authenticate with your username and password.</p>
-            <div class="auth-inputs">
-                <input type="text" id="manager-username-input" class="item-note" placeholder="Username">
-                <input type="password" id="manager-password-input" class="item-note" placeholder="Password / PIN">
-                <button type="button" class="btn btn-primary" onclick="verifyManagerUser()" style="background: var(--warning); white-space: nowrap;">Verify User</button>
-            </div>
-            <span id="auth-status-msg" style="font-size: 0.85rem; font-weight: bold; margin-top: 8px; display: block;"></span>
-        </div>
-
         <!-- AI Scan Section -->
-        <div class="ai-scan-box">
-            <h3 style="margin: 0 0 6px 0; font-size: 1rem; color: var(--text-main);">🤖 AI Checklist Intake & Scan</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0 0 12px 0;">Take a photo or upload a scan of a completed paper checklist to auto-extract fields.</p>
-            <div class="ai-upload-row">
-                <input type="file" id="checklist-images" accept="image/*,application/pdf" capture="environment" multiple style="flex: 1; background: #fff; padding: 8px; border: 1px solid var(--border); border-radius: 6px;">
-                <button type="button" id="btn-analyze-checklist" class="btn btn-primary" onclick="analyzeChecklistEvidence()">🔍 Analyse Scan</button>
+        <div class="card" style="background: #f8fafc; border: 1px dashed #cbd5e1; margin-top: 24px;">
+            <h3 style="margin-top: 0; font-size: 11pt; color: #1e293b;">🤖 AI Checklist Intake & Scan</h3>
+            <p style="font-size: 9pt; color: #64748b; margin-bottom: 12px;">Upload a scan/photo of the completed paper checklist to auto-extract fields.</p>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <input type="file" id="checklist-images" accept="image/*,application/pdf" multiple style="flex: 1; min-width: 220px; background: #fff; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                <button type="button" id="btn-analyze-checklist" onclick="analyzeChecklistEvidence()" style="background: #2563eb; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;">🔍 Analyse Checklist Scan</button>
             </div>
-            <div id="analyze-checklist-status" style="display: none; margin-top: 10px; font-size: 0.85rem; font-weight: bold; color: var(--accent);"></div>
+            <div id="analyze-checklist-status" style="display: none; margin-top: 8px; font-size: 12px; font-weight: bold; color: #2563eb;"></div>
         </div>
 
-        <div id="ai-review-container" class="card" style="display: none; border: 1px solid var(--accent); margin-top: 16px; padding: 16px;">
-            <h3 style="margin-top: 0; color: var(--text-main); font-size: 1rem;">📋 Extracted Inspection Breakdown</h3>
-            <div id="ai-extracted-metadata" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; font-size: 0.85rem;"></div>
+        <div id="ai-review-container" class="card" style="display: none; background: #fff; border: 1px solid #2563eb; margin-top: 15px; padding: 16px; border-radius: 8px;">
+            <h3 style="margin-top: 0; color: #1e293b; font-size: 11pt;">📋 Extracted Inspection Breakdown</h3>
+            <div id="ai-extracted-metadata" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; font-size: 9pt;"></div>
             <div style="max-height: 300px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px;">
-                <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt;">
                     <thead style="background: #f1f5f9; position: sticky; top: 0;">
                         <tr><th style="padding: 8px;">Component</th><th style="padding: 8px; text-align: center;">Status</th><th style="padding: 8px;">Notes</th></tr>
                     </thead>
@@ -695,43 +241,95 @@
                 </table>
             </div>
             <div style="margin-top: 12px; display: flex; gap: 10px; justify-content: flex-end;">
-                <button type="button" class="btn btn-primary" onclick="applyAiReviewEdits()" style="background: var(--success);">✓ Apply AI Edits</button>
+                <button type="button" class="btn btn-primary" onclick="applyAiReviewEdits()" style="background: #16a34a;">✓ Apply AI Edits</button>
             </div>
         </div>
     </div>
     
+    <div id="submit-feedback" style="display: none; max-width: 600px; margin: 16px auto 0 auto; padding: 10px 14px; border-radius: 4px; font-size: 9.5pt; text-align: center;"></div>
     <div class="action-footer">
-        <button class="btn btn-success" onclick="submitInspectionLog()">💾 Submit & Save Inspection Log</button>
+        <button type="button" class="btn btn-success" onclick="submitInspectionLog()">💾 Submit & Save Inspection Log</button>
     </div>
-</div>
+
+    <!-- Inline Modal for Defect Photo Preview -->
+    <div id="defect-photo-modal" onclick="if (event.target === this) closeDefectPhotoModal()" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); z-index: 2000; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background: #fff; border-radius: 8px; max-width: 720px; width: 100%; padding: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <strong style="color: #1e293b; font-size: 10pt;">Defect Photo Preview</strong>
+                <button type="button" onclick="closeDefectPhotoModal()" style="background: none; border: none; font-size: 16pt; cursor: pointer; color: #64748b;">&times;</button>
+            </div>
+            <img id="defect-photo-modal-img" src="" alt="Defect preview" style="width: 100%; max-height: 75vh; object-fit: contain; border-radius: 4px; background: #f8fafc;">
+        </div>
+    </div>
 
 <script>
-    const API_BASE = 'https://cathkin-ohs-framework.vercel.app/api';
+    const API_BASE = '/api';
     const urlParams = new URLSearchParams(window.location.search);
     const categorySlug = urlParams.get('category') || 'tractor';
     
     let allChecklistItems = [];
     let currentMode = 'Daily';
-    let managerAuthorized = false;
+    let isEditMode = false;
+    let editingItemId = null;
+
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function showItemFeedback(message, isError = false) {
+        const box = document.getElementById('item-feedback');
+        if (!box) return;
+        box.textContent = message;
+        box.style.display = 'block';
+        box.style.backgroundColor = isError ? '#fff5f5' : '#f0fff4';
+        box.style.color = isError ? '#c53030' : '#22543d';
+        box.style.border = isError ? '1px solid #feb2b2' : '1px solid #9ae6b4';
+    }
+
+    function showSubmitFeedback(message, isError = false) {
+        const box = document.getElementById('submit-feedback');
+        if (!box) return;
+        box.textContent = message;
+        box.style.display = 'block';
+        box.style.backgroundColor = isError ? '#fff5f5' : '#f0fff4';
+        box.style.color = isError ? '#c53030' : '#22543d';
+        box.style.border = isError ? '1px solid #feb2b2' : '1px solid #9ae6b4';
+    }
 
     async function loadChecklistData() {
         try {
-            const res = await fetch(`${API_BASE}/checklist-items?category=${categorySlug}`);
-            const data = await res.json();
-            
+            const [itemsRes, catsRes] = await Promise.all([
+                fetch(`${API_BASE}/checklist-items?category=${encodeURIComponent(categorySlug)}`),
+                fetch(`${API_BASE}/checklist-categories`)
+            ]);
+            const data = await itemsRes.json();
+            const categories = catsRes.ok ? await catsRes.json() : [];
+            const matchedCat = Array.isArray(categories)
+                ? categories.find(c => (c.category_slug || '').toLowerCase() === categorySlug.toLowerCase())
+                : null;
+
             if (data.definition) {
                 document.getElementById('form-title').textContent = data.definition.title;
                 document.getElementById('form-subtitle').textContent = data.definition.description;
                 document.getElementById('section-title-text').textContent = `${data.definition.title} Items`;
+            } else if (matchedCat) {
+                document.getElementById('form-title').textContent = matchedCat.title;
+                document.getElementById('form-subtitle').textContent = matchedCat.description || 'Operational Safety Check';
+                document.getElementById('section-title-text').textContent = `${matchedCat.title} Items`;
             } else {
                 document.getElementById('form-title').textContent = `${categorySlug.toUpperCase()} Inspection Log`;
             }
 
-            allChecklistItems = data.items || data;
+            allChecklistItems = Array.isArray(data) ? data : (data.items || []);
             filterAndRenderItems();
         } catch (error) {
             console.error('Error loading checklist:', error);
-            document.getElementById('checklist-tbody').innerHTML = `<tr><td colspan="6" style="text-align: center; color: #dc2626; padding: 20px;">Unable to load checklist items. Check connection.</td></tr>`;
+            showItemFeedback('Failed to load checklist items: ' + error.message, true);
         }
     }
 
@@ -740,6 +338,59 @@
         document.getElementById('mode-daily').classList.toggle('active', mode === 'Daily');
         document.getElementById('mode-weekly').classList.toggle('active', mode === 'Weekly');
         filterAndRenderItems();
+    }
+
+    function openEditUnlockGate() {
+        const gate = document.getElementById('edit-unlock-gate');
+        const err = document.getElementById('edit-gate-error');
+        const input = document.getElementById('edit-confirm-input');
+        if (gate) gate.style.display = 'block';
+        if (err) err.style.display = 'none';
+        if (input) {
+            input.value = '';
+            input.focus();
+        }
+    }
+
+    function closeEditUnlockGate() {
+        const gate = document.getElementById('edit-unlock-gate');
+        const err = document.getElementById('edit-gate-error');
+        if (gate) gate.style.display = 'none';
+        if (err) err.style.display = 'none';
+    }
+
+    function confirmUnlockEdit() {
+        const input = document.getElementById('edit-confirm-input');
+        const err = document.getElementById('edit-gate-error');
+        const val = (input?.value || '').trim().toLowerCase();
+        if (val !== 'edit') {
+            if (err) {
+                err.textContent = 'Please type "edit" in the box above to confirm unlocking checklist changes.';
+                err.style.display = 'block';
+            }
+            return;
+        }
+        isEditMode = true;
+        editingItemId = null;
+        closeEditUnlockGate();
+        syncEditModeUi();
+        filterAndRenderItems();
+    }
+
+    function lockEditMode() {
+        isEditMode = false;
+        editingItemId = null;
+        toggleAddRowForm(false);
+        syncEditModeUi();
+        filterAndRenderItems();
+    }
+
+    function syncEditModeUi() {
+        document.getElementById('btn-add-item').style.display = isEditMode ? 'inline-flex' : 'none';
+        document.getElementById('btn-lock-edit').style.display = isEditMode ? 'inline-flex' : 'none';
+        document.getElementById('btn-unlock-edit').style.display = isEditMode ? 'none' : 'inline-flex';
+        document.getElementById('edit-mode-banner').style.display = isEditMode ? 'block' : 'none';
+        document.getElementById('action-col-header').style.display = isEditMode ? 'table-cell' : 'none';
     }
 
     function filterAndRenderItems() {
@@ -753,43 +404,184 @@
         });
 
         if (filtered.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 15px;">No ${currentMode.toLowerCase()} checks listed.</td></tr>`;
+            const colspan = isEditMode ? 7 : 6;
+            const hint = isEditMode ? ' Click "+ Add Item" above to add one.' : '';
+            tbody.innerHTML = `<tr><td colspan="${colspan}" style="text-align: center; color: #64748b; padding: 15px;">No ${currentMode.toLowerCase()} checks listed.${hint}</td></tr>`;
             return;
         }
 
         filtered.forEach(item => {
             const riskClass = item.risk_level === 'High' ? 'risk-high' : item.risk_level === 'Med' ? 'risk-med' : 'risk-low';
-            tbody.innerHTML += `
-                <tr data-id="${item.id}">
-                    <td data-label="Component"><strong style="color: var(--text-main);">${item.component}</strong></td>
-                    <td data-label="Action">${item.description}</td>
-                    <td data-label="Frequency"><span style="font-size: 0.82rem; color: #475569;">${item.frequency}</span></td>
-                    <td data-label="Risk"><span class="risk-badge ${riskClass}">${item.risk_level || 'Med'}</span></td>
-                    <td data-label="Status">
-                        <div class="status-toggle">
-                            <label class="status-pass"><input type="radio" name="status-${item.id}" value="Pass"><span>Pass</span></label>
-                            <label class="status-fail"><input type="radio" name="status-${item.id}" value="Fail"><span>Fail</span></label>
-                            <label class="status-na"><input type="radio" name="status-${item.id}" value="NA"><span>N/A</span></label>
-                        </div>
+            const tr = document.createElement('tr');
+            tr.setAttribute('data-id', item.id);
+
+            if (isEditMode && editingItemId === item.id) {
+                tr.innerHTML = `
+                    <td><input type="text" class="item-note edit-comp" value="${escapeHtml(item.component)}"></td>
+                    <td><input type="text" class="item-note edit-desc" value="${escapeHtml(item.description)}"></td>
+                    <td>
+                        <select class="item-note edit-freq">
+                            <option value="Daily" ${(item.frequency || '').toLowerCase().includes('daily') ? 'selected' : ''}>Daily</option>
+                            <option value="Weekly" ${(item.frequency || '').toLowerCase().includes('weekly') ? 'selected' : ''}>Weekly</option>
+                            <option value="Monthly" ${(item.frequency || '').toLowerCase().includes('monthly') ? 'selected' : ''}>Monthly</option>
+                        </select>
                     </td>
-                    <td data-label="Notes"><textarea class="item-note item-note-area" rows="2" placeholder="Add note or defect..."></textarea></td>
-                </tr>
+                    <td>
+                        <select class="item-note edit-risk">
+                            <option value="High" ${item.risk_level === 'High' ? 'selected' : ''}>High</option>
+                            <option value="Med" ${item.risk_level === 'Med' ? 'selected' : ''}>Med</option>
+                            <option value="Low" ${item.risk_level === 'Low' ? 'selected' : ''}>Low</option>
+                        </select>
+                    </td>
+                    <td colspan="2" style="color: #64748b; font-size: 8.5pt;">Editing checklist item...</td>
+                    <td style="text-align: center; white-space: nowrap;">
+                        <button type="button" class="btn-save-edit" style="padding: 4px 8px; background: #16a34a; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 8pt; font-weight: 600;">Save</button>
+                        <button type="button" class="btn-cancel-edit" style="padding: 4px 8px; background: #fff; color: #334155; border: 1px solid #cbd5e1; border-radius: 4px; cursor: pointer; font-size: 8pt;">Cancel</button>
+                    </td>
+                `;
+                tr.querySelector('.btn-save-edit').addEventListener('click', () => saveItemEdit(item.id, tr));
+                tr.querySelector('.btn-cancel-edit').addEventListener('click', () => {
+                    editingItemId = null;
+                    filterAndRenderItems();
+                });
+                tbody.appendChild(tr);
+                return;
+            }
+
+            const actionCell = isEditMode
+                ? `<td style="text-align: center; white-space: nowrap;">
+                    <div id="item-del-actions-${item.id}" style="display: inline-flex; gap: 4px;">
+                        <button type="button" class="btn-edit-item" style="padding: 5px 8px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 4px; cursor: pointer; font-size: 8pt; font-weight: 600;">Edit</button>
+                        <button type="button" class="btn-del-item" style="padding: 5px 8px; background: #fff5f5; color: #c53030; border: 1px solid #feb2b2; border-radius: 4px; cursor: pointer; font-size: 8pt; font-weight: 600;">Delete</button>
+                    </div>
+                    <div id="item-del-confirm-${item.id}" style="display: none; gap: 4px; justify-content: center;">
+                        <button type="button" class="btn-confirm-del-item" style="padding: 4px 8px; background: #c53030; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 8pt; font-weight: 600;">Hide</button>
+                        <button type="button" class="btn-cancel-del-item" style="padding: 4px 8px; background: #fff; color: #334155; border: 1px solid #cbd5e1; border-radius: 4px; cursor: pointer; font-size: 8pt;">No</button>
+                    </div>
+                </td>`
+                : '';
+
+            tr.innerHTML = `
+                <td><strong style="color: #1e293b;">${escapeHtml(item.component)}</strong></td>
+                <td>${escapeHtml(item.description)}</td>
+                <td><span style="font-size: 8.5pt; color: #475569;">${escapeHtml(item.frequency)}</span></td>
+                <td><span class="risk-badge ${riskClass}">${escapeHtml(item.risk_level || 'Med')}</span></td>
+                <td data-label="Status">
+                    <div class="status-toggle">
+                        <label class="status-pass"><input type="radio" name="status-${item.id}" value="Pass"><span>Pass</span></label>
+                        <label class="status-fail"><input type="radio" name="status-${item.id}" value="Fail"><span>Fail</span></label>
+                        <label class="status-na"><input type="radio" name="status-${item.id}" value="NA"><span>N/A</span></label>
+                    </div>
+                </td>
+                <td data-label="Notes / Defects"><textarea class="item-note" rows="2" placeholder="Note or defect details..."></textarea></td>
+                ${actionCell}
             `;
+
+            if (isEditMode) {
+                tr.querySelector('.btn-edit-item').addEventListener('click', () => {
+                    editingItemId = item.id;
+                    filterAndRenderItems();
+                });
+                tr.querySelector('.btn-del-item').addEventListener('click', () => requestItemDelete(item.id));
+                tr.querySelector('.btn-cancel-del-item').addEventListener('click', () => cancelItemDelete(item.id));
+                tr.querySelector('.btn-confirm-del-item').addEventListener('click', () => confirmItemDelete(item.id, item.component));
+            }
+            tbody.appendChild(tr);
         });
     }
 
-    function toggleAddRowForm() {
+    async function saveItemEdit(id, tr) {
+        const component = tr.querySelector('.edit-comp').value.trim();
+        const description = tr.querySelector('.edit-desc').value.trim();
+        const frequency = tr.querySelector('.edit-freq').value;
+        const risk_level = tr.querySelector('.edit-risk').value;
+
+        if (!component || !description) {
+            showItemFeedback('Component and Action Required cannot be empty.', true);
+            return;
+        }
+
+        try {
+            const res = await fetch(`${API_BASE}/checklist-items`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id, component, description, frequency, risk_level })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || 'Failed to update item.');
+            }
+            editingItemId = null;
+            showItemFeedback(`Updated checklist item "${component}".`);
+            await loadChecklistData();
+        } catch (err) {
+            showItemFeedback('Error updating item: ' + err.message, true);
+        }
+    }
+
+    function requestItemDelete(id) {
+        const actions = document.getElementById(`item-del-actions-${id}`);
+        const confirmBox = document.getElementById(`item-del-confirm-${id}`);
+        if (actions && confirmBox) {
+            actions.style.display = 'none';
+            confirmBox.style.display = 'inline-flex';
+        }
+    }
+
+    function cancelItemDelete(id) {
+        const actions = document.getElementById(`item-del-actions-${id}`);
+        const confirmBox = document.getElementById(`item-del-confirm-${id}`);
+        if (actions && confirmBox) {
+            confirmBox.style.display = 'none';
+            actions.style.display = 'inline-flex';
+        }
+    }
+
+    async function confirmItemDelete(id, componentName) {
+        try {
+            const res = await fetch(`${API_BASE}/checklist-items?id=${encodeURIComponent(id)}`, {
+                method: 'DELETE'
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || 'Failed to hide item.');
+            }
+            showItemFeedback(`Removed "${componentName}" from active view (past inspection history preserved).`);
+            await loadChecklistData();
+        } catch (err) {
+            showItemFeedback('Error hiding item: ' + err.message, true);
+        }
+    }
+
+    function toggleAddRowForm(forceState) {
         const box = document.getElementById('item-form-container');
-        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        const nextOpen = typeof forceState === 'boolean' ? forceState : box.style.display === 'none';
+        box.style.display = nextOpen ? 'block' : 'none';
+        if (nextOpen) {
+            const freqSelect = document.getElementById('new-freq');
+            if (freqSelect) {
+                freqSelect.value = currentMode === 'Daily' ? 'Daily' : 'Weekly';
+            }
+        }
     }
 
     async function addNewItem() {
-        const comp = document.getElementById('new-comp').value;
-        const desc = document.getElementById('new-desc').value;
+        const compInput = document.getElementById('new-comp');
+        const descInput = document.getElementById('new-desc');
         const freq = document.getElementById('new-freq').value;
         const risk = document.getElementById('new-risk').value;
+        const saveBtn = document.getElementById('save-item-btn');
 
-        if (!comp || !desc) { alert('Fill in component and description.'); return; }
+        const comp = compInput.value.trim();
+        const desc = descInput.value.trim();
+
+        if (!comp || !desc) {
+            showItemFeedback('Please fill in both Component and Action Required.', true);
+            return;
+        }
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
 
         try {
             const res = await fetch(`${API_BASE}/checklist-items`, {
@@ -797,78 +589,354 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ category: categorySlug, component: comp, description: desc, frequency: freq, risk_level: risk })
             });
-            if (!res.ok) throw new Error('Failed to save');
-            alert('Item added successfully!');
-            document.getElementById('new-comp').value = '';
-            document.getElementById('new-desc').value = '';
-            toggleAddRowForm();
-            loadChecklistData();
-        } catch (err) { alert('Error: ' + err.message); }
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Failed to save item');
+
+            compInput.value = '';
+            descInput.value = '';
+            toggleAddRowForm(false);
+
+            const targetMode = freq.toLowerCase().includes('daily') ? 'Daily' : 'Weekly';
+            if (currentMode !== targetMode) {
+                switchMode(targetMode);
+            }
+
+            showItemFeedback(`Added "${comp}" (${freq}) to ${categorySlug} checklist.`);
+            await loadChecklistData();
+        } catch (err) {
+            showItemFeedback('Error saving item: ' + err.message, true);
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Save Item';
+        }
     }
 
-    function addDefectRow() {
+    function compressDefectImage(file, maxDimension = 1280, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    let { width, height } = img;
+                    if (width > maxDimension || height > maxDimension) {
+                        if (width >= height) {
+                            height = Math.round((height * maxDimension) / width);
+                            width = maxDimension;
+                        } else {
+                            width = Math.round((width * maxDimension) / height);
+                            height = maxDimension;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.onerror = () => reject(new Error('Could not read selected image file.'));
+                img.src = reader.result;
+            };
+            reader.onerror = () => reject(new Error('Failed to load image file.'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function processCorrectiveActionFile(file) {
+        if (file.type && file.type.startsWith('image/')) {
+            return compressDefectImage(file).then(dataUrl => ({
+                dataUrl,
+                name: file.name || 'action-photo.jpg',
+                isImage: true
+            }));
+        }
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+        if (!isPdf) {
+            return Promise.reject(new Error('Please select an image or PDF file.'));
+        }
+        if (file.size > 2 * 1024 * 1024) {
+            return Promise.reject(new Error('PDF file exceeds 2 MB limit for direct database storage.'));
+        }
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve({
+                dataUrl: reader.result,
+                name: file.name || 'corrective-action.pdf',
+                isImage: false
+            });
+            reader.onerror = () => reject(new Error('Failed to load attachment file.'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function openDefectPhotoModal(src, title = 'Defect Photo Preview') {
+        const modal = document.getElementById('defect-photo-modal');
+        const img = document.getElementById('defect-photo-modal-img');
+        const titleEl = modal?.querySelector('strong');
+        if (!modal || !img || !src) return;
+        if (titleEl) titleEl.textContent = title;
+        img.src = src;
+        modal.style.display = 'flex';
+    }
+
+    function closeDefectPhotoModal() {
+        const modal = document.getElementById('defect-photo-modal');
+        const img = document.getElementById('defect-photo-modal-img');
+        if (modal) modal.style.display = 'none';
+        if (img) img.src = '';
+    }
+
+    function addDefectRow(isInitial = false) {
         const tbody = document.getElementById('defect-tbody');
         const tr = document.createElement('tr');
         tr.className = 'defect-row';
+        tr.dataset.imageDataUrl = '';
+        tr.dataset.aiAnalysis = '';
+        tr.dataset.severity = 'Moderate';
+        tr.dataset.actionAttachmentDataUrl = '';
+        tr.dataset.actionAttachmentName = '';
+
         tr.innerHTML = `
-            <td data-label="Defect / Issue Identified"><input type="text" class="item-note def-desc" placeholder="Describe issue..."></td>
-            <td data-label="Corrective Action Taken"><input type="text" class="item-note def-action" placeholder="Action taken..."></td>
-            <td data-label="Target Date"><input type="date" class="item-note def-date"></td>
-            <td data-label="Manager Initials"><input type="text" class="item-note def-sign" placeholder="Initials"></td>
+            <td data-label="Defect / Issue Identified" style="vertical-align: top;">
+                <textarea class="item-note def-desc" rows="2" placeholder="${isInitial ? 'Describe issue (leave blank if none)...' : 'Describe issue...'}"></textarea>
+            </td>
+            <td data-label="Photo & AI Analysis" style="vertical-align: top;">
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <input type="file" accept="image/*" class="def-image-input" style="display: none;">
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                        <button type="button" class="btn btn-secondary def-pick-btn" style="font-size: 7.8pt; padding: 5px 9px;">📷 Add Photo</button>
+                        <button type="button" class="btn btn-primary def-ai-btn" style="display: none; font-size: 7.8pt; padding: 5px 9px; background: #1d4ed8;">✨ Analyse with AI</button>
+                        <button type="button" class="btn btn-secondary def-clear-img-btn" style="display: none; font-size: 7.5pt; padding: 4px 7px; color: #b91c1c; background: #fff5f5; border: 1px solid #fecaca;">Remove</button>
+                    </div>
+                    <div class="def-preview-wrap" style="display: none; align-items: center; gap: 8px;">
+                        <img class="def-thumb" src="" alt="Defect photo" title="Click to enlarge" style="width: 64px; height: 48px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; cursor: pointer;">
+                        <span class="def-img-meta" style="font-size: 7.5pt; color: #64748b;">Photo attached</span>
+                    </div>
+                    <div class="def-ai-status" style="display: none; font-size: 7.8pt; padding: 6px 8px; border-radius: 4px;"></div>
+                </div>
+            </td>
+            <td data-label="Corrective Action Taken" style="vertical-align: top;">
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <textarea class="item-note def-action" rows="2" placeholder="Action taken..."></textarea>
+                    <input type="file" accept="image/*,application/pdf" class="def-action-file-input" style="display: none;">
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                        <button type="button" class="btn btn-secondary def-action-pick-btn" style="font-size: 7.8pt; padding: 5px 9px;">📎 Attach Action Proof</button>
+                        <button type="button" class="btn btn-secondary def-action-clear-btn" style="display: none; font-size: 7.5pt; padding: 4px 7px; color: #b91c1c; background: #fff5f5; border: 1px solid #fecaca;">Remove</button>
+                    </div>
+                    <div class="def-action-preview-wrap" style="display: none; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <img class="def-action-thumb" src="" alt="Corrective action proof" title="Click to enlarge" style="display: none; width: 56px; height: 42px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; cursor: pointer;">
+                        <span class="def-action-file-chip" style="font-size: 7.5pt; color: #334155; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 3px 7px; border-radius: 4px; word-break: break-word;"></span>
+                    </div>
+                    <div class="def-action-file-error" style="display: none; font-size: 7.8pt; padding: 5px 7px; border-radius: 4px; background: #fff5f5; color: #c53030; border: 1px solid #feb2b2;"></div>
+                </div>
+            </td>
+            <td data-label="Target Date" style="vertical-align: top;"><input type="date" class="item-note def-date"></td>
+            <td data-label="Manager Sign-off Initials" style="vertical-align: top;"><input type="text" class="item-note def-sign" placeholder="Initials"></td>
         `;
+
+        const fileInput = tr.querySelector('.def-image-input');
+        const pickBtn = tr.querySelector('.def-pick-btn');
+        const aiBtn = tr.querySelector('.def-ai-btn');
+        const clearBtn = tr.querySelector('.def-clear-img-btn');
+        const previewWrap = tr.querySelector('.def-preview-wrap');
+        const thumbImg = tr.querySelector('.def-thumb');
+        const aiStatusBox = tr.querySelector('.def-ai-status');
+
+        pickBtn.addEventListener('click', () => fileInput.click());
+        thumbImg.addEventListener('click', () => openDefectPhotoModal(tr.dataset.imageDataUrl));
+
+        fileInput.addEventListener('change', async () => {
+            const file = fileInput.files?.[0];
+            if (!file) return;
+            try {
+                pickBtn.textContent = 'Processing...';
+                const compressed = await compressDefectImage(file);
+                tr.dataset.imageDataUrl = compressed;
+                tr.dataset.aiAnalysis = '';
+                thumbImg.src = compressed;
+                previewWrap.style.display = 'flex';
+                aiBtn.style.display = 'inline-flex';
+                clearBtn.style.display = 'inline-flex';
+                pickBtn.textContent = '📷 Change Photo';
+                aiStatusBox.style.display = 'none';
+            } catch (err) {
+                aiStatusBox.style.display = 'block';
+                aiStatusBox.style.background = '#fff5f5';
+                aiStatusBox.style.color = '#c53030';
+                aiStatusBox.style.border = '1px solid #feb2b2';
+                aiStatusBox.textContent = err.message;
+                pickBtn.textContent = '📷 Add Photo';
+            }
+        });
+
+        clearBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            tr.dataset.imageDataUrl = '';
+            tr.dataset.aiAnalysis = '';
+            tr.dataset.severity = 'Moderate';
+            thumbImg.src = '';
+            previewWrap.style.display = 'none';
+            aiBtn.style.display = 'none';
+            clearBtn.style.display = 'none';
+            aiStatusBox.style.display = 'none';
+            pickBtn.textContent = '📷 Add Photo';
+        });
+
+        aiBtn.addEventListener('click', () => analyzeDefectRowPhoto(tr));
+
+        const actionFileInput = tr.querySelector('.def-action-file-input');
+        const actionPickBtn = tr.querySelector('.def-action-pick-btn');
+        const actionClearBtn = tr.querySelector('.def-action-clear-btn');
+        const actionPreviewWrap = tr.querySelector('.def-action-preview-wrap');
+        const actionThumbImg = tr.querySelector('.def-action-thumb');
+        const actionFileChip = tr.querySelector('.def-action-file-chip');
+        const actionFileErr = tr.querySelector('.def-action-file-error');
+
+        actionPickBtn.addEventListener('click', () => actionFileInput.click());
+        actionThumbImg.addEventListener('click', () => openDefectPhotoModal(tr.dataset.actionAttachmentDataUrl, 'Corrective Action Proof'));
+
+        actionFileInput.addEventListener('change', async () => {
+            const file = actionFileInput.files?.[0];
+            if (!file) return;
+            actionFileErr.style.display = 'none';
+            try {
+                actionPickBtn.textContent = 'Processing...';
+                const processed = await processCorrectiveActionFile(file);
+                tr.dataset.actionAttachmentDataUrl = processed.dataUrl;
+                tr.dataset.actionAttachmentName = processed.name;
+                if (processed.isImage) {
+                    actionThumbImg.src = processed.dataUrl;
+                    actionThumbImg.style.display = 'block';
+                } else {
+                    actionThumbImg.src = '';
+                    actionThumbImg.style.display = 'none';
+                }
+                actionFileChip.textContent = processed.isImage ? processed.name : `📄 ${processed.name}`;
+                actionPreviewWrap.style.display = 'flex';
+                actionClearBtn.style.display = 'inline-flex';
+                actionPickBtn.textContent = '📎 Change Proof';
+            } catch (err) {
+                actionFileErr.textContent = err.message;
+                actionFileErr.style.display = 'block';
+                actionPickBtn.textContent = '📎 Attach Action Proof';
+            }
+        });
+
+        actionClearBtn.addEventListener('click', () => {
+            actionFileInput.value = '';
+            tr.dataset.actionAttachmentDataUrl = '';
+            tr.dataset.actionAttachmentName = '';
+            actionThumbImg.src = '';
+            actionThumbImg.style.display = 'none';
+            actionFileChip.textContent = '';
+            actionPreviewWrap.style.display = 'none';
+            actionClearBtn.style.display = 'none';
+            actionFileErr.style.display = 'none';
+            actionPickBtn.textContent = '📎 Attach Action Proof';
+        });
+
         tbody.appendChild(tr);
+        return tr;
+    }
+
+    async function analyzeDefectRowPhoto(tr) {
+        const imageDataUrl = tr.dataset.imageDataUrl;
+        if (!imageDataUrl) return;
+
+        const aiBtn = tr.querySelector('.def-ai-btn');
+        const aiStatusBox = tr.querySelector('.def-ai-status');
+        const descInput = tr.querySelector('.def-desc');
+        const actionInput = tr.querySelector('.def-action');
+        const equipmentTitle = document.getElementById('form-title')?.textContent || categorySlug;
+
+        aiBtn.disabled = true;
+        aiBtn.textContent = '⌛ Analysing...';
+        aiStatusBox.style.display = 'block';
+        aiStatusBox.style.background = '#eff6ff';
+        aiStatusBox.style.color = '#1e40af';
+        aiStatusBox.style.border = '1px solid #bfdbfe';
+        aiStatusBox.textContent = 'Analysing defect photo with AI...';
+
+        try {
+            const res = await fetch(`${API_BASE}/analyze-defect`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    imageBase64: imageDataUrl,
+                    mimeType: 'image/jpeg',
+                    equipmentName: equipmentTitle,
+                    notes: descInput.value.trim()
+                })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success || !data.analysis) {
+                throw new Error(data.error || 'AI defect analysis failed.');
+            }
+
+            const analysis = data.analysis;
+            tr.dataset.aiAnalysis = JSON.stringify(analysis);
+            tr.dataset.severity = analysis.severity || 'Moderate';
+
+            if (!descInput.value.trim() && analysis.defect_summary) {
+                descInput.value = analysis.defect_summary;
+            }
+            if (!actionInput.value.trim() && analysis.recommended_action) {
+                actionInput.value = analysis.recommended_action;
+            }
+
+            const sevColor = analysis.severity === 'Critical' ? '#b91c1c' : analysis.severity === 'Moderate' ? '#b45309' : '#15803d';
+            aiStatusBox.style.background = '#f0fdf4';
+            aiStatusBox.style.color = '#1e293b';
+            aiStatusBox.style.border = '1px solid #86efac';
+            aiStatusBox.innerHTML = `
+                <div style="margin-bottom: 4px;"><strong style="color: ${sevColor};">AI Severity: ${escapeHtml(analysis.severity || 'Moderate')}</strong></div>
+                <div><strong>Finding:</strong> ${escapeHtml(analysis.defect_summary || '')}</div>
+                <div style="margin-top: 2px;"><strong>Risk:</strong> ${escapeHtml(analysis.safety_risk || '')}</div>
+                <div style="margin-top: 2px;"><strong>Action:</strong> ${escapeHtml(analysis.recommended_action || '')}</div>
+                <button type="button" class="btn-apply-ai-defect" style="margin-top: 5px; padding: 3px 8px; font-size: 7.5pt; background: #16a34a; color: #fff; border: none; border-radius: 3px; cursor: pointer;">Apply AI Text to Row</button>
+            `;
+            aiStatusBox.querySelector('.btn-apply-ai-defect').addEventListener('click', () => {
+                if (analysis.defect_summary) descInput.value = analysis.defect_summary;
+                if (analysis.recommended_action) actionInput.value = analysis.recommended_action;
+            });
+        } catch (err) {
+            aiStatusBox.style.background = '#fff5f5';
+            aiStatusBox.style.color = '#c53030';
+            aiStatusBox.style.border = '1px solid #feb2b2';
+            aiStatusBox.textContent = '⚠️ ' + err.message;
+        } finally {
+            aiBtn.disabled = false;
+            aiBtn.textContent = '✨ Re-analyse AI';
+        }
     }
 
     function getActiveDefects() {
         const defects = [];
         document.querySelectorAll('.defect-row').forEach(tr => {
             const desc = tr.querySelector('.def-desc').value.trim();
-            if (desc !== '') {
+            const imageUrl = tr.dataset.imageDataUrl || '';
+            const actionAttachment = tr.dataset.actionAttachmentDataUrl || '';
+            const actionAttachmentName = tr.dataset.actionAttachmentName || '';
+            const aiAnalysisRaw = tr.dataset.aiAnalysis || '';
+            if (desc !== '' || imageUrl !== '' || actionAttachment !== '') {
+                let parsedAi = null;
+                if (aiAnalysisRaw) {
+                    try { parsedAi = JSON.parse(aiAnalysisRaw); } catch { parsedAi = aiAnalysisRaw; }
+                }
                 defects.push({
-                    description: desc,
-                    action: tr.querySelector('.def-action').value,
+                    description: desc || 'Defect photo logged (see attached image)',
+                    action: tr.querySelector('.def-action').value.trim(),
                     targetDate: tr.querySelector('.def-date').value,
-                    signOff: tr.querySelector('.def-sign').value
+                    signOff: tr.querySelector('.def-sign').value.trim(),
+                    severity: tr.dataset.severity || 'Moderate',
+                    imageUrl: imageUrl || null,
+                    aiAnalysis: parsedAi,
+                    correctiveActionAttachment: actionAttachment || null,
+                    correctiveActionAttachmentName: actionAttachmentName || null
                 });
             }
         });
         return defects;
-    }
-
-    document.addEventListener('input', (e) => {
-        if (e.target.classList.contains('def-desc')) {
-            const defects = getActiveDefects();
-            document.getElementById('manager-auth-box').style.display = defects.length > 0 ? 'block' : 'none';
-            if (defects.length === 0) managerAuthorized = false;
-        }
-    });
-
-    async function verifyManagerUser() {
-        const userInput = document.getElementById('manager-username-input').value.trim();
-        const pwdInput = document.getElementById('manager-password-input').value;
-        const statusMsg = document.getElementById('auth-status-msg');
-        
-        try {
-            const response = await fetch(`${API_BASE}/verify-user`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username: userInput, password: pwdInput, requiredRole: 'Manager' })
-            });
-            const data = await response.json();
-            if (response.ok && data.authorized) {
-                managerAuthorized = true;
-                statusMsg.style.color = '#15803d';
-                statusMsg.textContent = `✓ Authorized by ${data.fullName}`;
-                document.getElementById('log-manager').value = `${data.firstName[0]}${data.surname[0]}`;
-            } else {
-                managerAuthorized = false;
-                statusMsg.style.color = '#b91c1c';
-                statusMsg.textContent = '✕ Authorization denied.';
-            }
-        } catch (err) {
-            statusMsg.style.color = '#b91c1c';
-            statusMsg.textContent = 'Connection error.';
-        }
     }
 
     async function submitInspectionLog() {
@@ -877,12 +945,8 @@
         const operator = document.getElementById('log-operator').value;
         const manager = document.getElementById('log-manager').value;
 
-        if (!operator) { alert('Please enter operator name.'); return; }
+        if (!operator) { showSubmitFeedback('Please enter operator name before submitting.', true); return; }
         const defects = getActiveDefects();
-        if (defects.length > 0 && !managerAuthorized) {
-            alert('⚠️ Action Blocked: Manager authorization required for defects.');
-            return;
-        }
 
         const ppe = Array.from(document.querySelectorAll('.ppe-check:checked')).map(el => el.value);
         const results = [];
@@ -901,15 +965,44 @@
                 body: JSON.stringify({ checklist_type: categorySlug, logDate, hours, operator, manager, ppe, results, defects, inspectionType: currentMode })
             });
             if (!res.ok) throw new Error('Submission failed');
-            alert('Inspection log saved successfully!');
-            window.location.reload();
-        } catch (err) { alert('Error: ' + err.message); }
+
+            const equipmentTitle = document.getElementById('form-title')?.textContent || categorySlug;
+            if (defects.length > 0) {
+                for (const defect of defects) {
+                    await fetch(`${API_BASE}/save-defect`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            equipment_name: equipmentTitle,
+                            operator_name: operator,
+                            defect_description: defect.description,
+                            severity: defect.severity || 'Moderate',
+                            verified_by: defect.signOff || manager || null,
+                            image_url: defect.imageUrl,
+                            ai_analysis: defect.aiAnalysis,
+                            corrective_action: defect.action || null,
+                            target_date: defect.targetDate || null,
+                            corrective_action_attachment: defect.correctiveActionAttachment,
+                            corrective_action_attachment_name: defect.correctiveActionAttachmentName
+                        })
+                    });
+                }
+            }
+
+            showSubmitFeedback('Inspection log saved successfully!');
+            setTimeout(() => window.location.reload(), 800);
+        } catch (err) { showSubmitFeedback('Error: ' + err.message, true); }
     }
 
     async function analyzeChecklistEvidence() {
         const fileInput = document.getElementById('checklist-images');
         const statusDiv = document.getElementById('analyze-checklist-status');
-        if (!fileInput.files.length) { alert('Select an image/scan first.'); return; }
+        if (!fileInput.files.length) {
+            statusDiv.style.display = 'block';
+            statusDiv.style.color = '#dc2626';
+            statusDiv.textContent = 'Select an image/scan first.';
+            return;
+        }
         statusDiv.style.display = 'block';
         statusDiv.textContent = '⌛ Analysing with AI...';
 
@@ -943,8 +1036,10 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('log-date').value = new Date().toISOString().split('T')[0];
+        addDefectRow(true);
         loadChecklistData();
     });
 </script>
 </body>
 </html>
+

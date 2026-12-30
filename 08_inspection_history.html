@@ -47,13 +47,27 @@
         .log-details-content { padding: 16px; font-size: 9pt; color: #334155; }
         .defect-tag { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 600; font-size: 8pt; display: inline-block; margin-bottom: 4px; }
         .closeout-box { margin-top: 14px; padding: 12px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; }
+        .top-nav-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; flex-wrap: wrap; }
+        .top-nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .closeout-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+        @media (max-width: 768px) {
+            .card { padding: 14px; }
+            .header-bar h1 { font-size: 14.5pt; }
+            .top-nav-row { flex-direction: column; align-items: stretch; }
+            .top-nav-actions { flex-direction: column; }
+            .top-nav-actions .btn { justify-content: center; width: 100%; }
+            .closeout-controls { flex-direction: column; align-items: stretch; }
+            .closeout-controls input, .closeout-controls button { width: 100% !important; flex: none !important; box-sizing: border-box; }
+        }
     </style>
 </head>
 <body>
 
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div class="top-nav-row">
         <a href="08_checklists_inspections.html">&larr; Back to Module 08 Hub</a>
-        <div style="display: flex; gap: 10px;">
+        <div class="top-nav-actions">
+            <a href="08_notifications.html" class="btn">🔔 Notifications &amp; Contacts</a>
             <a href="08_sub_checklist_tractor.html" class="btn btn-primary">➕ New Inspection Log</a>
             <button class="btn" onclick="fetchInspectionLogs()">🔄 Refresh Records</button>
         </div>
@@ -67,7 +81,9 @@
             </div>
         </div>
 
-        <table>
+        <div id="logs-feedback" style="display: none; padding: 10px 14px; border-radius: 4px; margin-bottom: 12px; font-size: 9pt;"></div>
+
+        <table class="responsive-cards">
             <thead>
                 <tr>
                     <th style="width: 12%;">Date</th>
@@ -113,8 +129,19 @@
         </div>
     </div>
 
+    <!-- Modal for Defect Photo Preview -->
+    <div id="log-defect-photo-modal" onclick="if (event.target === this) closeLogDefectPhotoModal()" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); z-index: 2000; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background: #fff; border-radius: 8px; max-width: 720px; width: 100%; padding: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <strong style="color: #1e293b; font-size: 10pt;">Defect Photo</strong>
+                <button type="button" onclick="closeLogDefectPhotoModal()" style="background: none; border: none; font-size: 16pt; cursor: pointer; color: #64748b;">&times;</button>
+            </div>
+            <img id="log-defect-photo-modal-img" src="" alt="Defect preview" style="width: 100%; max-height: 75vh; object-fit: contain; border-radius: 4px; background: #f8fafc;">
+        </div>
+    </div>
+
 <script>
-    const API_BASE = 'https://cathkin-ohs-framework.vercel.app/api';
+    const API_BASE = '/api';
 
     async function fetchInspectionLogs() {
         const tbody = document.getElementById('logs-tbody');
@@ -154,14 +181,14 @@
 
             tbody.innerHTML += `
                 <tr>
-                    <td><strong>${log.log_date || log.date || 'N/A'}</strong></td>
-                    <td>${typeBadge}</td>
-                    <td>${log.hours || '-'}</td>
-                    <td>${log.operator || 'Unknown'}</td>
-                    <td>${log.manager || '-'}</td>
-                    <td>${statusBadge}</td>
-                    <td>
-                        <div style="display: flex; gap: 6px;">
+                    <td data-label="Date"><strong>${log.log_date || log.date || 'N/A'}</strong></td>
+                    <td data-label="Type">${typeBadge}</td>
+                    <td data-label="Hours">${log.hours || '-'}</td>
+                    <td data-label="Operator">${log.operator || 'Unknown'}</td>
+                    <td data-label="Manager">${log.manager || '-'}</td>
+                    <td data-label="Status">${statusBadge}</td>
+                    <td data-label="Actions">
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                             <button class="btn" onclick="toggleDetails(${logId})">🔍 Details</button>
                             <button class="btn btn-primary" onclick="openOriginalChecklistModal('${logId}')" title="Open Original Checklist Form">📋 Form</button>
                         </div>
@@ -181,7 +208,7 @@
                                     <p style="color: #15803d; font-size: 8.5pt; margin: 0;">✓ This log has been closed out and verified on <strong>${log.closeout_date || 'N/A'}</strong> by <strong>${log.manager_signoff || ''}</strong>.</p>
                                 ` : `
                                     <p style="font-size: 8.5pt; color: #64748b; margin-bottom: 8px;">Verify that all corresponding maintenance actions or defect rectifications have been completed before closing out.</p>
-                                    <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                                    <div class="closeout-controls">
                                         <input type="date" id="closeout-date-${logId}" style="width: 130px; padding: 6px; font-size: 8.5pt; border: 1px solid #cbd5e1; border-radius: 4px;" value="${new Date().toISOString().split('T')[0]}">
                                         <input type="text" id="closeout-notes-${logId}" placeholder="Resolution / Maintenance Notes..." style="flex: 2; padding: 6px; font-size: 8.5pt; border: 1px solid #cbd5e1; border-radius: 4px;">
                                         <input type="text" id="closeout-sign-${logId}" placeholder="Manager Initials (e.g. JB)" style="width: 140px; padding: 6px; font-size: 8.5pt; border: 1px solid #cbd5e1; border-radius: 4px;">
@@ -196,11 +223,62 @@
         });
     }
 
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function showLogsFeedback(message, isError = false) {
+        const box = document.getElementById('logs-feedback');
+        if (!box) return;
+        box.textContent = message;
+        box.style.display = 'block';
+        box.style.backgroundColor = isError ? '#fff5f5' : '#f0fff4';
+        box.style.color = isError ? '#c53030' : '#22543d';
+        box.style.border = isError ? '1px solid #feb2b2' : '1px solid #9ae6b4';
+    }
+
+    function openLogDefectPhotoModal(src, title = 'Defect Photo') {
+        const modal = document.getElementById('log-defect-photo-modal');
+        const img = document.getElementById('log-defect-photo-modal-img');
+        const titleEl = modal?.querySelector('strong');
+        if (!modal || !img || !src) return;
+        if (titleEl) titleEl.textContent = title;
+        img.src = src;
+        modal.style.display = 'flex';
+    }
+
+    function closeLogDefectPhotoModal() {
+        const modal = document.getElementById('log-defect-photo-modal');
+        const img = document.getElementById('log-defect-photo-modal-img');
+        if (modal) modal.style.display = 'none';
+        if (img) img.src = '';
+    }
+
     function renderDefects(defects) {
         if (!defects || defects.length === 0) return '<span style="color: #64748b;">No defects reported during this inspection.</span>';
         let html = '<ul style="margin: 4px 0 0 16px; padding: 0;">';
         defects.forEach(d => {
-            html += `<li><span class="defect-tag">Defect</span> <strong>${d.description}</strong> &rarr; Action: ${d.action || 'None'} (Target: ${d.targetDate || 'TBD'}) [Sign-off: ${d.signOff || 'Pending'}]</li>`;
+            const imgHtml = d.imageUrl
+                ? `<div style="margin-top: 6px;"><img src="${escapeHtml(d.imageUrl)}" alt="Defect photo" onclick="openLogDefectPhotoModal(this.src, 'Defect Photo')" style="width: 80px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; cursor: pointer;"></div>`
+                : '';
+            let actionProofHtml = '';
+            if (d.correctiveActionAttachment) {
+                const fileName = escapeHtml(d.correctiveActionAttachmentName || 'Corrective Action Proof');
+                if (d.correctiveActionAttachment.startsWith('data:image/')) {
+                    actionProofHtml = `<div style="margin-top: 6px;"><span style="font-size: 7.8pt; color: #166534; font-weight: 600; display: block; margin-bottom: 3px;">Action Proof (${fileName}):</span><img src="${escapeHtml(d.correctiveActionAttachment)}" alt="Action proof" onclick="openLogDefectPhotoModal(this.src, 'Corrective Action Proof')" style="width: 80px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #86efac; cursor: pointer;"></div>`;
+                } else {
+                    actionProofHtml = `<div style="margin-top: 6px;"><a href="${escapeHtml(d.correctiveActionAttachment)}" download="${fileName}" style="display: inline-block; padding: 3px 8px; background: #dcfce7; color: #166534; border: 1px solid #86efac; border-radius: 4px; text-decoration: none; font-size: 8pt; font-weight: 600;">📎 Download Action Proof: ${fileName}</a></div>`;
+                }
+            }
+            const aiHtml = d.aiAnalysis && typeof d.aiAnalysis === 'object'
+                ? `<div style="margin-top: 4px; padding: 6px 8px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 4px; font-size: 8.2pt;"><strong>✨ AI (${escapeHtml(d.aiAnalysis.severity || d.severity || 'Moderate')}):</strong> ${escapeHtml(d.aiAnalysis.defect_summary || '')}${d.aiAnalysis.safety_risk ? ` — <em>Risk:</em> ${escapeHtml(d.aiAnalysis.safety_risk)}` : ''}</div>`
+                : '';
+            html += `<li style="margin-bottom: 8px;"><span class="defect-tag">Defect</span> <strong>${escapeHtml(d.description)}</strong> &rarr; Action: ${escapeHtml(d.action || 'None')} (Target: ${escapeHtml(d.targetDate || 'TBD')}) [Sign-off: ${escapeHtml(d.signOff || 'Pending')}]${imgHtml}${actionProofHtml}${aiHtml}</li>`;
         });
         html += '</ul>';
         return html;
@@ -208,7 +286,12 @@
 
     function toggleDetails(id) {
         const row = document.getElementById(`details-row-${id}`);
-        row.style.display = row.style.display === 'table-row' ? 'none' : 'table-row';
+        const isOpen = row.style.display === 'table-row' || row.style.display === 'block';
+        if (isOpen) {
+            row.style.display = 'none';
+        } else {
+            row.style.display = window.innerWidth <= 768 ? 'block' : 'table-row';
+        }
     }
 
     async function closeOutLog(id) {
@@ -216,7 +299,7 @@
         const signOff = document.getElementById(`closeout-sign-${id}`).value.trim();
 
         if (!signOff) {
-            alert('Please enter Manager initials to authorize closing out this log.');
+            showLogsFeedback('Please enter Manager initials to authorize closing out this log.', true);
             return;
         }
 
@@ -228,13 +311,13 @@
             });
 
             if (!res.ok) {
-                console.warn('Backend endpoint patch simulated locally.');
+                throw new Error('Failed to close out log.');
             }
 
-            alert('Inspection log successfully closed out!');
+            showLogsFeedback('Inspection log successfully closed out.');
             fetchInspectionLogs();
         } catch (err) {
-            alert('Error closing out log: ' + err.message);
+            showLogsFeedback('Error closing out log: ' + err.message, true);
         }
     }
 

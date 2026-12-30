@@ -13,11 +13,12 @@ export default async function handler(req, res) {
 
     if (req.method === 'GET') {
         try {
+            await sql`ALTER TABLE inspection_logs ADD COLUMN IF NOT EXISTS checklist_type TEXT;`;
             const logs = await sql`
                 SELECT id, log_date, hours_meter as hours, operator_name as operator, 
                        manager_initials as manager, ppe_data as ppe, 
                        results_data as results, defects_data as defects, 
-                       inspection_type, created_at
+                       inspection_type, checklist_type, created_at
                 FROM inspection_logs 
                 ORDER BY id DESC;
             `;
@@ -30,12 +31,14 @@ export default async function handler(req, res) {
 
     if (req.method === 'POST') {
         try {
-            const { logDate, hours, operator, manager, ppe, results, defects, inspectionType } = req.body;
+            await sql`ALTER TABLE inspection_logs ADD COLUMN IF NOT EXISTS checklist_type TEXT;`;
+            const { logDate, hours, operator, manager, ppe, results, defects, inspectionType, checklist_type } = req.body;
+            const normalizedType = typeof checklist_type === 'string' && checklist_type.trim() ? checklist_type.trim().toLowerCase() : 'tractor';
             
             const newLog = await sql`
-                INSERT INTO inspection_logs (log_date, hours_meter, operator_name, manager_initials, ppe_data, results_data, defects_data, inspection_type)
-                VALUES (${logDate}, ${hours}, ${operator}, ${manager}, ${JSON.stringify(ppe)}, ${JSON.stringify(results)}, ${JSON.stringify(defects)}, ${inspectionType || 'Daily'}) 
-                RETURNING id, log_date, hours_meter as hours, operator_name as operator, manager_initials as manager, ppe_data as ppe, results_data as results, defects_data as defects, inspection_type;
+                INSERT INTO inspection_logs (log_date, hours_meter, operator_name, manager_initials, ppe_data, results_data, defects_data, inspection_type, checklist_type)
+                VALUES (${logDate}, ${hours}, ${operator}, ${manager}, ${JSON.stringify(ppe)}, ${JSON.stringify(results)}, ${JSON.stringify(defects)}, ${inspectionType || 'Daily'}, ${normalizedType}) 
+                RETURNING id, log_date, hours_meter as hours, operator_name as operator, manager_initials as manager, ppe_data as ppe, results_data as results, defects_data as defects, inspection_type, checklist_type;
             `;
             
             return res.status(201).json({ success: true, log: newLog[0] });

@@ -3,6 +3,10 @@
     {
       "path": "/api/incidents?action=check-deadlines",
       "schedule": "0 5 * * *"
+    },
+    {
+      "path": "/api/weekly-checklist-report?trigger=cron",
+      "schedule": "0 6 * * 1"
     }
   ]
 }

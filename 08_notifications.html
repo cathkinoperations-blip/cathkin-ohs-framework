@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist Notifications &amp; Contacts | Cathkin Estates HOA</title>
+    <base target="_self">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .section-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .section-header h2 {
+            margin: 0;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+        }
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px 14px;
+        }
+        .stat-label {
+            font-size: 8.5pt;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .stat-value {
+            font-size: 18pt;
+            font-weight: 700;
+            color: #1a365d;
+        }
+        .btn-action {
+            padding: 8px 14px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 9pt;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-blue { background-color: #2b6cb0; color: #ffffff; }
+        .btn-blue:hover { background-color: #1a365d; }
+        .btn-green { background-color: #16a34a; color: #ffffff; }
+        .btn-green:hover { background-color: #15803d; }
+        .btn-slate { background-color: #e2e8f0; color: #334155; }
+        .btn-slate:hover { background-color: #cbd5e1; }
+        .btn-sm { padding: 5px 9px; font-size: 8pt; border-radius: 4px; cursor: pointer; font-weight: 600; }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+        .field-label {
+            display: block;
+            font-weight: 600;
+            font-size: 8.5pt;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+        .field-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background: #ffffff;
+            font-size: 9.5pt;
+        }
+        .toggle-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 12px;
+            padding: 10px 12px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+        }
+        .toggle-row label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 9pt;
+            font-weight: 600;
+            color: #1e293b;
+            cursor: pointer;
+        }
+        .tag {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 8pt;
+            font-weight: 700;
+            margin: 1px 2px;
+        }
+        .tag-blue { background: #ebf8ff; color: #2b6cb0; }
+        .tag-green { background: #dcfce7; color: #166534; }
+        .tag-amber { background: #fef3c7; color: #92400e; }
+        .tag-red { background: #fee2e2; color: #991b1b; }
+        .tag-slate { background: #f1f5f9; color: #475569; }
+        .feedback-banner {
+            display: none;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-bottom: 14px;
+            font-size: 9.5pt;
+        }
+        @media (max-width: 768px) {
+            .section-card { padding: 14px; margin: 14px 0; }
+            .section-header { flex-direction: column; align-items: stretch; }
+            .section-header > div { width: 100%; }
+            .section-header .btn-action { flex: 1; justify-content: center; }
+            .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .stat-value { font-size: 15pt; }
+            .form-grid { grid-template-columns: 1fr; }
+            .toggle-row { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-banner">
+        <h1>CHECKLIST NOTIFICATIONS &amp; CONTACTS DIRECTORY</h1>
+        <div class="subtitle">Email &amp; Telegram Bot Alert Recipients | Cathkin Estates HOA</div>
+        <div class="meta-bar">
+            <span><strong>Document Ref:</strong> OHS-MOD-008-NOTIFY</span>
+            <span><strong>Alert Channels:</strong> Email (SMTP) &amp; Telegram Bot API</span>
+            <span><strong>Triggers:</strong> Defect Logged &amp; Weekly Compliance Summary</span>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+        <div style="display: flex; gap: 16px; align-items: center;">
+            <a href="08_checklists_inspections.html" class="nav-link">&larr; Back to Module 08 Checklists</a>
+            <a href="08_inspection_history.html" class="nav-link">📊 Inspection History</a>
+            <a href="08_defect_history.html" class="nav-link">🛠️ Defect History</a>
+        </div>
+        <a href="index.html" class="btn-index">📋 Main Index</a>
+    </div>
+
+    <!-- Section 1: Users & Notification Contacts Directory -->
+    <div class="section-card">
+        <div class="section-header">
+            <h2>1. Notification Users &amp; Contact Directory</h2>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn-action btn-slate" id="btn-test-all" onclick="sendTestNotification(null)">📣 Send Test Alert</button>
+                <button type="button" class="btn-action btn-blue" onclick="openAddContactForm()">+ Add User / Contact</button>
+            </div>
+        </div>
+
+        <p style="font-size: 9.5pt; color: #4a5568; margin-top: 0;">
+            Manage users who receive automated Email and Telegram checklist notifications. Enter each user's email, mobile number, and Telegram Chat ID (send <code>/start</code> to your Telegram bot or add it to an ops group, then use <strong>Detect Bot Chats</strong> below).
+        </p>
+
+        <div id="contacts-feedback" class="feedback-banner"></div>
+
+        <!-- Add / Edit Contact Form -->
+        <form id="contact-form" onsubmit="saveContact(event)" style="display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px; margin-bottom: 18px;">
+            <input type="hidden" id="contact-id" value="">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h4 id="contact-form-title" style="margin: 0; color: #1a365d; font-size: 10.5pt;">Add Notification Contact</h4>
+                <button type="button" onclick="closeContactForm()" style="background: transparent; border: none; color: #64748b; cursor: pointer; font-weight: bold; font-size: 12pt;">&times; Cancel</button>
+            </div>
+            <div class="form-grid">
+                <div>
+                    <label for="contact-name" class="field-label">Full Name *</label>
+                    <input type="text" id="contact-name" class="field-input" required placeholder="e.g. Johan Botha">
+                </div>
+                <div>
+                    <label for="contact-role" class="field-label">Role / Title</label>
+                    <input type="text" id="contact-role" class="field-input" placeholder="e.g. Estate Manager">
+                </div>
+                <div>
+                    <label for="contact-email" class="field-label">Email Address</label>
+                    <input type="email" id="contact-email" class="field-input" placeholder="e.g. manager@cathkinestates.co.za">
+                </div>
+                <div>
+                    <label for="contact-mobile" class="field-label">Mobile Number</label>
+                    <input type="text" id="contact-mobile" class="field-input" placeholder="e.g. 0821234567">
+                </div>
+                <div>
+                    <label for="contact-telegram-id" class="field-label">Telegram Chat ID (Not Mobile #)</label>
+                    <div style="display: flex; gap: 6px;">
+                        <input type="text" id="contact-telegram-id" class="field-input" placeholder="Click Detect Chats (e.g. 6066866175)">
+                        <button type="button" class="btn-action btn-slate" id="btn-detect-telegram" onclick="detectTelegramChats()" style="white-space: nowrap; padding: 6px 10px; font-size: 8.5pt;">Detect Chats</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="telegram-chats-picker" style="display: none; margin-top: 10px; padding: 10px 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 9pt;"></div>
+
+            <div class="toggle-row">
+                <label><input type="checkbox" id="contact-notify-email" checked> Email Notifications</label>
+                <label><input type="checkbox" id="contact-notify-telegram" checked> Telegram Notifications</label>
+                <label><input type="checkbox" id="contact-alert-defect" checked> Alert When Defect Logged</label>
+                <label><input type="checkbox" id="contact-alert-weekly" checked> Weekly Checklist Report</label>
+                <label><input type="checkbox" id="contact-active" checked> Active</label>
+            </div>
+
+            <div style="margin-top: 12px; display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" class="btn-action btn-slate" onclick="closeContactForm()">Cancel</button>
+                <button type="submit" id="save-contact-btn" class="btn-action btn-green">Save Contact</button>
+            </div>
+        </form>
+
+        <table class="responsive-cards">
+            <thead>
+                <tr>
+                    <th style="width: 18%;">User / Role</th>
+                    <th style="width: 20%;">Email Address</th>
+                    <th style="width: 13%;">Mobile Number</th>
+                    <th style="width: 13%;">Telegram Chat</th>
+                    <th style="width: 12%;">Channels</th>
+                    <th style="width: 12%;">Checklist Alerts</th>
+                    <th style="width: 12%;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="contacts-tbody">
+                <tr><td colspan="7" style="text-align: center; color: #64748b; padding: 18px;">Loading notification contacts...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Section 2: Weekly Checklist Report Preview & Trigger -->
+    <div class="section-card">
+        <div class="section-header">
+            <h2>2. Weekly Checklist Compliance Report</h2>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn-action btn-slate" onclick="loadWeeklyReportPreview()">🔄 Refresh Summary</button>
+                <button type="button" class="btn-action btn-green" id="btn-send-weekly" onclick="sendWeeklyReportNow()">📤 Send Weekly Report Now</button>
+            </div>
+        </div>
+
+        <p style="font-size: 9.5pt; color: #4a5568; margin-top: 0;">
+            Summarizes checklists logged over the past 7 days and flags any active inspection suites with zero submissions. Scheduled weekly via the cron endpoint (<code>/api/weekly-checklist-report?trigger=cron</code>) or sent on demand below.
+        </p>
+
+        <div id="weekly-feedback" class="feedback-banner"></div>
+
+        <div class="stat-grid" id="weekly-stats-grid">
+            <div class="stat-box">
+                <div class="stat-label">Reporting Period</div>
+                <div id="stat-period" style="font-size: 10.5pt; font-weight: 700; color: #1a365d; margin-top: 6px;">Loading...</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Checklists Logged (7d)</div>
+                <div class="stat-value" id="stat-logged">-</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Defects Logged (7d)</div>
+                <div class="stat-value" id="stat-defects">-</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Missing Active Suites</div>
+                <div class="stat-value" id="stat-missing">-</div>
+            </div>
+        </div>
+
+        <div id="missing-suites-callout" style="margin: 12px 0;"></div>
+
+        <table class="responsive-cards">
+            <thead>
+                <tr>
+                    <th style="width: 45%;">Active Inspection Suite</th>
+                    <th style="width: 18%;">Logged (Last 7 Days)</th>
+                    <th style="width: 19%;">Last Logged Date</th>
+                    <th style="width: 18%;">Weekly Status</th>
+                </tr>
+            </thead>
+            <tbody id="weekly-breakdown-tbody">
+                <tr><td colspan="4" style="text-align: center; color: #64748b; padding: 16px;">Loading weekly summary...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Section 3: Notification Dispatch History -->
+    <div class="section-card">
+        <div class="section-header">
+            <h2>3. Recent Notification History</h2>
+            <button type="button" class="btn-action btn-slate" onclick="loadNotificationLogs()">🔄 Refresh History</button>
+        </div>
+
+        <table class="responsive-cards">
+            <thead>
+                <tr>
+                    <th style="width: 18%;">Date / Time</th>
+                    <th style="width: 16%;">Trigger Event</th>
+                    <th style="width: 12%;">Channel</th>
+                    <th style="width: 24%;">Recipients</th>
+                    <th style="width: 10%;">Outcome</th>
+                    <th style="width: 20%;">Details</th>
+                </tr>
+            </thead>
+            <tbody id="notification-logs-tbody">
+                <tr><td colspan="6" style="text-align: center; color: #64748b; padding: 16px;">Loading notification history...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="nav-footer">
+        <a href="08_checklists_inspections.html">&larr; Back to Module 08 Checklists</a>
+        <a href="index.html">📋 Main Index</a>
+    </div>
+
+<script>
+    let contactsList = [];
+
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function showBanner(elementId, message, isError = false) {
+        const box = document.getElementById(elementId);
+        if (!box) return;
+        box.textContent = message;
+        box.style.display = 'block';
+        box.style.backgroundColor = isError ? '#fff5f5' : '#f0fff4';
+        box.style.color = isError ? '#c53030' : '#22543d';
+        box.style.border = isError ? '1px solid #feb2b2' : '1px solid #9ae6b4';
+    }
+
+    function openAddContactForm() {
+        document.getElementById('contact-id').value = '';
+        document.getElementById('contact-form-title').textContent = 'Add Notification Contact';
+        document.getElementById('contact-name').value = '';
+        document.getElementById('contact-role').value = '';
+        document.getElementById('contact-email').value = '';
+        document.getElementById('contact-mobile').value = '';
+        document.getElementById('contact-telegram-id').value = '';
+        document.getElementById('telegram-chats-picker').style.display = 'none';
+        document.getElementById('contact-notify-email').checked = true;
+        document.getElementById('contact-notify-telegram').checked = true;
+        document.getElementById('contact-alert-defect').checked = true;
+        document.getElementById('contact-alert-weekly').checked = true;
+        document.getElementById('contact-active').checked = true;
+        document.getElementById('contact-form').style.display = 'block';
+        document.getElementById('contact-name').focus();
+        detectTelegramChats(true);
+    }
+
+    function editContact(id) {
+        const c = contactsList.find(item => item.id === id);
+        if (!c) return;
+        document.getElementById('contact-id').value = c.id;
+        document.getElementById('contact-form-title').textContent = `Edit Contact: ${c.full_name}`;
+        document.getElementById('contact-name').value = c.full_name || '';
+        document.getElementById('contact-role').value = c.role_title || '';
+        document.getElementById('contact-email').value = c.email || '';
+        document.getElementById('contact-mobile').value = c.mobile_number || '';
+        document.getElementById('contact-telegram-id').value = c.telegram_chat_id || '';
+        document.getElementById('telegram-chats-picker').style.display = 'none';
+        document.getElementById('contact-notify-email').checked = Boolean(c.notify_email);
+        document.getElementById('contact-notify-telegram').checked = c.notify_telegram !== false;
+        document.getElementById('contact-alert-defect').checked = Boolean(c.alert_on_defect);
+        document.getElementById('contact-alert-weekly').checked = Boolean(c.alert_on_weekly);
+        document.getElementById('contact-active').checked = Boolean(c.is_active);
+        document.getElementById('contact-form').style.display = 'block';
+        document.getElementById('contact-name').focus();
+        detectTelegramChats(true);
+    }
+
+    function closeContactForm() {
+        document.getElementById('contact-form').style.display = 'none';
+        document.getElementById('telegram-chats-picker').style.display = 'none';
+    }
+
+    function selectTelegramChatId(chatId) {
+        document.getElementById('contact-telegram-id').value = chatId;
+        document.getElementById('telegram-chats-picker').style.display = 'none';
+    }
+
+    async function detectTelegramChats(silent = false) {
+        const btn = document.getElementById('btn-detect-telegram');
+        const picker = document.getElementById('telegram-chats-picker');
+        btn.disabled = true;
+        btn.textContent = 'Checking...';
+        if (!silent) {
+            picker.style.display = 'block';
+            picker.innerHTML = '<span style="color:#64748b;">Checking recent messages to your Telegram bot...</span>';
+        }
+
+        try {
+            const res = await fetch('/api/telegram-chats');
+            const data = await res.json();
+            if (!data.success) {
+                if (!silent) {
+                    picker.style.display = 'block';
+                    picker.innerHTML = `<span style="color:#b45309;">${escapeHtml(data.error || 'Could not fetch Telegram chats.')}</span>`;
+                }
+                return;
+            }
+            const botNote = data.botUsername ? ` (bot <code>@${escapeHtml(data.botUsername)}</code>)` : '';
+            if (!data.chats || data.chats.length === 0) {
+                picker.style.display = 'block';
+                picker.innerHTML = `<span style="color:#475569;">No recent chats found${botNote}. Open Telegram, send <code>/start</code> to ${data.botUsername ? `<code>@${escapeHtml(data.botUsername)}</code>` : 'your bot'} (or add it to an ops group), then click <strong>Detect Chats</strong> again.</span>`;
+                return;
+            }
+            const chips = data.chats.map(ch => `
+                <button type="button" class="btn-sm" onclick="selectTelegramChatId('${escapeHtml(ch.chatId)}')" style="background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; margin:3px 4px 3px 0;">
+                    Use ${escapeHtml(ch.label)} (${escapeHtml(ch.chatId)} · ${escapeHtml(ch.type)})
+                </button>
+            `).join('');
+            picker.style.display = 'block';
+            picker.innerHTML = `<div style="margin-bottom:6px; font-weight:600; color:#1a365d;">Available Telegram chats${botNote} — click to fill Telegram Chat ID:</div><div>${chips}</div>`;
+        } catch (err) {
+            if (!silent) {
+                picker.style.display = 'block';
+                picker.innerHTML = `<span style="color:#c53030;">Error: ${escapeHtml(err.message)}</span>`;
+            }
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Detect Chats';
+        }
+    }
+
+    async function saveContact(event) {
+        event.preventDefault();
+        const saveBtn = document.getElementById('save-contact-btn');
+        const id = document.getElementById('contact-id').value.trim();
+
+        const payload = {
+            full_name: document.getElementById('contact-name').value.trim(),
+            role_title: document.getElementById('contact-role').value.trim(),
+            email: document.getElementById('contact-email').value.trim(),
+            mobile_number: document.getElementById('contact-mobile').value.trim(),
+            telegram_chat_id: document.getElementById('contact-telegram-id').value.trim(),
+            notify_email: document.getElementById('contact-notify-email').checked,
+            notify_telegram: document.getElementById('contact-notify-telegram').checked,
+            alert_on_defect: document.getElementById('contact-alert-defect').checked,
+            alert_on_weekly: document.getElementById('contact-alert-weekly').checked,
+            is_active: document.getElementById('contact-active').checked
+        };
+
+        if (!payload.email && !payload.mobile_number && !payload.telegram_chat_id) {
+            showBanner('contacts-feedback', 'Please enter at least an email address, mobile number, or Telegram Chat ID.', true);
+            return;
+        }
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
+
+        try {
+            const url = id ? `/api/notification-contacts/${encodeURIComponent(id)}` : '/api/notification-contacts';
+            const method = id ? 'PUT' : 'POST';
+            const res = await fetch(url, {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || 'Failed to save contact.');
+            }
+            closeContactForm();
+            showBanner('contacts-feedback', `${id ? 'Updated' : 'Added'} notification contact "${payload.full_name}".`);
+            await loadContacts();
+        } catch (err) {
+            showBanner('contacts-feedback', err.message, true);
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Save Contact';
+        }
+    }
+
+    function requestDeleteContact(id) {
+        const actions = document.getElementById(`contact-actions-${id}`);
+        const confirmBox = document.getElementById(`contact-confirm-${id}`);
+        if (actions && confirmBox) {
+            actions.style.display = 'none';
+            confirmBox.style.display = 'inline-flex';
+        }
+    }
+
+    function cancelDeleteContact(id) {
+        const actions = document.getElementById(`contact-actions-${id}`);
+        const confirmBox = document.getElementById(`contact-confirm-${id}`);
+        if (actions && confirmBox) {
+            confirmBox.style.display = 'none';
+            actions.style.display = 'inline-flex';
+        }
+    }
+
+    async function confirmDeleteContact(id, name) {
+        try {
+            const res = await fetch(`/api/notification-contacts/${encodeURIComponent(id)}`, { method: 'DELETE' });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || 'Failed to delete contact.');
+            }
+            showBanner('contacts-feedback', `Removed contact "${name}".`);
+            await loadContacts();
+        } catch (err) {
+            showBanner('contacts-feedback', err.message, true);
+        }
+    }
+
+    async function loadContacts() {
+        const tbody = document.getElementById('contacts-tbody');
+        try {
+            const res = await fetch('/api/notification-contacts');
+            const data = await res.json();
+            contactsList = Array.isArray(data.contacts) ? data.contacts : [];
+            tbody.innerHTML = '';
+
+            if (contactsList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #64748b; padding: 18px;">No notification contacts added yet. Click <strong>+ Add User / Contact</strong> above to add recipients.</td></tr>`;
+                return;
+            }
+
+            contactsList.forEach(c => {
+                const statusTag = c.is_active
+                    ? '<span class="tag tag-green">Active</span>'
+                    : '<span class="tag tag-slate">Paused</span>';
+
+                const channels = [
+                    c.notify_email && c.email ? '<span class="tag tag-blue">Email</span>' : '',
+                    c.notify_telegram && c.telegram_chat_id ? '<span class="tag tag-green">Telegram</span>' : ''
+                ].filter(Boolean).join(' ') || '<span class="tag tag-slate">None</span>';
+
+                const alerts = [
+                    c.alert_on_defect ? '<span class="tag tag-amber">Defect</span>' : '',
+                    c.alert_on_weekly ? '<span class="tag tag-blue">Weekly</span>' : ''
+                ].filter(Boolean).join(' ') || '<span class="tag tag-slate">None</span>';
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td data-label="User / Role">
+                        <strong>${escapeHtml(c.full_name)}</strong> ${statusTag}
+                        ${c.role_title ? `<div style="font-size: 8.5pt; color: #64748b;">${escapeHtml(c.role_title)}</div>` : ''}
+                    </td>
+                    <td data-label="Email Address">${c.email ? escapeHtml(c.email) : '<span style="color:#94a3b8;">—</span>'}</td>
+                    <td data-label="Mobile Number">${c.mobile_number ? escapeHtml(c.mobile_number) : '<span style="color:#94a3b8;">—</span>'}</td>
+                    <td data-label="Telegram Chat">${c.telegram_chat_id ? `<code>${escapeHtml(c.telegram_chat_id)}</code>` : '<span style="color:#94a3b8;">—</span>'}</td>
+                    <td data-label="Channels">${channels}</td>
+                    <td data-label="Checklist Alerts">${alerts}</td>
+                    <td data-label="Actions">
+                        <div id="contact-actions-${c.id}" style="display: inline-flex; gap: 4px; flex-wrap: wrap;">
+                            <button type="button" class="btn-sm" onclick="editContact(${c.id})" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">Edit</button>
+                            <button type="button" class="btn-sm" onclick="sendTestNotification(${c.id})" style="background: #f8fafc; color: #334155; border: 1px solid #cbd5e1;">Test</button>
+                            <button type="button" class="btn-sm" onclick="requestDeleteContact(${c.id})" style="background: #fff5f5; color: #c53030; border: 1px solid #feb2b2;">Delete</button>
+                        </div>
+                        <div id="contact-confirm-${c.id}" style="display: none; gap: 4px;">
+                            <button type="button" class="btn-sm" onclick="confirmDeleteContact(${c.id}, '${escapeHtml(c.full_name)}')" style="background: #c53030; color: #fff; border: none;">Confirm</button>
+                            <button type="button" class="btn-sm" onclick="cancelDeleteContact(${c.id})" style="background: #fff; color: #334155; border: 1px solid #cbd5e1;">No</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        } catch (err) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #c53030; padding: 18px;">Failed to load contacts: ${escapeHtml(err.message)}</td></tr>`;
+        }
+    }
+
+    async function sendTestNotification(contactId) {
+        const testBtn = document.getElementById('btn-test-all');
+        if (!contactId && testBtn) {
+            testBtn.disabled = true;
+            testBtn.textContent = 'Sending...';
+        }
+        try {
+            const res = await fetch('/api/notification-contacts/test', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(contactId ? { contactId } : {})
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || 'Failed to send test alert.');
+            }
+            const d = data.delivery || {};
+            const emailMsg = `Email: ${d.email?.status || 'n/a'} (${d.email?.count ?? 0} sent${d.email?.error ? ' — ' + d.email.error : ''})`;
+            const tgMsg = `Telegram: ${d.telegram?.status || 'n/a'} (${d.telegram?.sentCount ?? 0} sent${d.telegram?.errors?.length ? ' — ' + d.telegram.errors[0] : ''})`;
+            showBanner('contacts-feedback', `Test alert finished. ${emailMsg} | ${tgMsg}`);
+            await loadNotificationLogs();
+        } catch (err) {
+            showBanner('contacts-feedback', err.message, true);
+        } finally {
+            if (!contactId && testBtn) {
+                testBtn.disabled = false;
+                testBtn.textContent = '📣 Send Test Alert';
+            }
+        }
+    }
+
+    async function loadWeeklyReportPreview() {
+        const tbody = document.getElementById('weekly-breakdown-tbody');
+        try {
+            const res = await fetch('/api/weekly-checklist-report');
+            const data = await res.json();
+            if (!res.ok || !data.success || !data.report) {
+                throw new Error(data.error || 'Failed to load weekly report.');
+            }
+            const r = data.report;
+            document.getElementById('stat-period').textContent = r.periodStart && r.periodEnd ? `${r.periodStart} to ${r.periodEnd}` : 'Last 7 Days';
+            document.getElementById('stat-logged').textContent = r.totalLogged ?? 0;
+            document.getElementById('stat-defects').textContent = r.totalDefectsLogged ?? 0;
+            document.getElementById('stat-missing').textContent = r.missingSuitesCount ?? 0;
+
+            const callout = document.getElementById('missing-suites-callout');
+            if (r.missingSuites && r.missingSuites.length > 0) {
+                callout.innerHTML = `
+                    <div style="background: #fff5f5; border: 1px solid #feb2b2; border-left: 4px solid #c53030; padding: 12px 14px; border-radius: 4px; font-size: 9.5pt; color: #9b2c2c;">
+                        <strong>Missing Checklists (0 logs in past 7 days):</strong> ${r.missingSuites.map(s => escapeHtml(s.title)).join(', ')}
+                    </div>
+                `;
+            } else {
+                callout.innerHTML = `
+                    <div style="background: #f0fff4; border: 1px solid #9ae6b4; border-left: 4px solid #16a34a; padding: 12px 14px; border-radius: 4px; font-size: 9.5pt; color: #166534;">
+                        <strong>All Active Suites Covered:</strong> Every active inspection suite has at least one checklist logged over the past 7 days.
+                    </div>
+                `;
+            }
+
+            tbody.innerHTML = '';
+            if (!r.suiteBreakdown || r.suiteBreakdown.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #64748b; padding: 16px;">No active inspection suites configured.</td></tr>`;
+                return;
+            }
+            r.suiteBreakdown.forEach(s => {
+                const statusBadge = s.isMissing
+                    ? '<span class="tag tag-red">Missing (0 Logs)</span>'
+                    : '<span class="tag tag-green">Compliant</span>';
+                tbody.innerHTML += `
+                    <tr>
+                        <td data-label="Active Inspection Suite"><strong>${escapeHtml(s.title)}</strong></td>
+                        <td data-label="Logged (Last 7 Days)">${s.loggedCount}</td>
+                        <td data-label="Last Logged Date">${s.lastLoggedDate ? escapeHtml(s.lastLoggedDate) : '<span style="color:#94a3b8;">None this week</span>'}</td>
+                        <td data-label="Weekly Status">${statusBadge}</td>
+                    </tr>
+                `;
+            });
+        } catch (err) {
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #c53030; padding: 16px;">Error: ${escapeHtml(err.message)}</td></tr>`;
+        }
+    }
+
+    async function sendWeeklyReportNow() {
+        const btn = document.getElementById('btn-send-weekly');
+        btn.disabled = true;
+        btn.textContent = 'Sending Report...';
+        try {
+            const res = await fetch('/api/weekly-checklist-report', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ trigger: 'manual' })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || 'Failed to dispatch weekly report.');
+            }
+            const d = data.delivery || {};
+            const emailMsg = `Email: ${d.email?.status || 'n/a'} (${d.email?.count ?? 0} sent)`;
+            const tgMsg = `Telegram: ${d.telegram?.status || 'n/a'} (${d.telegram?.sentCount ?? 0} sent)`;
+            showBanner('weekly-feedback', `Weekly report processed (${data.report?.totalLogged ?? 0} logged, ${data.report?.missingSuitesCount ?? 0} missing). ${emailMsg} | ${tgMsg}`);
+            await loadWeeklyReportPreview();
+            await loadNotificationLogs();
+        } catch (err) {
+            showBanner('weekly-feedback', err.message, true);
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '📤 Send Weekly Report Now';
+        }
+    }
+
+    async function loadNotificationLogs() {
+        const tbody = document.getElementById('notification-logs-tbody');
+        try {
+            const res = await fetch('/api/notification-logs');
+            const data = await res.json();
+            const logs = Array.isArray(data.logs) ? data.logs : [];
+            tbody.innerHTML = '';
+
+            if (logs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #64748b; padding: 16px;">No notifications dispatched yet.</td></tr>`;
+                return;
+            }
+
+            logs.forEach(log => {
+                const statusClass = log.status === 'sent' ? 'tag-green' : log.status === 'partial' ? 'tag-amber' : log.status === 'skipped' ? 'tag-slate' : 'tag-red';
+                const eventLabel = log.event_type === 'defect_logged'
+                    ? 'Defect Logged'
+                    : log.event_type === 'weekly_report'
+                        ? 'Weekly Report'
+                        : 'Test Alert';
+                const dt = log.created_at ? new Date(log.created_at).toLocaleString() : '—';
+                const channelTagClass = log.channel === 'telegram' || log.channel === 'whatsapp' ? 'tag-green' : 'tag-blue';
+                tbody.innerHTML += `
+                    <tr>
+                        <td data-label="Date / Time" style="font-size: 8.5pt;">${escapeHtml(dt)}</td>
+                        <td data-label="Trigger Event">${escapeHtml(eventLabel)}</td>
+                        <td data-label="Channel"><span class="tag ${channelTagClass}">${escapeHtml(log.channel.toUpperCase())}</span></td>
+                        <td data-label="Recipients" style="font-size: 8.5pt;">${escapeHtml(log.recipient_summary || '—')}</td>
+                        <td data-label="Outcome"><span class="tag ${statusClass}">${escapeHtml(log.status.toUpperCase())}</span></td>
+                        <td data-label="Details" style="font-size: 8.5pt;">${escapeHtml(log.details || '')}</td>
+                    </tr>
+                `;
+            });
+        } catch (err) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #c53030; padding: 16px;">Failed to load history: ${escapeHtml(err.message)}</td></tr>`;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadContacts();
+        loadWeeklyReportPreview();
+        loadNotificationLogs();
+    });
+</script>
+</body>
+</html>

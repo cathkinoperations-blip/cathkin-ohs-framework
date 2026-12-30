@@ -91,17 +91,6 @@
                             🔍 Analyse Attachments
                         </button>
                     </div>
-                    <div style="margin-top: 12px;">
-                      <label for="analysis-comments" style="font-size: 12px; font-weight: 600; color: #4a5568; display: block; margin-bottom: 4px;">
-                        Optional Context / Comments for AI Analysis
-                      </label>
-                      <textarea
-                        id="analysis-comments"
-                        rows="2"
-                        placeholder="e.g., Mini-sub near Village 4; lock latch was found unlatched during morning patrol..."
-                        style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 13px; box-sizing: border-box; min-height: 58px;"
-                      ></textarea>
-                    </div>
                     <div class="file-hint"><strong>Required:</strong> 1 to 5 attachments. Click <em>Analyse Attachments</em> to trigger intake scanning.</div>
                     <div id="analyze-status" style="display: none; margin-top: 8px; font-size: 12px; font-weight: bold; color: #2b6cb0;"></div>
                 </div>
@@ -162,7 +151,7 @@
 
     <!-- Active Open Incidents Table Section -->
     <div class="section-card">
-        <div class="section-title">Active / Open Incidents Table</div>
+        <div class="section-title">⚡ Active / Open Incidents Table</div>
         <div style="overflow-x: auto;">
             <table class="table" id="incidents-table">
                 <thead>
@@ -281,22 +270,16 @@
                     }
 
                     const reporterInfo = inc.reported_by ? `<br><small style="color: #4a5568;"><strong>Reporter:</strong> ${inc.reported_by}</small>` : '';
-                    const detailUrl = `03_sub_gar_annexure_1_detail.html?id=${encodeURIComponent(inc.id)}`;
-                    const capaText = `Action: ${inc.corrective_action || 'N/A'} | Owner: ${inc.responsible_person || 'N/A'}`;
+
                     tbody.innerHTML += `
                         <tr>
                             <td>${new Date(inc.incident_date).toLocaleString()}${evidenceHtml}</td>
                             <td><strong>${inc.incident_type}</strong><br><small>${inc.location}</small>${reporterInfo}</td>
-                            <td><div class="line-clamp-3" title="${String(inc.description || '').replace(/"/g, '&quot;')}">${inc.description || ''}</div></td>
-                            <td><span style="background: #feebc8; color: #9c4221; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: bold; white-space: nowrap;">${inc.severity}</span></td>
-                            <td><div class="line-clamp-3" title="${capaText.replace(/"/g, '&quot;')}"><strong>Action:</strong> ${inc.corrective_action || 'N/A'}<br><strong>Owner:</strong> ${inc.responsible_person || 'N/A'}</div></td>
-                            <td><span style="background: #ebf8ff; color: #2b6cb0; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: bold; white-space: nowrap;">${inc.status}</span></td>
-                            <td>
-                                <div class="action-stack">
-                                    <a href="${detailUrl}" target="_self" class="btn-detail">View Detail</a>
-                                    <button type="button" onclick="openCloseModal('${inc.id}')" class="btn-close-action">Close &amp; Verify</button>
-                                </div>
-                            </td>
+                            <td>${inc.description}</td>
+                            <td><span style="background: #feebc8; color: #9c4221; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: bold;">${inc.severity}</span></td>
+                            <td><small><strong>Action:</strong> ${inc.corrective_action || 'N/A'}<br><strong>Owner:</strong> ${inc.responsible_person || 'N/A'}</small></td>
+                            <td><span style="background: #ebf8ff; color: #2b6cb0; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: bold;">${inc.status}</span></td>
+                            <td><button onclick="openCloseModal('${inc.id}')" style="background: #c53030; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold;">Close & Verify</button></td>
                         </tr>
                     `;
                 });
@@ -311,7 +294,6 @@
     // AI Intake Analysis
     async function analyzeEvidence() {
         const fileInput = document.getElementById('incident-image');
-        const commentsInput = document.getElementById('analysis-comments');
         const statusDiv = document.getElementById('analyze-status');
         const btn = document.getElementById('btn-analyze');
 
@@ -324,8 +306,6 @@
             alert('A maximum of 5 files is allowed.');
             return;
         }
-
-        const comments = commentsInput ? commentsInput.value.trim() : '';
 
         statusDiv.style.display = 'block';
         statusDiv.style.color = '#2b6cb0';
@@ -345,19 +325,13 @@
             const response = await fetch('/api/incidents?action=analyze-intake', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    action: 'analyze-intake',
-                    images: imagesPayload,
-                    comments: comments || null
-                })
+                body: JSON.stringify({ action: 'analyze-intake', images: imagesPayload })
             });
 
             const data = await response.json();
 
-            const rawAnalysis = Array.isArray(data.analysis) ? data.analysis[0] : data.analysis;
-
-            if (data.success && rawAnalysis) {
-                const ext = rawAnalysis;
+            if (data.success && data.analysis) {
+                const ext = data.analysis;
                 if (ext.incident_type) document.getElementById('incident-type').value = ext.incident_type;
                 if (ext.severity) document.getElementById('severity').value = ext.severity;
                 if (ext.location) document.getElementById('location').value = ext.location;

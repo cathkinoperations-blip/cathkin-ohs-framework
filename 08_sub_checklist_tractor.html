@@ -98,7 +98,8 @@
         .status-fail input:checked + span { color: #dc2626; background: #fee2e2; }
         .status-na input:checked + span { color: #64748b; background: #e2e8f0; }
 
-        .item-note { width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 9pt; box-sizing: border-box; }
+        .item-note { width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 9pt; box-sizing: border-box; font-family: inherit; line-height: 1.35; }
+        textarea.item-note { min-height: 46px; resize: vertical; }
 
         .btn { padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; border: none; font-size: 9pt; display: inline-flex; align-items: center; gap: 6px; }
         .btn-primary { background: #2563eb; color: white; }
@@ -109,8 +110,54 @@
         .dynamic-form-grid { display: flex; gap: 8px; flex-wrap: wrap; }
         .dynamic-form-grid input, .dynamic-form-grid select { padding: 8px; font-size: 9pt; border: 1px solid #cbd5e1; border-radius: 4px; flex: 1; min-width: 140px; }
 
-        .nav-footer-custom { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .nav-footer-custom { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; flex-wrap: wrap; }
         .action-footer { text-align: center; margin-top: 30px; }
+
+        @media (max-width: 768px) {
+            .card { padding: 14px; margin-bottom: 16px; }
+            .header-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .header-bar h1 { font-size: 14.5pt; line-height: 1.25; }
+            .mode-selector { width: 100%; }
+            .mode-btn { flex: 1; text-align: center; padding: 9px 8px; }
+            .meta-grid { grid-template-columns: 1fr; padding: 12px; gap: 12px; }
+            .dynamic-form-grid { flex-direction: column; }
+            .dynamic-form-grid input, .dynamic-form-grid select, .dynamic-form-grid button { width: 100%; min-width: 0; }
+            .btn-success { width: 100%; justify-content: center; }
+
+            table.responsive-cards { display: block; width: 100%; overflow-x: visible; }
+            table.responsive-cards thead { display: none; }
+            table.responsive-cards tbody { display: block; width: 100%; }
+            table.responsive-cards tr {
+                display: block;
+                width: 100%;
+                background: #ffffff;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                padding: 12px;
+                margin-bottom: 12px;
+                box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            }
+            table.responsive-cards td {
+                display: block;
+                width: 100% !important;
+                border: none;
+                padding: 4px 0;
+                text-align: left;
+            }
+            table.responsive-cards td[data-label]::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 7.5pt;
+                font-weight: 700;
+                text-transform: uppercase;
+                color: #64748b;
+                margin-bottom: 3px;
+                margin-top: 4px;
+            }
+            .status-toggle { display: flex; width: 100%; }
+            .status-toggle label { flex: 1; text-align: center; padding: 9px 6px; font-size: 9.5pt; }
+            textarea.item-note { min-height: 58px; font-size: 10pt; }
+        }
 
         @media print { 
             .btn, .nav-footer-custom, .dynamic-form-box, .status-toggle, .mode-selector, .screen-only-section { display: none !important; } 
@@ -125,9 +172,10 @@
 <body>
 
     <div class="nav-footer-custom">
-        <div style="display: flex; gap: 16px; align-items: center;">
+        <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
             <a href="08_checklists_inspections.html">&larr; Back to Module 08 Hub</a>
             <a href="08_inspection_history.html" style="font-weight: 600;">📊 View Audit History</a>
+            <a href="08_notifications.html" style="font-weight: 600;">🔔 Notifications &amp; Contacts</a>
         </div>
         <button class="btn btn-secondary" onclick="window.print()">🖨️ Print / Save PDF</button>
     </div>
@@ -187,15 +235,15 @@
                 <button class="btn btn-primary" onclick="addNewItem('tractor')">Save Item</button>
             </div>
         </div>
-        <table>
+        <table class="responsive-cards">
             <thead>
                 <tr>
-                    <th style="width: 20%;">Component</th>
-                    <th style="width: 30%;">Action Required / Check Details</th>
-                    <th style="width: 12%;">Frequency</th>
-                    <th style="width: 8%;">Risk</th>
-                    <th style="width: 18%;">Status</th>
-                    <th style="width: 12%;">Notes / Defects</th>
+                    <th style="width: 15%;">Component</th>
+                    <th style="width: 23%;">Action Required / Check Details</th>
+                    <th style="width: 9%;">Frequency</th>
+                    <th style="width: 7%;">Risk</th>
+                    <th style="width: 16%;">Status</th>
+                    <th style="width: 30%; min-width: 220px;">Notes / Defects</th>
                 </tr>
             </thead>
             <tbody id="tractor-tbody">
@@ -220,15 +268,15 @@
             </div>
         </div>
         
-        <table>
+        <table class="responsive-cards">
             <thead>
                 <tr>
-                    <th style="width: 20%;">Component</th>
-                    <th style="width: 30%;">Action Required / Check Details</th>
-                    <th style="width: 12%;">Frequency</th>
-                    <th style="width: 8%;">Risk</th>
-                    <th style="width: 18%;">Status</th>
-                    <th style="width: 12%;">Notes / Defects</th>
+                    <th style="width: 15%;">Component</th>
+                    <th style="width: 23%;">Action Required / Check Details</th>
+                    <th style="width: 9%;">Frequency</th>
+                    <th style="width: 7%;">Risk</th>
+                    <th style="width: 16%;">Status</th>
+                    <th style="width: 30%; min-width: 220px;">Notes / Defects</th>
                 </tr>
             </thead>
             <tbody id="slasher-tbody">
@@ -243,37 +291,19 @@
                 <span>3. Defect Remedy & Repair Action Log</span>
                 <button class="btn btn-secondary" onclick="addDefectRow()" style="font-size: 8pt; padding: 4px 10px;">+ Add Defect Entry</button>
             </h2>
-            <p style="font-size: 9pt; color: #64748b; margin-top: -6px;">Note: If any defects or equipment failures are logged below, a Manager/Admin credential check is strictly required to authorize submission.</p>
-            <table>
+            <p style="font-size: 9pt; color: #64748b; margin-top: -6px;">Record any equipment defects or corrective actions identified during this inspection. Optionally attach a photo and click <strong>Analyse with AI</strong> for an automated severity and repair suggestion.</p>
+            <table class="responsive-cards">
                 <thead>
                     <tr>
-                        <th style="width: 35%;">Defect / Issue Identified</th>
-                        <th style="width: 35%;">Corrective Action Taken</th>
-                        <th style="width: 15%;">Target Date</th>
-                        <th style="width: 15%;">Manager Sign-off Initials</th>
+                        <th style="width: 26%;">Defect / Issue Identified</th>
+                        <th style="width: 24%;">Photo &amp; Optional AI Analysis</th>
+                        <th style="width: 24%;">Corrective Action Taken</th>
+                        <th style="width: 13%;">Target Date</th>
+                        <th style="width: 13%;">Manager Sign-off Initials</th>
                     </tr>
                 </thead>
-                <tbody id="defect-tbody">
-                    <tr class="defect-row">
-                        <td><input type="text" class="item-note def-desc" placeholder="Describe issue (leave blank if none)..."></td>
-                        <td><input type="text" class="item-note def-action" placeholder="Action taken..."></td>
-                        <td><input type="date" class="item-note def-date"></td>
-                        <td><input type="text" class="item-note def-sign" placeholder="Initials"></td>
-                    </tr>
-                </tbody>
+                <tbody id="defect-tbody"></tbody>
             </table>
-            </div>
-
-            <!-- Secure Manager Database Authorization Box -->
-            <div id="manager-auth-box" style="background: #fffbeb; border: 1px solid #f59e0b; padding: 16px; border-radius: 6px; margin-top: 20px; display: none;">
-                <h4 style="margin: 0 0 6px 0; color: #b45309; font-size: 10pt;">🔒 Database Manager Defect Authorization Required</h4>
-                <p style="font-size: 9pt; color: #92400e; margin-bottom: 10px;">Defects have been flagged in this inspection log. Please authenticate with your username and password.</p>
-                <div style="display: flex; gap: 10px; max-width: 500px; flex-wrap: wrap;">
-                    <input type="text" id="manager-username-input" class="item-note" placeholder="Username (e.g. manager_test)" style="background: #fff; flex: 1; min-width: 180px;">
-                    <input type="password" id="manager-password-input" class="item-note" placeholder="Password / PIN" style="background: #fff; flex: 1; min-width: 150px;">
-                    <button type="button" class="btn btn-primary" onclick="verifyManagerUser()" style="background: #b45309; white-space: nowrap;">Verify User</button>
-                </div>
-                <span id="auth-status-msg" style="font-size: 8.5pt; font-weight: bold; margin-top: 6px; display: block;"></span>
             </div>
 
             <!-- AI Checklist Intake & Scan Section -->
@@ -333,11 +363,21 @@
         <button class="btn btn-success" id="submit-btn" onclick="submitInspectionLog()">💾 Submit & Save Inspection Log</button>
     </div>
 
+    <!-- Inline Modal for Defect Photo Preview -->
+    <div id="defect-photo-modal" onclick="if (event.target === this) closeDefectPhotoModal()" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); z-index: 2000; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background: #fff; border-radius: 8px; max-width: 720px; width: 100%; padding: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <strong style="color: #1e293b; font-size: 10pt;">Defect Photo Preview</strong>
+                <button type="button" onclick="closeDefectPhotoModal()" style="background: none; border: none; font-size: 16pt; cursor: pointer; color: #64748b;">&times;</button>
+            </div>
+            <img id="defect-photo-modal-img" src="" alt="Defect preview" style="width: 100%; max-height: 75vh; object-fit: contain; border-radius: 4px; background: #f8fafc;">
+        </div>
+    </div>
+
 <script>
-    const API_BASE = 'https://cathkin-ohs-framework.vercel.app/api';
+    const API_BASE = '/api';
     let allChecklistItems = [];
     let currentMode = 'Daily';
-    let managerAuthorized = false;
 
     async function fetchChecklistItems() {
         try {
@@ -403,14 +443,14 @@
                 <td>${item.description}</td>
                 <td><span style="font-size: 8.5pt; color: #475569; font-weight: 500;">${item.frequency}</span></td>
                 <td><span class="risk-badge ${riskClass}">${item.risk_level}</span></td>
-                <td>
+                <td data-label="Status">
                     <div class="status-toggle">
                         <label class="status-pass"><input type="radio" name="status-${item.id}" value="Pass"><span>Pass</span></label>
                         <label class="status-fail"><input type="radio" name="status-${item.id}" value="Fail"><span>Fail</span></label>
                         <label class="status-na"><input type="radio" name="status-${item.id}" value="NA"><span>N/A</span></label>
                     </div>
                 </td>
-                <td><input type="text" class="item-note" placeholder="Note..."></td>
+                <td data-label="Notes / Defects"><textarea class="item-note" rows="2" placeholder="Note or defect details..."></textarea></td>
             </tr>
         `;
     }
@@ -445,90 +485,340 @@
         }
     }
 
-    function addDefectRow() {
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function compressDefectImage(file, maxDimension = 1280, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    let { width, height } = img;
+                    if (width > maxDimension || height > maxDimension) {
+                        if (width >= height) {
+                            height = Math.round((height * maxDimension) / width);
+                            width = maxDimension;
+                        } else {
+                            width = Math.round((width * maxDimension) / height);
+                            height = maxDimension;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.onerror = () => reject(new Error('Could not read selected image file.'));
+                img.src = reader.result;
+            };
+            reader.onerror = () => reject(new Error('Failed to load image file.'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function processCorrectiveActionFile(file) {
+        if (file.type && file.type.startsWith('image/')) {
+            return compressDefectImage(file).then(dataUrl => ({
+                dataUrl,
+                name: file.name || 'action-photo.jpg',
+                isImage: true
+            }));
+        }
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+        if (!isPdf) {
+            return Promise.reject(new Error('Please select an image or PDF file.'));
+        }
+        if (file.size > 2 * 1024 * 1024) {
+            return Promise.reject(new Error('PDF file exceeds 2 MB limit for direct database storage.'));
+        }
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve({
+                dataUrl: reader.result,
+                name: file.name || 'corrective-action.pdf',
+                isImage: false
+            });
+            reader.onerror = () => reject(new Error('Failed to load attachment file.'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function openDefectPhotoModal(src, title = 'Defect Photo Preview') {
+        const modal = document.getElementById('defect-photo-modal');
+        const img = document.getElementById('defect-photo-modal-img');
+        const titleEl = modal?.querySelector('strong');
+        if (!modal || !img || !src) return;
+        if (titleEl) titleEl.textContent = title;
+        img.src = src;
+        modal.style.display = 'flex';
+    }
+
+    function closeDefectPhotoModal() {
+        const modal = document.getElementById('defect-photo-modal');
+        const img = document.getElementById('defect-photo-modal-img');
+        if (modal) modal.style.display = 'none';
+        if (img) img.src = '';
+    }
+
+    function addDefectRow(isInitial = false) {
         const tbody = document.getElementById('defect-tbody');
         const tr = document.createElement('tr');
         tr.className = 'defect-row';
+        tr.dataset.imageDataUrl = '';
+        tr.dataset.aiAnalysis = '';
+        tr.dataset.severity = 'Moderate';
+        tr.dataset.actionAttachmentDataUrl = '';
+        tr.dataset.actionAttachmentName = '';
+
         tr.innerHTML = `
-            <td><input type="text" class="item-note def-desc" placeholder="Describe issue..."></td>
-            <td><input type="text" class="item-note def-action" placeholder="Action taken..."></td>
-            <td><input type="date" class="item-note def-date"></td>
-            <td><input type="text" class="item-note def-sign" placeholder="Initials"></td>
+            <td data-label="Defect / Issue Identified" style="vertical-align: top;">
+                <textarea class="item-note def-desc" rows="2" placeholder="${isInitial ? 'Describe issue (leave blank if none)...' : 'Describe issue...'}"></textarea>
+            </td>
+            <td data-label="Photo & AI Analysis" style="vertical-align: top;">
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <input type="file" accept="image/*" class="def-image-input" style="display: none;">
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                        <button type="button" class="btn btn-secondary def-pick-btn" style="font-size: 7.8pt; padding: 5px 9px;">📷 Add Photo</button>
+                        <button type="button" class="btn btn-primary def-ai-btn" style="display: none; font-size: 7.8pt; padding: 5px 9px; background: #1d4ed8;">✨ Analyse with AI</button>
+                        <button type="button" class="btn btn-secondary def-clear-img-btn" style="display: none; font-size: 7.5pt; padding: 4px 7px; color: #b91c1c; background: #fff5f5; border: 1px solid #fecaca;">Remove</button>
+                    </div>
+                    <div class="def-preview-wrap" style="display: none; align-items: center; gap: 8px;">
+                        <img class="def-thumb" src="" alt="Defect photo" title="Click to enlarge" style="width: 64px; height: 48px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; cursor: pointer;">
+                        <span class="def-img-meta" style="font-size: 7.5pt; color: #64748b;">Photo attached</span>
+                    </div>
+                    <div class="def-ai-status" style="display: none; font-size: 7.8pt; padding: 6px 8px; border-radius: 4px;"></div>
+                </div>
+            </td>
+            <td data-label="Corrective Action Taken" style="vertical-align: top;">
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <textarea class="item-note def-action" rows="2" placeholder="Action taken..."></textarea>
+                    <input type="file" accept="image/*,application/pdf" class="def-action-file-input" style="display: none;">
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                        <button type="button" class="btn btn-secondary def-action-pick-btn" style="font-size: 7.8pt; padding: 5px 9px;">📎 Attach Action Proof</button>
+                        <button type="button" class="btn btn-secondary def-action-clear-btn" style="display: none; font-size: 7.5pt; padding: 4px 7px; color: #b91c1c; background: #fff5f5; border: 1px solid #fecaca;">Remove</button>
+                    </div>
+                    <div class="def-action-preview-wrap" style="display: none; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <img class="def-action-thumb" src="" alt="Corrective action proof" title="Click to enlarge" style="display: none; width: 56px; height: 42px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; cursor: pointer;">
+                        <span class="def-action-file-chip" style="font-size: 7.5pt; color: #334155; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 3px 7px; border-radius: 4px; word-break: break-word;"></span>
+                    </div>
+                    <div class="def-action-file-error" style="display: none; font-size: 7.8pt; padding: 5px 7px; border-radius: 4px; background: #fff5f5; color: #c53030; border: 1px solid #feb2b2;"></div>
+                </div>
+            </td>
+            <td data-label="Target Date" style="vertical-align: top;"><input type="date" class="item-note def-date"></td>
+            <td data-label="Manager Sign-off Initials" style="vertical-align: top;"><input type="text" class="item-note def-sign" placeholder="Initials"></td>
         `;
+
+        const fileInput = tr.querySelector('.def-image-input');
+        const pickBtn = tr.querySelector('.def-pick-btn');
+        const aiBtn = tr.querySelector('.def-ai-btn');
+        const clearBtn = tr.querySelector('.def-clear-img-btn');
+        const previewWrap = tr.querySelector('.def-preview-wrap');
+        const thumbImg = tr.querySelector('.def-thumb');
+        const aiStatusBox = tr.querySelector('.def-ai-status');
+
+        pickBtn.addEventListener('click', () => fileInput.click());
+        thumbImg.addEventListener('click', () => openDefectPhotoModal(tr.dataset.imageDataUrl));
+
+        fileInput.addEventListener('change', async () => {
+            const file = fileInput.files?.[0];
+            if (!file) return;
+            try {
+                pickBtn.textContent = 'Processing...';
+                const compressed = await compressDefectImage(file);
+                tr.dataset.imageDataUrl = compressed;
+                tr.dataset.aiAnalysis = '';
+                thumbImg.src = compressed;
+                previewWrap.style.display = 'flex';
+                aiBtn.style.display = 'inline-flex';
+                clearBtn.style.display = 'inline-flex';
+                pickBtn.textContent = '📷 Change Photo';
+                aiStatusBox.style.display = 'none';
+            } catch (err) {
+                aiStatusBox.style.display = 'block';
+                aiStatusBox.style.background = '#fff5f5';
+                aiStatusBox.style.color = '#c53030';
+                aiStatusBox.style.border = '1px solid #feb2b2';
+                aiStatusBox.textContent = err.message;
+                pickBtn.textContent = '📷 Add Photo';
+            }
+        });
+
+        clearBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            tr.dataset.imageDataUrl = '';
+            tr.dataset.aiAnalysis = '';
+            tr.dataset.severity = 'Moderate';
+            thumbImg.src = '';
+            previewWrap.style.display = 'none';
+            aiBtn.style.display = 'none';
+            clearBtn.style.display = 'none';
+            aiStatusBox.style.display = 'none';
+            pickBtn.textContent = '📷 Add Photo';
+        });
+
+        aiBtn.addEventListener('click', () => analyzeDefectRowPhoto(tr));
+
+        const actionFileInput = tr.querySelector('.def-action-file-input');
+        const actionPickBtn = tr.querySelector('.def-action-pick-btn');
+        const actionClearBtn = tr.querySelector('.def-action-clear-btn');
+        const actionPreviewWrap = tr.querySelector('.def-action-preview-wrap');
+        const actionThumbImg = tr.querySelector('.def-action-thumb');
+        const actionFileChip = tr.querySelector('.def-action-file-chip');
+        const actionFileErr = tr.querySelector('.def-action-file-error');
+
+        actionPickBtn.addEventListener('click', () => actionFileInput.click());
+        actionThumbImg.addEventListener('click', () => openDefectPhotoModal(tr.dataset.actionAttachmentDataUrl, 'Corrective Action Proof'));
+
+        actionFileInput.addEventListener('change', async () => {
+            const file = actionFileInput.files?.[0];
+            if (!file) return;
+            actionFileErr.style.display = 'none';
+            try {
+                actionPickBtn.textContent = 'Processing...';
+                const processed = await processCorrectiveActionFile(file);
+                tr.dataset.actionAttachmentDataUrl = processed.dataUrl;
+                tr.dataset.actionAttachmentName = processed.name;
+                if (processed.isImage) {
+                    actionThumbImg.src = processed.dataUrl;
+                    actionThumbImg.style.display = 'block';
+                } else {
+                    actionThumbImg.src = '';
+                    actionThumbImg.style.display = 'none';
+                }
+                actionFileChip.textContent = processed.isImage ? processed.name : `📄 ${processed.name}`;
+                actionPreviewWrap.style.display = 'flex';
+                actionClearBtn.style.display = 'inline-flex';
+                actionPickBtn.textContent = '📎 Change Proof';
+            } catch (err) {
+                actionFileErr.textContent = err.message;
+                actionFileErr.style.display = 'block';
+                actionPickBtn.textContent = '📎 Attach Action Proof';
+            }
+        });
+
+        actionClearBtn.addEventListener('click', () => {
+            actionFileInput.value = '';
+            tr.dataset.actionAttachmentDataUrl = '';
+            tr.dataset.actionAttachmentName = '';
+            actionThumbImg.src = '';
+            actionThumbImg.style.display = 'none';
+            actionFileChip.textContent = '';
+            actionPreviewWrap.style.display = 'none';
+            actionClearBtn.style.display = 'none';
+            actionFileErr.style.display = 'none';
+            actionPickBtn.textContent = '📎 Attach Action Proof';
+        });
+
         tbody.appendChild(tr);
+        return tr;
+    }
+
+    async function analyzeDefectRowPhoto(tr) {
+        const imageDataUrl = tr.dataset.imageDataUrl;
+        if (!imageDataUrl) return;
+
+        const aiBtn = tr.querySelector('.def-ai-btn');
+        const aiStatusBox = tr.querySelector('.def-ai-status');
+        const descInput = tr.querySelector('.def-desc');
+        const actionInput = tr.querySelector('.def-action');
+
+        aiBtn.disabled = true;
+        aiBtn.textContent = '⌛ Analysing...';
+        aiStatusBox.style.display = 'block';
+        aiStatusBox.style.background = '#eff6ff';
+        aiStatusBox.style.color = '#1e40af';
+        aiStatusBox.style.border = '1px solid #bfdbfe';
+        aiStatusBox.textContent = 'Analysing defect photo with AI...';
+
+        try {
+            const res = await fetch(`${API_BASE}/analyze-defect`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    imageBase64: imageDataUrl,
+                    mimeType: 'image/jpeg',
+                    equipmentName: 'Massey Ferguson 268 Xtra Tractor & Slasher',
+                    notes: descInput.value.trim()
+                })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success || !data.analysis) {
+                throw new Error(data.error || 'AI defect analysis failed.');
+            }
+
+            const analysis = data.analysis;
+            tr.dataset.aiAnalysis = JSON.stringify(analysis);
+            tr.dataset.severity = analysis.severity || 'Moderate';
+
+            if (!descInput.value.trim() && analysis.defect_summary) {
+                descInput.value = analysis.defect_summary;
+            }
+            if (!actionInput.value.trim() && analysis.recommended_action) {
+                actionInput.value = analysis.recommended_action;
+            }
+
+            const sevColor = analysis.severity === 'Critical' ? '#b91c1c' : analysis.severity === 'Moderate' ? '#b45309' : '#15803d';
+            aiStatusBox.style.background = '#f0fdf4';
+            aiStatusBox.style.color = '#1e293b';
+            aiStatusBox.style.border = '1px solid #86efac';
+            aiStatusBox.innerHTML = `
+                <div style="margin-bottom: 4px;"><strong style="color: ${sevColor};">AI Severity: ${escapeHtml(analysis.severity || 'Moderate')}</strong></div>
+                <div><strong>Finding:</strong> ${escapeHtml(analysis.defect_summary || '')}</div>
+                <div style="margin-top: 2px;"><strong>Risk:</strong> ${escapeHtml(analysis.safety_risk || '')}</div>
+                <div style="margin-top: 2px;"><strong>Action:</strong> ${escapeHtml(analysis.recommended_action || '')}</div>
+                <button type="button" class="btn-apply-ai-defect" style="margin-top: 5px; padding: 3px 8px; font-size: 7.5pt; background: #16a34a; color: #fff; border: none; border-radius: 3px; cursor: pointer;">Apply AI Text to Row</button>
+            `;
+            aiStatusBox.querySelector('.btn-apply-ai-defect').addEventListener('click', () => {
+                if (analysis.defect_summary) descInput.value = analysis.defect_summary;
+                if (analysis.recommended_action) actionInput.value = analysis.recommended_action;
+            });
+        } catch (err) {
+            aiStatusBox.style.background = '#fff5f5';
+            aiStatusBox.style.color = '#c53030';
+            aiStatusBox.style.border = '1px solid #feb2b2';
+            aiStatusBox.textContent = '⚠️ ' + err.message;
+        } finally {
+            aiBtn.disabled = false;
+            aiBtn.textContent = '✨ Re-analyse AI';
+        }
     }
 
     function getActiveDefects() {
         const defects = [];
         document.querySelectorAll('.defect-row').forEach(tr => {
             const desc = tr.querySelector('.def-desc').value.trim();
-            if (desc !== '') {
+            const imageUrl = tr.dataset.imageDataUrl || '';
+            const actionAttachment = tr.dataset.actionAttachmentDataUrl || '';
+            const actionAttachmentName = tr.dataset.actionAttachmentName || '';
+            const aiAnalysisRaw = tr.dataset.aiAnalysis || '';
+            if (desc !== '' || imageUrl !== '' || actionAttachment !== '') {
+                let parsedAi = null;
+                if (aiAnalysisRaw) {
+                    try { parsedAi = JSON.parse(aiAnalysisRaw); } catch { parsedAi = aiAnalysisRaw; }
+                }
                 defects.push({
-                    description: desc,
-                    action: tr.querySelector('.def-action').value,
+                    description: desc || 'Defect photo logged (see attached image)',
+                    action: tr.querySelector('.def-action').value.trim(),
                     targetDate: tr.querySelector('.def-date').value,
-                    signOff: tr.querySelector('.def-sign').value
+                    signOff: tr.querySelector('.def-sign').value.trim(),
+                    severity: tr.dataset.severity || 'Moderate',
+                    imageUrl: imageUrl || null,
+                    aiAnalysis: parsedAi,
+                    correctiveActionAttachment: actionAttachment || null,
+                    correctiveActionAttachmentName: actionAttachmentName || null
                 });
             }
         });
         return defects;
-    }
-
-    // Helper to evaluate and update manager auth box visibility
-    function checkAndUpdateManagerAuthVisibility() {
-        const defects = getActiveDefects();
-        const authBox = document.getElementById('manager-auth-box');
-        if (defects.length > 0) {
-            authBox.style.display = 'block';
-        } else {
-            authBox.style.display = 'none';
-            managerAuthorized = false;
-        }
-    }
-
-    // Real-time listener to toggle the manager password box if text is typed into defects
-    document.addEventListener('input', (e) => {
-        if (e.target.classList.contains('def-desc')) {
-            checkAndUpdateManagerAuthVisibility();
-        }
-    });
-
-    async function verifyManagerUser() {
-        const userInput = document.getElementById('manager-username-input').value.trim();
-        const pwdInput = document.getElementById('manager-password-input').value;
-        const statusMsg = document.getElementById('auth-status-msg');
-        
-        if (!userInput || !pwdInput) {
-            statusMsg.style.color = '#b91c1c';
-            statusMsg.textContent = 'Please enter both username and password.';
-            return;
-        }
-
-        try {
-            const response = await fetch(`${API_BASE}/verify-user`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username: userInput, password: pwdInput, requiredRole: 'Manager' })
-            });
-
-            const data = await response.json();
-
-            if (response.ok && data.authorized) {
-                managerAuthorized = true;
-                statusMsg.style.color = '#15803d';
-                statusMsg.textContent = `✓ Authorized successfully by ${data.fullName} (${data.role}).`;
-                document.getElementById('manager-username-input').disabled = true;
-                document.getElementById('manager-password-input').disabled = true;
-                document.getElementById('log-manager').value = `${data.firstName[0]}${data.surname[0]}`;
-            } else {
-                managerAuthorized = false;
-                statusMsg.style.color = '#b91c1c';
-                statusMsg.textContent = `✕ ${data.message || 'Authorization denied. Requires Manager or Admin role.'}`;
-            }
-        } catch (err) {
-            statusMsg.style.color = '#b91c1c';
-            statusMsg.textContent = 'Connection error verifying credentials against database.';
-        }
     }
 
     async function submitInspectionLog() {
@@ -540,12 +830,6 @@
         if (!operator) { alert('Please enter the Operator name before submitting.'); return; }
 
         const defects = getActiveDefects();
-
-        if (defects.length > 0 && !managerAuthorized) {
-            alert('⚠️ Action Blocked: This inspection contains logged defects. Valid Manager database credentials are required before submission can proceed.');
-            document.getElementById('manager-auth-box').scrollIntoView({ behavior: 'smooth' });
-            return;
-        }
 
         const ppe = Array.from(document.querySelectorAll('.ppe-check:checked')).map(el => el.value);
 
@@ -580,6 +864,7 @@
             results, 
             defects, 
             inspectionType: currentMode,
+            checklist_type: 'tractor',
             image_url: filesBase64.join(',')
         };
 
@@ -600,8 +885,14 @@
                             equipment_name: 'Massey Ferguson 268 Xtra',
                             operator_name: operator,
                             defect_description: defect.description,
-                            severity: 'Moderate',
-                            verified_by: manager || 'Manager'
+                            severity: defect.severity || 'Moderate',
+                            verified_by: defect.signOff || manager || 'Manager',
+                            image_url: defect.imageUrl,
+                            ai_analysis: defect.aiAnalysis,
+                            corrective_action: defect.action || null,
+                            target_date: defect.targetDate || null,
+                            corrective_action_attachment: defect.correctiveActionAttachment,
+                            corrective_action_attachment_name: defect.correctiveActionAttachmentName
                         })
                     });
                 }
@@ -616,6 +907,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('log-date').value = new Date().toISOString().split('T')[0];
+        addDefectRow(true);
         fetchChecklistItems();
     });
 
@@ -795,8 +1087,6 @@
 
         if (addedCount > 0) {
             console.log(`Successfully synced ${addedCount} failed item(s) to the Defect Remedy Action Log.`);
-            // Forcefully check and trigger the authorization box display
-            checkAndUpdateManagerAuthVisibility();
         }
     }
 </script>

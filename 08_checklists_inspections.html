@@ -20,10 +20,71 @@
         </div>
     </div>
 
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px 0; padding: 10px 14px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <a href="index.html" target="_self" class="btn-link" style="background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1;">&larr; Main Index</a>
+            <a href="08_notifications.html" target="_self" class="btn-link" style="background: #1a365d; color: #ffffff;">🔔 Notifications &amp; Contacts</a>
+            <a href="08_inspection_history.html" target="_self" class="btn-link" style="background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1;">📊 Audit History</a>
+            <a href="08_defect_history.html" target="_self" class="btn-link" style="background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1;">🛠️ Defect History</a>
+        </div>
+    </div>
+
     <h2>1. Executive Summary</h2>
     <p>Routine pre-start and periodic inspections prevent equipment failure, ensure worker safety, and maintain statutory compliance across estate operations. All pre-start checklists are logged physically on site by operators and submitted directly into the estate's operational management database.</p>
 
-    <h2>2. Operational Inspection Suite</h2>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 2px solid #e2e8f0; margin-top: 24px; margin-bottom: 12px; padding-bottom: 6px;">
+        <h2 style="margin: 0; border-bottom: none; padding-bottom: 0;">2. Operational Inspection Suite</h2>
+        <button type="button" id="toggle-add-suite-btn" onclick="toggleAddSuiteForm()" class="btn-link" style="border: none; cursor: pointer; background-color: #2b6cb0;">+ Add Inspection Suite</button>
+    </div>
+
+    <div id="suite-feedback" style="display: none; padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; font-size: 9.5pt;"></div>
+
+    <form id="add-suite-form" onsubmit="createInspectionSuite(event)" style="display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px; margin-bottom: 18px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h4 style="margin: 0; color: #1a365d; font-size: 10.5pt;">Add New Operational Inspection Suite</h4>
+            <button type="button" onclick="toggleAddSuiteForm(false)" style="background: transparent; border: none; color: #64748b; cursor: pointer; font-weight: bold; font-size: 11pt;">&times; Cancel</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
+            <div>
+                <label for="suite-title" style="display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px;">Suite Title *</label>
+                <input type="text" id="suite-title" required placeholder="e.g. Brushcutter Pre-Start Log" oninput="syncSuiteSlug()" style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff;">
+            </div>
+            <div>
+                <label for="suite-slug" style="display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px;">Category Slug *</label>
+                <input type="text" id="suite-slug" required placeholder="e.g. brushcutter" style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff;">
+            </div>
+            <div>
+                <label for="suite-status" style="display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px;">Status</label>
+                <select id="suite-status" style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff;">
+                    <option value="Active">Active</option>
+                    <option value="Under Development">Under Development</option>
+                </select>
+            </div>
+            <div>
+                <label for="suite-color" style="display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px;">Accent Color</label>
+                <select id="suite-color" style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff;">
+                    <option value="#3182ce">Blue (#3182ce)</option>
+                    <option value="#e53e3e">Red (#e53e3e)</option>
+                    <option value="#dd6b20">Orange (#dd6b20)</option>
+                    <option value="#38a169">Green (#38a169)</option>
+                    <option value="#718096">Slate (#718096)</option>
+                </select>
+            </div>
+            <div>
+                <label for="suite-order" style="display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px;">Display Order (optional)</label>
+                <input type="number" id="suite-order" min="1" placeholder="Auto" style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff;">
+            </div>
+        </div>
+        <div style="margin-top: 12px;">
+            <label for="suite-description" style="display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px;">Description</label>
+            <textarea id="suite-description" rows="2" placeholder="Routine safety inspection scope and frequency..." style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; font-family: inherit;"></textarea>
+        </div>
+        <div style="margin-top: 12px; display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" onclick="toggleAddSuiteForm(false)" style="padding: 8px 14px; border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 9pt;">Cancel</button>
+            <button type="submit" id="save-suite-btn" class="btn-link" style="border: none; cursor: pointer; background-color: #16a34a;">Save Inspection Suite</button>
+        </div>
+    </form>
+
     <div class="action-card-grid" id="category-grid">
         <div style="color: #64748b; padding: 20px;">Loading operational categories...</div>
     </div>
@@ -35,29 +96,246 @@
     </div>
 
     <div class="card mb-4" style="margin-top: 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 10px;">
             <h3 style="margin: 0;">Active Equipment Defects & Action Items</h3>
-            <a href="08_defect_history.html" style="font-size: 14px; text-decoration: none; color: #0284c7;">View Defect History &rarr;</a>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <button type="button" class="btn-link" onclick="toggleStandaloneDefectForm()" style="border: none; cursor: pointer; background-color: #2b6cb0; font-size: 9pt; padding: 7px 12px;">+ Log Defect</button>
+                <a href="08_defect_history.html" style="font-size: 14px; text-decoration: none; color: #0284c7;">View Defect History &rarr;</a>
+            </div>
         </div>
-        <table class="table" id="defects-table">
+
+        <div id="defect-feedback" style="display: none; padding: 10px 14px; border-radius: 4px; margin-bottom: 12px; font-size: 9.5pt;"></div>
+
+        <form id="standalone-defect-form" onsubmit="submitStandaloneDefect(event)" style="display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px; margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h4 style="margin: 0; color: #1a365d; font-size: 10.5pt;">Log Equipment or Site Defect</h4>
+                <button type="button" onclick="toggleStandaloneDefectForm(false)" style="background: transparent; border: none; color: #64748b; cursor: pointer; font-weight: bold; font-size: 11pt;">&times; Cancel</button>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                <div>
+                    <label for="std-def-equipment" style="display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px;">Equipment / Asset *</label>
+                    <input type="text" id="std-def-equipment" required placeholder="e.g. Massey Ferguson 268 Xtra" style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff;">
+                </div>
+                <div>
+                    <label for="std-def-operator" style="display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px;">Operator / Reported By</label>
+                    <input type="text" id="std-def-operator" placeholder="Operator name" style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff;">
+                </div>
+                <div>
+                    <label for="std-def-severity" style="display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px;">Severity</label>
+                    <select id="std-def-severity" style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff;">
+                        <option value="Minor">Minor</option>
+                        <option value="Moderate" selected>Moderate</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+            </div>
+            <div style="margin-top: 12px;">
+                <label for="std-def-image" style="display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px;">Defect Photo (Optional)</label>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <input type="file" id="std-def-image" accept="image/*" style="flex: 1; min-width: 220px; padding: 6px; background: #fff; border: 1px solid #cbd5e1; border-radius: 4px;">
+                    <button type="button" id="std-def-ai-btn" onclick="analyzeStandaloneDefectImage()" style="display: none; padding: 8px 14px; background: #1d4ed8; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 9pt;">✨ Analyse with AI</button>
+                    <button type="button" id="std-def-clear-btn" onclick="clearStandaloneDefectImage()" style="display: none; padding: 7px 10px; background: #fff5f5; color: #b91c1c; border: 1px solid #fecaca; border-radius: 4px; cursor: pointer; font-size: 8.5pt;">Remove Photo</button>
+                </div>
+                <div id="std-def-preview-wrap" style="display: none; margin-top: 8px; align-items: center; gap: 10px;">
+                    <img id="std-def-thumb" src="" alt="Defect preview" onclick="openDefectPreviewModal(this.src)" style="width: 84px; height: 64px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; cursor: pointer;">
+                    <span style="font-size: 8.5pt; color: #64748b;">Photo attached and compressed for storage.</span>
+                </div>
+                <div id="std-def-ai-result" style="display: none; margin-top: 8px; padding: 10px; border-radius: 4px; font-size: 8.5pt;"></div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px;">
+                <div>
+                    <label for="std-def-desc" style="display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px;">Defect Description *</label>
+                    <textarea id="std-def-desc" rows="2" required placeholder="Describe the defect or issue..." style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; font-family: inherit;"></textarea>
+                </div>
+                <div>
+                    <label for="std-def-action" style="display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px;">Corrective Action / Next Step</label>
+                    <textarea id="std-def-action" rows="2" placeholder="Recommended or completed repair..." style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; font-family: inherit;"></textarea>
+                </div>
+            </div>
+            <div style="margin-top: 12px;">
+                <label for="std-def-action-file" style="display: block; font-weight: 600; font-size: 8.5pt; color: #1e293b; margin-bottom: 4px;">Corrective Action Attachment (Optional Photo or PDF Receipt)</label>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <input type="file" id="std-def-action-file" accept="image/*,application/pdf" style="flex: 1; min-width: 200px; padding: 6px; background: #fff; border: 1px solid #cbd5e1; border-radius: 4px;">
+                    <button type="button" id="std-def-action-clear-btn" onclick="clearStandaloneActionAttachment()" style="display: none; padding: 7px 10px; background: #fff5f5; color: #b91c1c; border: 1px solid #fecaca; border-radius: 4px; cursor: pointer; font-size: 8.5pt;">Remove Attachment</button>
+                </div>
+                <div id="std-def-action-preview-wrap" style="display: none; margin-top: 8px; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <img id="std-def-action-thumb" src="" alt="Corrective action proof" onclick="openDefectPreviewModal(this.src)" style="display: none; width: 84px; height: 64px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; cursor: pointer;">
+                    <span id="std-def-action-name" style="font-size: 8.5pt; color: #334155; background: #fff; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 4px;"></span>
+                </div>
+            </div>
+            <div style="margin-top: 12px; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
+                <button type="button" onclick="toggleStandaloneDefectForm(false)" style="padding: 8px 14px; border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 9pt;">Cancel</button>
+                <button type="submit" id="std-def-save-btn" class="btn-link" style="border: none; cursor: pointer; background-color: #16a34a;">Save Defect</button>
+            </div>
+        </form>
+
+        <table class="table responsive-cards" id="defects-table">
             <thead>
                 <tr>
                     <th>Date</th>
                     <th>Equipment</th>
                     <th>Operator</th>
                     <th>Defect Description</th>
+                    <th>Evidence / AI</th>
                     <th>Severity</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody id="defects-table-body">
-                <tr><td colspan="7" class="text-center text-muted py-3" style="text-align: center; color: #64748b; padding: 15px;">Loading active defects...</td></tr>
+                <tr><td colspan="8" class="text-center text-muted py-3" style="text-align: center; color: #64748b; padding: 15px;">Loading active defects...</td></tr>
             </tbody>
         </table>
     </div>
 
+    <div id="defect-detail-modal" onclick="if (event.target === this) closeDefectPreviewModal()" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); z-index: 2000; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background: #fff; border-radius: 8px; max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <strong style="color: #1e293b; font-size: 10.5pt;">Defect Evidence &amp; AI Assessment</strong>
+                <button type="button" onclick="closeDefectPreviewModal()" style="background: none; border: none; font-size: 16pt; cursor: pointer; color: #64748b;">&times;</button>
+            </div>
+            <div id="defect-detail-modal-body"></div>
+        </div>
+    </div>
+
     <script>
+        let slugManuallyEdited = false;
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showSuiteFeedback(message, isError = false) {
+            const box = document.getElementById('suite-feedback');
+            if (!box) return;
+            box.textContent = message;
+            box.style.display = 'block';
+            box.style.backgroundColor = isError ? '#fff5f5' : '#f0fff4';
+            box.style.color = isError ? '#c53030' : '#22543d';
+            box.style.border = isError ? '1px solid #feb2b2' : '1px solid #9ae6b4';
+        }
+
+        function hideSuiteFeedback() {
+            const box = document.getElementById('suite-feedback');
+            if (box) box.style.display = 'none';
+        }
+
+        function toggleAddSuiteForm(forceState) {
+            const form = document.getElementById('add-suite-form');
+            const isOpen = form.style.display === 'block';
+            const nextState = typeof forceState === 'boolean' ? forceState : !isOpen;
+            form.style.display = nextState ? 'block' : 'none';
+            if (!nextState) {
+                form.reset();
+                slugManuallyEdited = false;
+            }
+        }
+
+        function syncSuiteSlug() {
+            if (slugManuallyEdited) return;
+            const title = document.getElementById('suite-title').value;
+            const slug = title
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+            document.getElementById('suite-slug').value = slug;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const slugInput = document.getElementById('suite-slug');
+            if (slugInput) {
+                slugInput.addEventListener('input', () => {
+                    slugManuallyEdited = slugInput.value.trim().length > 0;
+                });
+            }
+        });
+
+        async function createInspectionSuite(event) {
+            event.preventDefault();
+            hideSuiteFeedback();
+
+            const title = document.getElementById('suite-title').value.trim();
+            const category_slug = document.getElementById('suite-slug').value.trim();
+            const description = document.getElementById('suite-description').value.trim();
+            const status = document.getElementById('suite-status').value;
+            const border_color = document.getElementById('suite-color').value;
+            const display_order = document.getElementById('suite-order').value;
+            const saveBtn = document.getElementById('save-suite-btn');
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Saving...';
+
+            try {
+                const response = await fetch('/api/checklist-categories', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        title,
+                        category_slug,
+                        description,
+                        status,
+                        border_color,
+                        display_order: display_order ? Number(display_order) : undefined
+                    })
+                });
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                    throw new Error(data.error || 'Failed to create inspection suite.');
+                }
+                toggleAddSuiteForm(false);
+                showSuiteFeedback(`Added inspection suite "${title}".`);
+                await loadChecklistCategories();
+            } catch (err) {
+                showSuiteFeedback(err.message, true);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Save Inspection Suite';
+            }
+        }
+
+        function requestSuiteDelete(cardKey) {
+            const defaultActions = document.getElementById(`suite-actions-${cardKey}`);
+            const confirmActions = document.getElementById(`suite-confirm-${cardKey}`);
+            if (defaultActions && confirmActions) {
+                defaultActions.style.display = 'none';
+                confirmActions.style.display = 'flex';
+            }
+        }
+
+        function cancelSuiteDelete(cardKey) {
+            const defaultActions = document.getElementById(`suite-actions-${cardKey}`);
+            const confirmActions = document.getElementById(`suite-confirm-${cardKey}`);
+            if (defaultActions && confirmActions) {
+                confirmActions.style.display = 'none';
+                defaultActions.style.display = 'flex';
+            }
+        }
+
+        async function confirmSuiteDelete(id, slug, title) {
+            hideSuiteFeedback();
+            try {
+                const query = id !== '' && id !== 'undefined' && id !== 'null'
+                    ? `id=${encodeURIComponent(id)}`
+                    : `slug=${encodeURIComponent(slug)}`;
+                const response = await fetch(`/api/checklist-categories?${query}`, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                    throw new Error(data.error || 'Failed to delete inspection suite.');
+                }
+                showSuiteFeedback(`Deleted inspection suite "${title}".`);
+                await loadChecklistCategories();
+            } catch (err) {
+                showSuiteFeedback(err.message, true);
+            }
+        }
+
         async function loadChecklistCategories() {
             try {
                 const response = await fetch('/api/checklist-categories');
@@ -66,30 +344,440 @@
                 const grid = document.getElementById('category-grid');
                 grid.innerHTML = '';
 
-                if (data && data.length > 0) {
-                    data.forEach(cat => {
+                if (Array.isArray(data) && data.length > 0) {
+                    data.forEach((cat, index) => {
                         const isDev = cat.status === 'Under Development';
-                        const linkTarget = isDev ? '#' : `08_sub_checklist_dynamic.html?category=${cat.category_slug}`;
-                        const onClickAttr = isDev ? `onclick="alert('This checklist is scheduled for future development.'); return false;"` : '';
+                        const linkTarget = isDev ? '#' : `08_sub_checklist_dynamic.html?category=${encodeURIComponent(cat.category_slug || '')}`;
+                        const onClickAttr = isDev
+                            ? `onclick="showSuiteFeedback('This checklist is scheduled for future development.', true); return false;"`
+                            : '';
                         const btnBg = isDev ? 'background-color: #718096;' : '';
-                        const btnText = isDev ? 'Under Development' : `Open ${cat.title} &rarr;`;
-                        const borderStyle = cat.border_color ? `border-left: 4px solid ${cat.border_color};` : '';
+                        const btnText = isDev ? 'Under Development' : `Open ${escapeHtml(cat.title)} &rarr;`;
+                        const borderStyle = cat.border_color ? `border-left: 4px solid ${escapeHtml(cat.border_color)};` : '';
+                        const cardKey = `${cat.id ?? 'idx'}-${index}`;
+                        const safeId = escapeHtml(cat.id ?? '');
+                        const safeSlug = escapeHtml(cat.category_slug ?? '');
+                        const safeTitle = escapeHtml(cat.title ?? 'Untitled Suite');
 
-                        grid.innerHTML += `
-                            <div class="action-card" style="${borderStyle}">
-                                <div>
-                                    <h4>${cat.title}</h4>
-                                    <p>${cat.description}</p>
-                                </div>
+                        const cardEl = document.createElement('div');
+                        cardEl.className = 'action-card';
+                        if (borderStyle) cardEl.setAttribute('style', borderStyle);
+
+                        cardEl.innerHTML = `
+                            <div>
+                                <h4>${safeTitle}</h4>
+                                <p>${escapeHtml(cat.description || '')}</p>
+                            </div>
+                            <div id="suite-actions-${cardKey}" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
                                 <a href="${linkTarget}" class="btn-link" style="${btnBg}" ${onClickAttr} target="_self">${btnText}</a>
+                                <button type="button" class="btn-delete-suite" style="padding: 8px 12px; background-color: #fff5f5; color: #c53030; border: 1px solid #feb2b2; border-radius: 4px; cursor: pointer; font-size: 9pt; font-weight: bold;">Delete</button>
+                            </div>
+                            <div id="suite-confirm-${cardKey}" style="display: none; justify-content: space-between; align-items: center; gap: 8px; background: #fff5f5; border: 1px solid #feb2b2; border-radius: 4px; padding: 8px 10px;">
+                                <span style="font-size: 8.5pt; color: #9b2c2c; font-weight: 600;">Delete this suite?</span>
+                                <div style="display: flex; gap: 6px;">
+                                    <button type="button" class="btn-confirm-delete" style="padding: 5px 10px; background: #c53030; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 8.5pt; font-weight: bold;">Confirm</button>
+                                    <button type="button" class="btn-cancel-delete" style="padding: 5px 10px; background: #fff; color: #334155; border: 1px solid #cbd5e1; border-radius: 4px; cursor: pointer; font-size: 8.5pt;">Cancel</button>
+                                </div>
                             </div>
                         `;
+
+                        cardEl.querySelector('.btn-delete-suite').addEventListener('click', () => requestSuiteDelete(cardKey));
+                        cardEl.querySelector('.btn-cancel-delete').addEventListener('click', () => cancelSuiteDelete(cardKey));
+                        cardEl.querySelector('.btn-confirm-delete').addEventListener('click', () =>
+                            confirmSuiteDelete(cat.id ?? '', cat.category_slug ?? '', cat.title || 'Untitled Suite')
+                        );
+
+                        grid.appendChild(cardEl);
                     });
                 } else {
-                    grid.innerHTML = `<p style="color: #64748b;">No categories configured.</p>`;
+                    grid.innerHTML = `<p style="color: #64748b;">No categories configured. Click "+ Add Inspection Suite" above to create one.</p>`;
                 }
             } catch (err) {
                 console.error('Failed to load categories:', err);
+            }
+        }
+
+        let standaloneDefectImageDataUrl = '';
+        let standaloneDefectAiAnalysis = null;
+        let standaloneActionAttachmentDataUrl = '';
+        let standaloneActionAttachmentName = '';
+        let loadedActiveDefects = [];
+
+        function showDefectFeedback(message, isError = false) {
+            const box = document.getElementById('defect-feedback');
+            if (!box) return;
+            box.textContent = message;
+            box.style.display = 'block';
+            box.style.backgroundColor = isError ? '#fff5f5' : '#f0fff4';
+            box.style.color = isError ? '#c53030' : '#22543d';
+            box.style.border = isError ? '1px solid #feb2b2' : '1px solid #9ae6b4';
+        }
+
+        function compressDefectImage(file, maxDimension = 1280, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxDimension || height > maxDimension) {
+                            if (width >= height) {
+                                height = Math.round((height * maxDimension) / width);
+                                width = maxDimension;
+                            } else {
+                                width = Math.round((width * maxDimension) / height);
+                                height = maxDimension;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => reject(new Error('Could not read selected image file.'));
+                    img.src = reader.result;
+                };
+                reader.onerror = () => reject(new Error('Failed to load image file.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function processCorrectiveActionFile(file) {
+            if (file.type && file.type.startsWith('image/')) {
+                return compressDefectImage(file).then(dataUrl => ({
+                    dataUrl,
+                    name: file.name || 'action-photo.jpg',
+                    isImage: true
+                }));
+            }
+            const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+            if (!isPdf) {
+                return Promise.reject(new Error('Please select an image or PDF file.'));
+            }
+            if (file.size > 2 * 1024 * 1024) {
+                return Promise.reject(new Error('PDF file exceeds 2 MB limit for direct database storage.'));
+            }
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve({
+                    dataUrl: reader.result,
+                    name: file.name || 'corrective-action.pdf',
+                    isImage: false
+                });
+                reader.onerror = () => reject(new Error('Failed to load attachment file.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function toggleStandaloneDefectForm(forceState) {
+            const form = document.getElementById('standalone-defect-form');
+            const isOpen = form.style.display === 'block';
+            const nextState = typeof forceState === 'boolean' ? forceState : !isOpen;
+            form.style.display = nextState ? 'block' : 'none';
+            if (!nextState) {
+                form.reset();
+                clearStandaloneDefectImage();
+                clearStandaloneActionAttachment();
+            }
+        }
+
+        function clearStandaloneDefectImage() {
+            const fileInput = document.getElementById('std-def-image');
+            if (fileInput) fileInput.value = '';
+            standaloneDefectImageDataUrl = '';
+            standaloneDefectAiAnalysis = null;
+            document.getElementById('std-def-preview-wrap').style.display = 'none';
+            document.getElementById('std-def-ai-btn').style.display = 'none';
+            document.getElementById('std-def-clear-btn').style.display = 'none';
+            document.getElementById('std-def-ai-result').style.display = 'none';
+            document.getElementById('std-def-thumb').src = '';
+        }
+
+        function clearStandaloneActionAttachment() {
+            const fileInput = document.getElementById('std-def-action-file');
+            if (fileInput) fileInput.value = '';
+            standaloneActionAttachmentDataUrl = '';
+            standaloneActionAttachmentName = '';
+            document.getElementById('std-def-action-preview-wrap').style.display = 'none';
+            document.getElementById('std-def-action-clear-btn').style.display = 'none';
+            document.getElementById('std-def-action-thumb').src = '';
+            document.getElementById('std-def-action-thumb').style.display = 'none';
+            document.getElementById('std-def-action-name').textContent = '';
+        }
+
+        async function analyzeStandaloneDefectImage() {
+            if (!standaloneDefectImageDataUrl) return;
+            const btn = document.getElementById('std-def-ai-btn');
+            const resultBox = document.getElementById('std-def-ai-result');
+            const descEl = document.getElementById('std-def-desc');
+            const actionEl = document.getElementById('std-def-action');
+            const sevEl = document.getElementById('std-def-severity');
+            const equipEl = document.getElementById('std-def-equipment');
+
+            btn.disabled = true;
+            btn.textContent = '⌛ Analysing...';
+            resultBox.style.display = 'block';
+            resultBox.style.background = '#eff6ff';
+            resultBox.style.color = '#1e40af';
+            resultBox.style.border = '1px solid #bfdbfe';
+            resultBox.textContent = 'Analysing defect photo with AI...';
+
+            try {
+                const res = await fetch('/api/analyze-defect', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        imageBase64: standaloneDefectImageDataUrl,
+                        mimeType: 'image/jpeg',
+                        equipmentName: equipEl.value.trim(),
+                        notes: descEl.value.trim()
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success || !data.analysis) {
+                    throw new Error(data.error || 'AI defect analysis failed.');
+                }
+                const analysis = data.analysis;
+                standaloneDefectAiAnalysis = analysis;
+
+                if (analysis.severity && ['Minor', 'Moderate', 'Critical'].includes(analysis.severity)) {
+                    sevEl.value = analysis.severity;
+                }
+                if (!descEl.value.trim() && analysis.defect_summary) {
+                    descEl.value = analysis.defect_summary;
+                }
+                if (!actionEl.value.trim() && analysis.recommended_action) {
+                    actionEl.value = analysis.recommended_action;
+                }
+
+                resultBox.style.background = '#f0fdf4';
+                resultBox.style.color = '#1e293b';
+                resultBox.style.border = '1px solid #86efac';
+                resultBox.innerHTML = `
+                    <div><strong>AI Severity:</strong> ${escapeHtml(analysis.severity || 'Moderate')}</div>
+                    <div style="margin-top: 3px;"><strong>Finding:</strong> ${escapeHtml(analysis.defect_summary || '')}</div>
+                    <div style="margin-top: 3px;"><strong>Risk:</strong> ${escapeHtml(analysis.safety_risk || '')}</div>
+                    <div style="margin-top: 3px;"><strong>Recommended Action:</strong> ${escapeHtml(analysis.recommended_action || '')}</div>
+                `;
+            } catch (err) {
+                resultBox.style.background = '#fff5f5';
+                resultBox.style.color = '#c53030';
+                resultBox.style.border = '1px solid #feb2b2';
+                resultBox.textContent = '⚠️ ' + err.message;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '✨ Re-analyse AI';
+            }
+        }
+
+        async function submitStandaloneDefect(event) {
+            event.preventDefault();
+            const saveBtn = document.getElementById('std-def-save-btn');
+            const equipment_name = document.getElementById('std-def-equipment').value.trim();
+            const operator_name = document.getElementById('std-def-operator').value.trim() || 'Unknown Operator';
+            const severity = document.getElementById('std-def-severity').value;
+            const defect_description = document.getElementById('std-def-desc').value.trim();
+            const corrective_action = document.getElementById('std-def-action').value.trim();
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Saving...';
+
+            try {
+                const res = await fetch('/api/save-defect', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        equipment_name,
+                        operator_name,
+                        defect_description,
+                        severity,
+                        image_url: standaloneDefectImageDataUrl || null,
+                        ai_analysis: standaloneDefectAiAnalysis,
+                        corrective_action: corrective_action || null,
+                        corrective_action_attachment: standaloneActionAttachmentDataUrl || null,
+                        corrective_action_attachment_name: standaloneActionAttachmentName || null
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.error || 'Failed to save defect.');
+                }
+                toggleStandaloneDefectForm(false);
+                showDefectFeedback(`Logged defect for "${equipment_name}".`);
+                await loadActiveDefects();
+            } catch (err) {
+                showDefectFeedback(err.message, true);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Save Defect';
+            }
+        }
+
+        let modalActionAttachmentDataUrl = '';
+        let modalActionAttachmentName = '';
+
+        function renderAttachmentBlock(dataUrl, fileName, label) {
+            if (!dataUrl) return '';
+            const safeName = escapeHtml(fileName || 'Attachment');
+            const isImg = dataUrl.startsWith('data:image/');
+            if (isImg) {
+                return `
+                    <div style="margin-top: 8px; padding: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        <div style="font-size: 8.5pt; font-weight: 700; color: #1e293b; margin-bottom: 6px;">${escapeHtml(label)} (${safeName})</div>
+                        <img src="${escapeHtml(dataUrl)}" alt="${safeName}" style="width: 100%; max-height: 40vh; object-fit: contain; border-radius: 4px; background: #fff;">
+                    </div>
+                `;
+            }
+            return `
+                <div style="margin-top: 8px; padding: 8px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <span style="font-size: 9pt; color: #1e293b;"><strong>${escapeHtml(label)}:</strong> 📄 ${safeName}</span>
+                    <a href="${escapeHtml(dataUrl)}" download="${safeName}" style="padding: 5px 10px; background: #2563eb; color: #fff; border-radius: 4px; text-decoration: none; font-size: 8.5pt; font-weight: 600;">Download File</a>
+                </div>
+            `;
+        }
+
+        function openDefectPreviewModal(srcOrIndex) {
+            const modal = document.getElementById('defect-detail-modal');
+            const body = document.getElementById('defect-detail-modal-body');
+            if (!modal || !body) return;
+
+            if (typeof srcOrIndex === 'number') {
+                const d = loadedActiveDefects[srcOrIndex];
+                if (!d) return;
+                modalActionAttachmentDataUrl = d.corrective_action_attachment || '';
+                modalActionAttachmentName = d.corrective_action_attachment_name || '';
+
+                let parsedAi = null;
+                if (d.ai_analysis) {
+                    try { parsedAi = typeof d.ai_analysis === 'string' ? JSON.parse(d.ai_analysis) : d.ai_analysis; } catch { parsedAi = d.ai_analysis; }
+                }
+                let html = '';
+                if (d.image_url) {
+                    html += `<img src="${escapeHtml(d.image_url)}" alt="Defect evidence" style="width: 100%; max-height: 45vh; object-fit: contain; border-radius: 4px; background: #f8fafc; margin-bottom: 12px;">`;
+                }
+                html += `<p style="margin: 4px 0;"><strong>Equipment:</strong> ${escapeHtml(d.equipment_name)}</p>`;
+                html += `<p style="margin: 4px 0;"><strong>Description:</strong> ${escapeHtml(d.defect_description)}</p>`;
+                if (d.corrective_action) {
+                    html += `<p style="margin: 4px 0;"><strong>Corrective Action:</strong> ${escapeHtml(d.corrective_action)}</p>`;
+                }
+                if (d.corrective_action_attachment) {
+                    html += renderAttachmentBlock(d.corrective_action_attachment, d.corrective_action_attachment_name, 'Corrective Action Attachment');
+                }
+                if (parsedAi && typeof parsedAi === 'object') {
+                    html += `
+                        <div style="margin-top: 10px; padding: 10px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; font-size: 9pt;">
+                            <div><strong>AI Assessment (${escapeHtml(parsedAi.severity || d.severity)}):</strong> ${escapeHtml(parsedAi.defect_summary || '')}</div>
+                            ${parsedAi.safety_risk ? `<div style="margin-top: 4px;"><strong>Safety Risk:</strong> ${escapeHtml(parsedAi.safety_risk)}</div>` : ''}
+                            ${parsedAi.recommended_action ? `<div style="margin-top: 4px;"><strong>Recommended Action:</strong> ${escapeHtml(parsedAi.recommended_action)}</div>` : ''}
+                        </div>
+                    `;
+                }
+
+                html += `
+                    <div style="margin-top: 14px; padding: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        <div style="font-weight: 700; font-size: 9pt; color: #1a365d; margin-bottom: 8px;">Update Corrective Action &amp; Attachment</div>
+                        <textarea id="modal-action-text" rows="2" placeholder="Describe repair / corrective action taken..." style="width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 4px; font-family: inherit; font-size: 9pt;">${escapeHtml(d.corrective_action || '')}</textarea>
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px;">
+                            <input type="file" id="modal-action-file" accept="image/*,application/pdf" style="flex: 1; min-width: 180px; background: #fff; padding: 5px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 8.5pt;">
+                            <button type="button" onclick="clearModalActionAttachment()" style="padding: 6px 10px; background: #fff5f5; color: #b91c1c; border: 1px solid #fecaca; border-radius: 4px; cursor: pointer; font-size: 8pt;">Clear File</button>
+                        </div>
+                        <div id="modal-action-status" style="margin-top: 6px; font-size: 8.5pt; color: #475569;">${modalActionAttachmentName ? `Current file: ${escapeHtml(modalActionAttachmentName)}` : ''}</div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 10px;">
+                            <button type="button" id="modal-save-action-btn" onclick="saveModalCorrectiveAction('${escapeHtml(d.id)}', false)" style="padding: 7px 12px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 8.5pt; font-weight: 600;">Save Action &amp; Proof</button>
+                            <button type="button" id="modal-close-defect-btn" onclick="saveModalCorrectiveAction('${escapeHtml(d.id)}', true)" style="padding: 7px 12px; background: #16a34a; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 8.5pt; font-weight: 600;">Save &amp; Close Defect</button>
+                        </div>
+                    </div>
+                `;
+                body.innerHTML = html;
+
+                const modalFileInput = document.getElementById('modal-action-file');
+                const modalStatus = document.getElementById('modal-action-status');
+                if (modalFileInput) {
+                    modalFileInput.addEventListener('change', async () => {
+                        const file = modalFileInput.files?.[0];
+                        if (!file) return;
+                        try {
+                            modalStatus.style.color = '#1d4ed8';
+                            modalStatus.textContent = 'Processing attachment...';
+                            const processed = await processCorrectiveActionFile(file);
+                            modalActionAttachmentDataUrl = processed.dataUrl;
+                            modalActionAttachmentName = processed.name;
+                            modalStatus.style.color = '#15803d';
+                            modalStatus.textContent = `Ready to save: ${processed.name}`;
+                        } catch (err) {
+                            modalStatus.style.color = '#c53030';
+                            modalStatus.textContent = err.message;
+                        }
+                    });
+                }
+            } else {
+                body.innerHTML = `<img src="${escapeHtml(srcOrIndex)}" alt="Defect preview" style="width: 100%; max-height: 70vh; object-fit: contain; border-radius: 4px; background: #f8fafc;">`;
+            }
+            modal.style.display = 'flex';
+        }
+
+        function clearModalActionAttachment() {
+            const input = document.getElementById('modal-action-file');
+            const status = document.getElementById('modal-action-status');
+            if (input) input.value = '';
+            modalActionAttachmentDataUrl = '';
+            modalActionAttachmentName = '';
+            if (status) {
+                status.style.color = '#64748b';
+                status.textContent = 'Attachment cleared (click Save to update record).';
+            }
+        }
+
+        async function saveModalCorrectiveAction(id, closeDefectAfter = false) {
+            const actionText = document.getElementById('modal-action-text')?.value.trim() || '';
+            const statusBox = document.getElementById('modal-action-status');
+            const saveBtn = document.getElementById('modal-save-action-btn');
+            const closeBtn = document.getElementById('modal-close-defect-btn');
+            if (saveBtn) saveBtn.disabled = true;
+            if (closeBtn) closeBtn.disabled = true;
+
+            try {
+                const endpoint = closeDefectAfter ? '/api/defects?action=close' : '/api/defects?action=update-action';
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id,
+                        corrective_action: actionText || null,
+                        corrective_action_attachment: modalActionAttachmentDataUrl || null,
+                        corrective_action_attachment_name: modalActionAttachmentName || null
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.error || 'Failed to update defect.');
+                }
+                closeDefectPreviewModal();
+                showDefectFeedback(closeDefectAfter ? 'Corrective action saved and defect closed.' : 'Corrective action & attachment saved.');
+                await loadActiveDefects();
+            } catch (err) {
+                if (statusBox) {
+                    statusBox.style.color = '#c53030';
+                    statusBox.textContent = err.message;
+                }
+            } finally {
+                if (saveBtn) saveBtn.disabled = false;
+                if (closeBtn) closeBtn.disabled = false;
+            }
+        }
+
+        function closeDefectPreviewModal() {
+            const modal = document.getElementById('defect-detail-modal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function parseAiSummary(aiRaw) {
+            if (!aiRaw) return null;
+            try {
+                return typeof aiRaw === 'string' ? JSON.parse(aiRaw) : aiRaw;
+            } catch {
+                return null;
             }
         }
 
@@ -103,32 +791,75 @@
                 tbody.innerHTML = '';
 
                 if (data.success && data.defects && data.defects.length > 0) {
-                    data.defects.forEach(d => {
-                        if (d.status !== 'Closed' && d.status !== 'Verified & Closed') {
-                            tbody.innerHTML += `
-                                <tr>
-                                    <td>${new Date(d.created_at).toLocaleDateString()}</td>
-                                    <td><strong>${d.equipment_name}</strong></td>
-                                    <td>${d.operator_name || 'N/A'}</td>
-                                    <td>${d.defect_description}</td>
-                                    <td><span class="badge bg-warning text-dark">${d.severity}</span></td>
-                                    <td>${d.status}</td>
-                                    <td><button class="btn btn-sm btn-outline-danger" onclick="resolveDefect('${d.id}')" style="padding: 4px 8px; cursor: pointer;">Close</button></td>
-                                </tr>
-                            `;
-                        }
+                    loadedActiveDefects = data.defects.filter(d => d.status !== 'Closed' && d.status !== 'Verified & Closed');
+                    if (loadedActiveDefects.length === 0) {
+                        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: #64748b; padding: 15px;">No active defects found.</td></tr>`;
+                        return;
+                    }
+                    loadedActiveDefects.forEach((d, idx) => {
+                        const aiObj = parseAiSummary(d.ai_analysis);
+                        const hasPhoto = Boolean(d.image_url);
+                        const hasActionAttachment = Boolean(d.corrective_action_attachment);
+                        const actionThumb = hasActionAttachment && d.corrective_action_attachment.startsWith('data:image/')
+                            ? `<img src="${escapeHtml(d.corrective_action_attachment)}" alt="Action proof" onclick="openDefectPreviewModal(${idx})" style="width: 44px; height: 34px; object-fit: cover; border-radius: 4px; border: 1px solid #86efac; cursor: pointer;">`
+                            : hasActionAttachment
+                                ? `<span style="font-size: 7.5pt; padding: 2px 6px; border-radius: 4px; background: #dcfce7; color: #166534; font-weight: 600;">📎 Proof</span>`
+                                : '';
+                        const photoAiCell = `<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                            ${hasPhoto ? `<img src="${escapeHtml(d.image_url)}" alt="Defect" onclick="openDefectPreviewModal(${idx})" style="width: 44px; height: 34px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; cursor: pointer;">` : ''}
+                            ${actionThumb}
+                            <button type="button" onclick="openDefectPreviewModal(${idx})" style="padding: 3px 7px; font-size: 8pt; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 4px; cursor: pointer;">${aiObj ? '✨ AI / Action' : hasPhoto || hasActionAttachment ? 'View / Action' : '+ Action Proof'}</button>
+                           </div>`;
+
+                        tbody.innerHTML += `
+                            <tr>
+                                <td data-label="Date">${new Date(d.created_at).toLocaleDateString()}</td>
+                                <td data-label="Equipment"><strong>${escapeHtml(d.equipment_name)}</strong></td>
+                                <td data-label="Operator">${escapeHtml(d.operator_name || 'N/A')}</td>
+                                <td data-label="Defect Description">${escapeHtml(d.defect_description)}</td>
+                                <td data-label="Evidence / AI">${photoAiCell}</td>
+                                <td data-label="Severity"><span class="badge bg-warning text-dark">${escapeHtml(d.severity)}</span></td>
+                                <td data-label="Status">${escapeHtml(d.status)}</td>
+                                <td data-label="Action">
+                                    <div id="def-act-${d.id}">
+                                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="requestCloseDefect('${d.id}')" style="padding: 4px 8px; cursor: pointer;">Close</button>
+                                    </div>
+                                    <div id="def-conf-${d.id}" style="display: none; gap: 4px;">
+                                        <button type="button" onclick="resolveDefect('${d.id}')" style="padding: 4px 7px; background: #c53030; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 8pt;">Confirm</button>
+                                        <button type="button" onclick="cancelCloseDefect('${d.id}')" style="padding: 4px 7px; background: #fff; color: #334155; border: 1px solid #cbd5e1; border-radius: 4px; cursor: pointer; font-size: 8pt;">No</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
                     });
                 } else {
-                    tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #64748b; padding: 15px;">No active defects found.</td></tr>`;
+                    loadedActiveDefects = [];
+                    tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: #64748b; padding: 15px;">No active defects found.</td></tr>`;
                 }
             } catch (err) {
                 console.error('Failed to load active defects:', err);
             }
         }
 
-        async function resolveDefect(id) {
-            if (!confirm('Are you sure you want to close this defect? It will be moved to history.')) return;
+        function requestCloseDefect(id) {
+            const act = document.getElementById(`def-act-${id}`);
+            const conf = document.getElementById(`def-conf-${id}`);
+            if (act && conf) {
+                act.style.display = 'none';
+                conf.style.display = 'inline-flex';
+            }
+        }
 
+        function cancelCloseDefect(id) {
+            const act = document.getElementById(`def-act-${id}`);
+            const conf = document.getElementById(`def-conf-${id}`);
+            if (act && conf) {
+                conf.style.display = 'none';
+                act.style.display = 'block';
+            }
+        }
+
+        async function resolveDefect(id) {
             try {
                 const response = await fetch('/api/resolve-defect', {
                     method: 'POST',
@@ -138,16 +869,61 @@
                 
                 const data = await response.json();
                 if (data.success) {
+                    showDefectFeedback('Defect closed and moved to history.');
                     loadActiveDefects();
                 } else {
-                    alert('Failed to close defect: ' + data.error);
+                    showDefectFeedback('Failed to close defect: ' + data.error, true);
                 }
             } catch (err) {
-                alert('Error: ' + err.message);
+                showDefectFeedback('Error: ' + err.message, true);
             }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            const stdImageInput = document.getElementById('std-def-image');
+            if (stdImageInput) {
+                stdImageInput.addEventListener('change', async () => {
+                    const file = stdImageInput.files?.[0];
+                    if (!file) return;
+                    try {
+                        const compressed = await compressDefectImage(file);
+                        standaloneDefectImageDataUrl = compressed;
+                        standaloneDefectAiAnalysis = null;
+                        document.getElementById('std-def-thumb').src = compressed;
+                        document.getElementById('std-def-preview-wrap').style.display = 'flex';
+                        document.getElementById('std-def-ai-btn').style.display = 'inline-block';
+                        document.getElementById('std-def-clear-btn').style.display = 'inline-block';
+                        document.getElementById('std-def-ai-result').style.display = 'none';
+                    } catch (err) {
+                        showDefectFeedback(err.message, true);
+                    }
+                });
+            }
+            const stdActionFileInput = document.getElementById('std-def-action-file');
+            if (stdActionFileInput) {
+                stdActionFileInput.addEventListener('change', async () => {
+                    const file = stdActionFileInput.files?.[0];
+                    if (!file) return;
+                    try {
+                        const processed = await processCorrectiveActionFile(file);
+                        standaloneActionAttachmentDataUrl = processed.dataUrl;
+                        standaloneActionAttachmentName = processed.name;
+                        const thumb = document.getElementById('std-def-action-thumb');
+                        if (processed.isImage) {
+                            thumb.src = processed.dataUrl;
+                            thumb.style.display = 'block';
+                        } else {
+                            thumb.src = '';
+                            thumb.style.display = 'none';
+                        }
+                        document.getElementById('std-def-action-name').textContent = processed.isImage ? processed.name : `📄 ${processed.name}`;
+                        document.getElementById('std-def-action-preview-wrap').style.display = 'flex';
+                        document.getElementById('std-def-action-clear-btn').style.display = 'inline-block';
+                    } catch (err) {
+                        showDefectFeedback(err.message, true);
+                    }
+                });
+            }
             loadChecklistCategories();
             loadActiveDefects();
         });

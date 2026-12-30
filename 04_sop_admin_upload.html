@@ -54,7 +54,7 @@ async function uploadAndGenerateSop() {
         const file = fileInput.files[0];
         const base64 = await toBase64(file);
 
-        const response = await fetch('https://cathkin-ohs-framework.vercel.app/api/import-sop', {
+        const response = await fetch('/api/import-sop', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

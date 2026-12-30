@@ -24,13 +24,14 @@
     <p>This register maintains a permanent historical record of all resolved and verified equipment defects previously logged across estate operations.</p>
 
     <div class="card mb-4">
-        <table class="table" id="history-table">
+        <table class="table responsive-cards" id="history-table">
             <thead>
                 <tr>
                     <th>Reported Date</th>
                     <th>Equipment</th>
                     <th>Operator</th>
                     <th>Defect Description</th>
+                    <th>Evidence / AI</th>
                     <th>Severity</th>
                     <th>Status</th>
                     <th>Resolved Date</th>
@@ -38,12 +39,94 @@
             </thead>
             <tbody>
                 <!-- Populated dynamically via JavaScript -->
-                <tr><td colspan="7" class="text-center text-muted">Loading history...</td></tr>
+                <tr><td colspan="8" class="text-center text-muted">Loading history...</td></tr>
             </tbody>
         </table>
     </div>
 
+    <div id="history-defect-modal" onclick="if (event.target === this) closeHistoryDefectModal()" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); z-index: 2000; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background: #fff; border-radius: 8px; max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <strong style="color: #1e293b; font-size: 10.5pt;">Defect Evidence &amp; AI Assessment</strong>
+                <button type="button" onclick="closeHistoryDefectModal()" style="background: none; border: none; font-size: 16pt; cursor: pointer; color: #64748b;">&times;</button>
+            </div>
+            <div id="history-defect-modal-body"></div>
+        </div>
+    </div>
+
     <script>
+        let historyDefectsCache = [];
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function parseAiSummary(raw) {
+            if (!raw) return null;
+            try { return typeof raw === 'string' ? JSON.parse(raw) : raw; } catch { return null; }
+        }
+
+        function renderAttachmentBlock(dataUrl, fileName, label) {
+            if (!dataUrl) return '';
+            const safeName = escapeHtml(fileName || 'Attachment');
+            if (dataUrl.startsWith('data:image/')) {
+                return `
+                    <div style="margin-top: 8px; padding: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        <div style="font-size: 8.5pt; font-weight: 700; color: #1e293b; margin-bottom: 6px;">${escapeHtml(label)} (${safeName})</div>
+                        <img src="${escapeHtml(dataUrl)}" alt="${safeName}" style="width: 100%; max-height: 40vh; object-fit: contain; border-radius: 4px; background: #fff;">
+                    </div>
+                `;
+            }
+            return `
+                <div style="margin-top: 8px; padding: 8px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <span style="font-size: 9pt; color: #1e293b;"><strong>${escapeHtml(label)}:</strong> 📄 ${safeName}</span>
+                    <a href="${escapeHtml(dataUrl)}" download="${safeName}" style="padding: 5px 10px; background: #2563eb; color: #fff; border-radius: 4px; text-decoration: none; font-size: 8.5pt; font-weight: 600;">Download File</a>
+                </div>
+            `;
+        }
+
+        function openHistoryDefectModal(index) {
+            const d = historyDefectsCache[index];
+            const modal = document.getElementById('history-defect-modal');
+            const body = document.getElementById('history-defect-modal-body');
+            if (!d || !modal || !body) return;
+
+            const aiObj = parseAiSummary(d.ai_analysis);
+            let html = '';
+            if (d.image_url) {
+                html += `<img src="${escapeHtml(d.image_url)}" alt="Defect evidence" style="width: 100%; max-height: 45vh; object-fit: contain; border-radius: 4px; background: #f8fafc; margin-bottom: 12px;">`;
+            }
+            html += `<p style="margin: 4px 0;"><strong>Equipment:</strong> ${escapeHtml(d.equipment_name)}</p>`;
+            html += `<p style="margin: 4px 0;"><strong>Description:</strong> ${escapeHtml(d.defect_description)}</p>`;
+            if (d.corrective_action) {
+                html += `<p style="margin: 4px 0;"><strong>Corrective Action:</strong> ${escapeHtml(d.corrective_action)}</p>`;
+            }
+            if (d.corrective_action_attachment) {
+                html += renderAttachmentBlock(d.corrective_action_attachment, d.corrective_action_attachment_name, 'Corrective Action Attachment');
+            }
+            if (aiObj) {
+                html += `
+                    <div style="margin-top: 10px; padding: 10px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; font-size: 9pt;">
+                        <div><strong>AI Assessment (${escapeHtml(aiObj.severity || d.severity)}):</strong> ${escapeHtml(aiObj.defect_summary || '')}</div>
+                        ${aiObj.safety_risk ? `<div style="margin-top: 4px;"><strong>Safety Risk:</strong> ${escapeHtml(aiObj.safety_risk)}</div>` : ''}
+                        ${aiObj.recommended_action ? `<div style="margin-top: 4px;"><strong>Recommended Action:</strong> ${escapeHtml(aiObj.recommended_action)}</div>` : ''}
+                    </div>
+                `;
+            }
+            body.innerHTML = html;
+            modal.style.display = 'flex';
+        }
+
+        function closeHistoryDefectModal() {
+            const modal = document.getElementById('history-defect-modal');
+            if (modal) modal.style.display = 'none';
+        }
+
         async function loadHistory() {
             try {
                 const response = await fetch('/api/defects?action=history');
@@ -52,26 +135,45 @@
                 tbody.innerHTML = '';
 
                 if (data.success && data.defects && data.defects.length > 0) {
-                    data.defects.forEach(d => {
+                    historyDefectsCache = data.defects;
+                    data.defects.forEach((d, idx) => {
+                        const aiObj = parseAiSummary(d.ai_analysis);
+                        const hasPhoto = Boolean(d.image_url);
+                        const hasActionAttachment = Boolean(d.corrective_action_attachment);
+                        const actionThumb = hasActionAttachment && d.corrective_action_attachment.startsWith('data:image/')
+                            ? `<img src="${escapeHtml(d.corrective_action_attachment)}" alt="Action proof" onclick="openHistoryDefectModal(${idx})" style="width: 44px; height: 34px; object-fit: cover; border-radius: 4px; border: 1px solid #86efac; cursor: pointer;">`
+                            : hasActionAttachment
+                                ? `<span style="font-size: 7.5pt; padding: 2px 6px; border-radius: 4px; background: #dcfce7; color: #166534; font-weight: 600;">📎 Proof</span>`
+                                : '';
+                        const photoAiCell = hasPhoto || aiObj || hasActionAttachment
+                            ? `<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                                ${hasPhoto ? `<img src="${escapeHtml(d.image_url)}" alt="Defect" onclick="openHistoryDefectModal(${idx})" style="width: 44px; height: 34px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; cursor: pointer;">` : ''}
+                                ${actionThumb}
+                                <button type="button" onclick="openHistoryDefectModal(${idx})" style="padding: 3px 7px; font-size: 8pt; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 4px; cursor: pointer;">${aiObj ? '✨ AI + View' : 'View'}</button>
+                               </div>`
+                            : `<span style="color: #94a3b8; font-size: 8.5pt;">—</span>`;
+
                         tbody.innerHTML += `
                             <tr>
-                                <td>${new Date(d.created_at).toLocaleDateString()}</td>
-                                <td><strong>${d.equipment_name}</strong></td>
-                                <td>${d.operator_name || 'N/A'}</td>
-                                <td>${d.defect_description}</td>
-                                <td><span class="badge bg-secondary">${d.severity}</span></td>
-                                <td><span class="badge bg-success">${d.status}</span></td>
-                                <td>${d.verified_at ? new Date(d.verified_at).toLocaleDateString() : 'N/A'}</td>
+                                <td data-label="Reported Date">${new Date(d.created_at).toLocaleDateString()}</td>
+                                <td data-label="Equipment"><strong>${escapeHtml(d.equipment_name)}</strong></td>
+                                <td data-label="Operator">${escapeHtml(d.operator_name || 'N/A')}</td>
+                                <td data-label="Defect Description">${escapeHtml(d.defect_description)}</td>
+                                <td data-label="Evidence / AI">${photoAiCell}</td>
+                                <td data-label="Severity"><span class="badge bg-secondary">${escapeHtml(d.severity)}</span></td>
+                                <td data-label="Status"><span class="badge bg-success">${escapeHtml(d.status)}</span></td>
+                                <td data-label="Resolved Date">${d.verified_at ? new Date(d.verified_at).toLocaleDateString() : 'N/A'}</td>
                             </tr>
                         `;
                     });
                 } else {
-                    tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">No resolved defects found in history.</td></tr>`;
+                    historyDefectsCache = [];
+                    tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted py-4">No resolved defects found in history.</td></tr>`;
                 }
             } catch (err) {
                 console.error('Failed to load history:', err);
                 const tbody = document.querySelector('#history-table tbody');
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-danger py-4">Failed to load history data.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="text-center text-danger py-4">Failed to load history data.</td></tr>`;
             }
         }
 
