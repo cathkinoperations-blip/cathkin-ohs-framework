@@ -1,4 +1,5 @@
 import { Pool } from 'pg';
+import { notifyDefectLogged } from './notifications.js';
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
@@ -91,10 +92,27 @@ export default async function handler(req, res) {
             ];
 
             const result = await pool.query(query, values);
+
+            let notifications = null;
+            try {
+                notifications = await notifyDefectLogged(pool, {
+                    equipment_name,
+                    operator_name: operator_name || 'Unknown Operator',
+                    defect_description,
+                    severity: severity || 'Moderate',
+                    corrective_action: corrective_action || null,
+                    target_date: target_date || null,
+                    ai_analysis
+                });
+            } catch (notifyErr) {
+                console.error('Non-blocking defect alert dispatch error:', notifyErr);
+            }
+
             return res.status(200).json({ 
                 success: true, 
                 message: 'Defect logged successfully with lifecycle tracking.',
-                defectId: result.rows[0].id 
+                defectId: result.rows[0].id,
+                notifications
             });
         }
 

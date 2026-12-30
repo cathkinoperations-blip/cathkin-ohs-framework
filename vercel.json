@@ -1,12 +1,54 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/notification-contacts/test",
+      "destination": "/api/notifications?resource=test"
+    },
+    {
+      "source": "/api/notification-contacts/:id",
+      "destination": "/api/notifications?resource=contacts&id=:id"
+    },
+    {
+      "source": "/api/notification-contacts",
+      "destination": "/api/notifications?resource=contacts"
+    },
+    {
+      "source": "/api/notification-logs",
+      "destination": "/api/notifications?resource=logs"
+    },
+    {
+      "source": "/api/telegram-chats",
+      "destination": "/api/notifications?resource=telegram-chats"
+    },
+    {
+      "source": "/api/weekly-checklist-report",
+      "destination": "/api/notifications?resource=weekly-report"
+    },
+    {
+      "source": "/api/save-defect",
+      "destination": "/api/defects?action=create"
+    },
+    {
+      "source": "/api/resolve-defect",
+      "destination": "/api/defects?action=close"
+    },
+    {
+      "source": "/api/inspection-logs/:id/closeout",
+      "destination": "/api/inspection-logs?id=:id&action=closeout"
+    },
+    {
+      "source": "/api/inspection-logs/:id",
+      "destination": "/api/inspection-logs?id=:id"
+    }
+  ],
   "crons": [
     {
       "path": "/api/incidents?action=check-deadlines",
       "schedule": "0 5 * * *"
     },
     {
-      "path": "/api/weekly-checklist-report?trigger=cron",
+      "path": "/api/notifications?resource=weekly-report&trigger=cron",
       "schedule": "0 6 * * 1"
     }
   ]
