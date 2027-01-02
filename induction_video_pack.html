@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operator Induction Video Pack &amp; Checklist Screenshots | Cathkin Estates HOA</title>
+    <base target="_self">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .pack-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 18px 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .pack-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .pack-header h2 {
+            margin: 0;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .btn-pack {
+            padding: 9px 15px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 9pt;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .btn-navy { background: #1a365d; color: #ffffff; }
+        .btn-navy:hover { background: #0f2442; }
+        .btn-blue { background: #2b6cb0; color: #ffffff; }
+        .btn-blue:hover { background: #1a365d; }
+        .btn-green { background: #16a34a; color: #ffffff; }
+        .btn-green:hover { background: #15803d; }
+        .btn-slate { background: #e2e8f0; color: #1e293b; border: 1px solid #cbd5e1; }
+        .btn-slate:hover { background: #cbd5e1; }
+        .btn-pack:disabled { opacity: 0.6; cursor: not-allowed; }
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+        .download-item {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .download-item h4 {
+            margin: 0 0 4px 0;
+            color: #1a365d;
+            font-size: 10.5pt;
+        }
+        .download-item p {
+            margin: 0;
+            font-size: 8.8pt;
+            color: #475569;
+        }
+        .slides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 18px;
+            margin-top: 14px;
+        }
+        .slide-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .slide-preview {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #e2e8f0;
+            display: block;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .slide-body {
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .slide-meta h4 {
+            margin: 0;
+            font-size: 9.8pt;
+            color: #1a365d;
+        }
+        .slide-meta span {
+            font-size: 8pt;
+            color: #64748b;
+        }
+        .status-note {
+            display: none;
+            padding: 10px 14px;
+            border-radius: 4px;
+            font-size: 9pt;
+            margin-top: 10px;
+            background: #ebf8ff;
+            color: #1a365d;
+            border: 1px solid #90cdf4;
+        }
+        @media (max-width: 768px) {
+            .pack-card { padding: 14px; }
+            .slides-grid { grid-template-columns: 1fr; }
+            .download-grid { grid-template-columns: 1fr; }
+            .btn-pack { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-banner">
+        <h1>OPERATOR SAFETY INDUCTION — VIDEO MEDIA PACK</h1>
+        <div class="subtitle">Downloadable Voice-Over Scripts &amp; 1920&times;1080 Live Checklist Screenshots | Cathkin Estates HOA</div>
+        <div class="meta-bar">
+            <span><strong>Video Resolution:</strong> 1920&times;1080 (16:9 HD PNG)</span>
+            <span><strong>Voice-Over Format:</strong> Clean Narration (.txt) &amp; Full Script (.md)</span>
+            <span><strong>Data Source:</strong> Live OHS Checklists Database</span>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+        <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+            <a href="08_checklists_inspections.html" class="nav-link">&larr; Back to Module 08 Checklists</a>
+            <a href="04_sop_safe_work.html" class="nav-link">📘 Module 04 SOPs</a>
+        </div>
+        <a href="index.html" class="btn-index">📋 Main Index</a>
+    </div>
+
+    <!-- Section 1: One-Click Bundle & Voice-Over Downloads -->
+    <div class="pack-card">
+        <div class="pack-header">
+            <h2>1. Voice-Over Script Files &amp; Full Pack Download</h2>
+            <button type="button" id="btn-download-zip" class="btn-pack btn-green" onclick="downloadAllAsZip()" disabled>
+                📦 Download Complete Pack (.zip)
+            </button>
+        </div>
+        <p style="font-size: 9.2pt; color: #475569; margin-top: 0;">
+            Use the clean narration <code>.txt</code> file directly in text-to-speech or AI video tools (ElevenLabs, HeyGen, Synthesia, CapCut), and pair each section with the 16:9 HD checklist PNG screenshots below.
+        </p>
+
+        <div class="download-grid">
+            <div class="download-item">
+                <div>
+                    <h4>🎙️ Clean Voice-Over Script (.txt)</h4>
+                    <p>Narration text only across Sections 1–13 (all 8 Module 04 SOPs + Modules 03, 05, 06/06.1, 07, 08 &amp; HIRA). Ready for TTS paste or upload.</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <a class="btn-pack btn-navy" href="/induction/Cathkin_Estates_Operator_Safety_Induction_Voiceover.txt" download="Cathkin_Estates_Operator_Safety_Induction_Voiceover.txt">Download .txt</a>
+                    <button type="button" class="btn-pack btn-slate" id="btn-copy-vo" onclick="copyVoiceover()">Copy Text</button>
+                </div>
+            </div>
+
+            <div class="download-item">
+                <div>
+                    <h4>🎬 Full Production Script (.md)</h4>
+                    <p>Includes visual cues, suggested checklist screenshot filenames, on-screen titles, and the complete voice-over script for every section.</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <a class="btn-pack btn-blue" href="/induction/Cathkin_Estates_Operator_Safety_Induction_Script.md" download="Cathkin_Estates_Operator_Safety_Induction_Script.md">Download .md</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="pack-status" class="status-note"></div>
+    </div>
+
+    <!-- Section 2: Generated 1920x1080 Live Checklist Screenshots -->
+    <div class="pack-card">
+        <div class="pack-header">
+            <h2>2. Live Checklist Screenshots (1920&times;1080 PNG)</h2>
+            <button type="button" id="btn-regenerate" class="btn-pack btn-slate" onclick="buildAllSlides()">🔄 Refresh From Live Database</button>
+        </div>
+        <p style="font-size: 9.2pt; color: #475569; margin-top: 0;">
+            Rendered live at 1920&times;1080 (16:9 widescreen) directly from your active Module 08 checklist suites and items. Checklists with more than 12 items automatically split into Part 1 / Part 2 slides so every row remains legible in your video.
+        </p>
+
+        <div id="slides-grid" class="slides-grid">
+            <div style="color: #64748b; padding: 24px; grid-column: 1 / -1; text-align: center;">
+                Loading live checklists and generating 1920&times;1080 screenshots...
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-footer">
+        <a href="08_checklists_inspections.html">&larr; Back to Module 08 Checklists</a>
+        <a href="index.html">📋 Main Index</a>
+    </div>
+
+<script>
+    const SLIDE_W = 1920;
+    const SLIDE_H = 1080;
+    const ROWS_PER_SLIDE = 11;
+
+    /** @type {Array<{filename: string, title: string, subtitle: string, blob: Blob, url: string, liveHref?: string}>} */
+    let generatedSlides = [];
+
+    function setStatus(message, isError = false) {
+        const el = document.getElementById('pack-status');
+        el.style.display = 'block';
+        el.textContent = message;
+        el.style.background = isError ? '#fff5f5' : '#ebf8ff';
+        el.style.color = isError ? '#c53030' : '#1a365d';
+        el.style.borderColor = isError ? '#feb2b2' : '#90cdf4';
+    }
+
+    function escapeHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function sanitizeFilename(str) {
+        return String(str || 'checklist')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '_')
+            .replace(/^_+|_+$/g, '');
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+    }
+
+    function wrapText(ctx, text, maxWidth, maxLines = 2) {
+        const words = String(text || '').split(/\s+/).filter(Boolean);
+        if (words.length === 0) return [''];
+        const lines = [];
+        let current = words[0];
+        for (let i = 1; i < words.length; i++) {
+            const candidate = current + ' ' + words[i];
+            if (ctx.measureText(candidate).width <= maxWidth) {
+                current = candidate;
+            } else {
+                lines.push(current);
+                current = words[i];
+                if (lines.length === maxLines - 1) {
+                    const remaining = [current, ...words.slice(i + 1)].join(' ');
+                    let clipped = remaining;
+                    while (ctx.measureText(clipped).width > maxWidth && clipped.length > 4) {
+                        clipped = clipped.slice(0, -1);
+                    }
+                    if (clipped !== remaining) clipped = clipped.trimEnd() + '…';
+                    lines.push(clipped);
+                    return lines;
+                }
+            }
+        }
+        lines.push(current);
+        return lines;
+    }
+
+    function drawFrameBase(ctx, title, subtitle, metaItems) {
+        // Outer soft background
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(0, 0, SLIDE_W, SLIDE_H);
+
+        // Main paper card
+        ctx.fillStyle = '#ffffff';
+        roundRect(ctx, 48, 36, SLIDE_W - 96, SLIDE_H - 72, 14);
+        ctx.fill();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Dark Navy Header Banner
+        ctx.fillStyle = '#1a365d';
+        ctx.beginPath();
+        ctx.moveTo(48 + 14, 36);
+        ctx.arcTo(SLIDE_W - 48, 36, SLIDE_W - 48, 174, 14);
+        ctx.lineTo(SLIDE_W - 48, 174);
+        ctx.lineTo(48, 174);
+        ctx.arcTo(48, 36, 48 + 14, 36, 14);
+        ctx.closePath();
+        ctx.fill();
+
+        // Accent bar
+        ctx.fillStyle = '#2b6cb0';
+        ctx.fillRect(48, 170, SLIDE_W - 96, 6);
+
+        // Title & Subtitle
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 38px "Helvetica Neue", Helvetica, Arial, sans-serif';
+        ctx.textBaseline = 'top';
+        ctx.fillText(title, 86, 62);
+
+        ctx.fillStyle = '#bfdbfe';
+        ctx.font = '22px "Helvetica Neue", Helvetica, Arial, sans-serif';
+        ctx.fillText(subtitle, 86, 114);
+
+        // Right brand stamp
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#93c5fd';
+        ctx.font = 'bold 18px "Helvetica Neue", Helvetica, Arial, sans-serif';
+        ctx.fillText('CATHKIN ESTATES HOA', SLIDE_W - 86, 70);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '16px "Helvetica Neue", Helvetica, Arial, sans-serif';
+        ctx.fillText('OHS Management System', SLIDE_W - 86, 98);
+        ctx.textAlign = 'left';
+
+        // Meta strip
+        ctx.fillStyle = '#f1f5f9';
+        ctx.fillRect(48, 176, SLIDE_W - 96, 48);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(48, 224);
+        ctx.lineTo(SLIDE_W - 48, 224);
+        ctx.stroke();
+
+        ctx.fillStyle = '#334155';
+        ctx.font = 'bold 17px "Helvetica Neue", Helvetica, Arial, sans-serif';
+        let mx = 86;
+        metaItems.forEach((item) => {
+            ctx.fillText(item, mx, 192);
+            mx += ctx.measureText(item).width + 48;
+        });
+
+        // Footer bar
+        ctx.fillStyle = '#64748b';
+        ctx.font = '16px "Helvetica Neue", Helvetica, Arial, sans-serif';
+        ctx.fillText('Cathkin Estates HOA — Operator Safety Induction Pack  |  OHS Act Driven Machinery & General Machinery Regulations', 86, SLIDE_H - 68);
+    }
+
+    function canvasToBlob(canvas) {
+        return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/png'));
+    }
+
+    async function renderHubSlide(categories) {
+        const canvas = document.createElement('canvas');
+        canvas.width = SLIDE_W;
+        canvas.height = SLIDE_H;
+        const ctx = canvas.getContext('2d');
+
+        drawFrameBase(
+            ctx,
+            'MODULE 08: OPERATIONAL INSPECTIONS & CHECKLISTS',
+            'Active Pre-Start Inspection Suites — Complete Before Operating Any Equipment',
+            ['Document Ref: OHS-MOD-007', `Active Suites: ${categories.length}`, 'Digitization: Live Database + Defect Alerts']
+        );
+
+        const active = categories.slice(0, 9);
+        const cols = 3;
+        const gapX = 28;
+        const gapY = 26;
+        const gridX = 86;
+        const gridY = 258;
+        const gridW = SLIDE_W - 172;
+        const cardW = (gridW - gapX * (cols - 1)) / cols;
+        const cardH = 216;
+
+        active.forEach((cat, idx) => {
+            const col = idx % cols;
+            const row = Math.floor(idx / cols);
+            const x = gridX + col * (cardW + gapX);
+            const y = gridY + row * (cardH + gapY);
+            const accent = cat.border_color || '#2563eb';
+
+            ctx.fillStyle = '#f8fafc';
+            roundRect(ctx, x, y, cardW, cardH, 10);
+            ctx.fill();
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Left accent stripe
+            ctx.fillStyle = accent;
+            roundRect(ctx, x, y, 10, cardH, 5);
+            ctx.fill();
+
+            // Status pill
+            ctx.fillStyle = '#dcfce7';
+            roundRect(ctx, x + 28, y + 22, 92, 28, 6);
+            ctx.fill();
+            ctx.fillStyle = '#166534';
+            ctx.font = 'bold 14px "Helvetica Neue", Helvetica, Arial, sans-serif';
+            ctx.fillText((cat.status || 'ACTIVE').toUpperCase(), x + 42, y + 29);
+
+            // Title
+            ctx.fillStyle = '#1a365d';
+            ctx.font = 'bold 23px "Helvetica Neue", Helvetica, Arial, sans-serif';
+            const titleLines = wrapText(ctx, cat.title, cardW - 56, 2);
+            titleLines.forEach((line, li) => ctx.fillText(line, x + 28, y + 66 + li * 28));
+
+            // Description
+            ctx.fillStyle = '#475569';
+            ctx.font = '17px "Helvetica Neue", Helvetica, Arial, sans-serif';
+            const descLines = wrapText(ctx, cat.description || 'Pre-start operational safety checklist.', cardW - 56, 3);
+            const descY = y + 66 + titleLines.length * 28 + 8;
+            descLines.forEach((line, li) => ctx.fillText(line, x + 28, descY + li * 22));
+
+            // Link footer
+            ctx.fillStyle = '#2b6cb0';
+            ctx.font = 'bold 16px "Helvetica Neue", Helvetica, Arial, sans-serif';
+            ctx.fillText('Open Digital Checklist  →', x + 28, y + cardH - 36);
+        });
+
+        const blob = await canvasToBlob(canvas);
+        return {
+            filename: '00_Module_08_Checklists_Hub.png',
+            title: 'Module 08: Checklists Hub Overview',
+            subtitle: `All ${categories.length} active inspection suites`,
+            blob,
+            url: URL.createObjectURL(blob),
+            liveHref: '08_checklists_inspections.html'
+        };
+    }
+
+    async function renderChecklistSlide(suiteTitle, slug, itemsChunk, partIdx, totalParts, filePrefix, accentColor, liveHref) {
+        const canvas = document.createElement('canvas');
+        canvas.width = SLIDE_W;
+        canvas.height = SLIDE_H;
+        const ctx = canvas.getContext('2d');
+
+        const partSuffix = totalParts > 1 ? ` (Part ${partIdx + 1} of ${totalParts})` : '';
+        drawFrameBase(
+            ctx,
+            `${suiteTitle.toUpperCase()}${partSuffix}`,
+            'Daily / Periodic Pre-Start Inspection Checklist — Pass / Fail / N/A Verification',
+            [
+                `Suite: ${slug}`,
+                `Items Shown: ${itemsChunk.length}`,
+                'Date: ____ / ____ / 20__',
+                'Operator: __________________',
+                'Hours / Odo: ________'
+            ]
+        );
+
+        // Table Geometry
+        const tx = 86;
+        const ty = 250;
+        const tw = SLIDE_W - 172;
+        const colWidths = [320, 620, 120, 110, 198, 380]; // Total = 1748 == SLIDE_W - 172
+        const headers = ['Component / Check Item', 'Inspection Standard / Description', 'Freq', 'Risk', 'Pass  |  Fail  |  N/A', 'Notes / Defects & Action'];
+
+        // Header Row
+        const hh = 48;
+        ctx.fillStyle = accentColor || '#1a365d';
+        ctx.fillRect(tx, ty, tw, hh);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 17px "Helvetica Neue", Helvetica, Arial, sans-serif';
+        let cx = tx;
+        headers.forEach((h, i) => {
+            ctx.fillText(h, cx + 12, ty + 15);
+            cx += colWidths[i];
+        });
+
+        // Rows
+        const rowH = Math.min(64, Math.floor((SLIDE_H - 380) / Math.max(itemsChunk.length, 1)));
+        let ry = ty + hh;
+
+        itemsChunk.forEach((item, idx) => {
+            ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+            ctx.fillRect(tx, ry, tw, rowH);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(tx, ry, tw, rowH);
+
+            // Column vertical dividers
+            let dx = tx;
+            colWidths.forEach((cw) => {
+                dx += cw;
+                if (dx < tx + tw) {
+                    ctx.beginPath();
+                    ctx.moveTo(dx, ry);
+                    ctx.lineTo(dx, ry + rowH);
+                    ctx.stroke();
+                }
+            });
+
+            // 1. Component
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 16px "Helvetica Neue", Helvetica, Arial, sans-serif';
+            const compLines = wrapText(ctx, item.component || 'Check Item', colWidths[0] - 24, 2);
+            compLines.forEach((ln, li) => ctx.fillText(ln, tx + 12, ry + 12 + li * 20));
+
+            // 2. Description
+            ctx.fillStyle = '#334155';
+            ctx.font = '15px "Helvetica Neue", Helvetica, Arial, sans-serif';
+            const dLines = wrapText(ctx, item.description || '', colWidths[1] - 24, 2);
+            dLines.forEach((ln, li) => ctx.fillText(ln, tx + colWidths[0] + 12, ry + 12 + li * 20));
+
+            // 3. Frequency
+            ctx.fillStyle = '#475569';
+            ctx.font = '15px "Helvetica Neue", Helvetica, Arial, sans-serif';
+            ctx.fillText(item.frequency || 'Daily', tx + colWidths[0] + colWidths[1] + 12, ry + Math.floor(rowH / 2) - 8);
+
+            // 4. Risk Badge
+            const risk = String(item.risk_level || 'Med');
+            const isHigh = /high|crit/i.test(risk);
+            const isLow = /low/i.test(risk);
+            const rx = tx + colWidths[0] + colWidths[1] + colWidths[2] + 12;
+            const badgeY = ry + Math.floor(rowH / 2) - 14;
+            ctx.fillStyle = isHigh ? '#fee2e2' : isLow ? '#dcfce7' : '#fef3c7';
+            roundRect(ctx, rx, badgeY, 82, 26, 6);
+            ctx.fill();
+            ctx.fillStyle = isHigh ? '#991b1b' : isLow ? '#166534' : '#92400e';
+            ctx.font = 'bold 14px "Helvetica Neue", Helvetica, Arial, sans-serif';
+            ctx.fillText(risk.toUpperCase().slice(0, 6), rx + 12, badgeY + 6);
+
+            // 5. Pass / Fail / N/A radio boxes
+            const px = tx + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] + 16;
+            const midY = ry + Math.floor(rowH / 2);
+            ['P', 'F', 'N/A'].forEach((label, bi) => {
+                const bx = px + bi * 58;
+                ctx.beginPath();
+                ctx.arc(bx + 10, midY, 10, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.strokeStyle = bi === 0 ? '#16a34a' : bi === 1 ? '#dc2626' : '#64748b';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.fillStyle = '#334155';
+                ctx.font = 'bold 13px "Helvetica Neue", Helvetica, Arial, sans-serif';
+                ctx.fillText(label, bx + 24, midY - 7);
+            });
+
+            // 6. Notes box
+            const nx = tx + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] + colWidths[4] + 12;
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1.5;
+            roundRect(ctx, nx, ry + 8, colWidths[5] - 24, rowH - 16, 4);
+            ctx.stroke();
+
+            ry += rowH;
+        });
+
+        const partFile = totalParts > 1 ? `_part${partIdx + 1}` : '';
+        const filename = `${filePrefix}_${sanitizeFilename(slug)}${partFile}.png`;
+        const blob = await canvasToBlob(canvas);
+        return {
+            filename,
+            title: `${suiteTitle}${partSuffix}`,
+            subtitle: `${itemsChunk.length} inspection items · 1920×1080 PNG`,
+            blob,
+            url: URL.createObjectURL(blob),
+            liveHref
+        };
+    }
+
+    async function renderDefectWorkflowSlide() {
+        const canvas = document.createElement('canvas');
+        canvas.width = SLIDE_W;
+        canvas.height = SLIDE_H;
+        const ctx = canvas.getContext('2d');
+
+        drawFrameBase(
+            ctx,
+            'DEFECT REPORTING & CORRECTIVE ACTION WORKFLOW',
+            'Never Operate Compromised Equipment — Log Defects Immediately With Photo Evidence',
+            ['Module 08 Defect Register', 'Photo + AI Risk Triage', 'Instant Email & Telegram Alerts']
+        );
+
+        const steps = [
+            {
+                num: 'STEP 1',
+                color: '#dc2626',
+                bg: '#fef2f2',
+                title: 'Stop Work & Tag Out',
+                lines: [
+                    'If a pre-start check fails on brakes, steering,',
+                    'PTO shielding, hydraulic hoses, or guards:',
+                    '• Stop immediately — do NOT operate.',
+                    '• Tag critical equipment Out of Service.',
+                    '• Alert your supervisor right away.'
+                ]
+            },
+            {
+                num: 'STEP 2',
+                color: '#2563eb',
+                bg: '#eff6ff',
+                title: 'Log Defect on Mobile',
+                lines: [
+                    'Open Module 08 Defect Register on mobile:',
+                    '• Enter equipment name & operator name.',
+                    '• Choose severity: Minor / Moderate / Critical.',
+                    '• Describe the defect clearly in Notes.',
+                    '• Upload a photo of the defect (optional AI scan).'
+                ]
+            },
+            {
+                num: 'STEP 3',
+                color: '#16a34a',
+                bg: '#f0fff4',
+                title: 'Notify & Close Out With Proof',
+                lines: [
+                    'System automatically notifies contacts via:',
+                    '• Email & Telegram Bot alert.',
+                    '• Record corrective action taken.',
+                    '• Attach repair photo / PDF receipt (up to 2 MB).',
+                    '• Close defect once verified safe by management.'
+                ]
+            }
+        ];
+
+        const gap = 36;
+        const startX = 86;
+        const cardW = (SLIDE_W - 172 - gap * 2) / 3;
+        const cardY = 278;
+        const cardH = 510;
+
+        steps.forEach((s, i) => {
+            const x = startX + i * (cardW + gap);
+            ctx.fillStyle = s.bg;
+            roundRect(ctx, x, cardY, cardW, cardH, 14);
+            ctx.fill();
+            ctx.strokeStyle = s.color;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.fillStyle = s.color;
+            roundRect(ctx, x + 32, cardY + 32, 130, 40, 8);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 19px "Helvetica Neue", Helvetica, Arial, sans-serif';
+            ctx.fillText(s.num, x + 60, cardY + 42);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 30px "Helvetica Neue", Helvetica, Arial, sans-serif';
+            ctx.fillText(s.title, x + 32, cardY + 102);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = '21px "Helvetica Neue", Helvetica, Arial, sans-serif';
+            s.lines.forEach((ln, li) => {
+                ctx.fillText(ln, x + 32, cardY + 168 + li * 48);
+            });
+
+            if (i < 2) {
+                ctx.fillStyle = '#64748b';
+                ctx.font = 'bold 42px "Helvetica Neue", Helvetica, Arial, sans-serif';
+                ctx.fillText('→', x + cardW + 4, cardY + cardH / 2 - 20);
+            }
+        });
+
+        // Bottom callout banner
+        ctx.fillStyle = '#1a365d';
+        roundRect(ctx, 86, 836, SLIDE_W - 172, 112, 12);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 26px "Helvetica Neue", Helvetica, Arial, sans-serif';
+        ctx.fillText('STOP WORK AUTHORITY  |  ALL DEFECTS & NEAR-MISSES MUST BE LOGGED', 128, 864);
+        ctx.fillStyle = '#bfdbfe';
+        ctx.font = '20px "Helvetica Neue", Helvetica, Arial, sans-serif';
+        ctx.fillText('Every severe incident or near-miss must also be recorded in OHS Module 03 (GAR Annexure 1) within 24 hours.', 128, 904);
+
+        const blob = await canvasToBlob(canvas);
+        return {
+            filename: '99_Defect_Logging_Register.png',
+            title: 'Defect Reporting & Corrective Action Workflow',
+            subtitle: 'Stop Work · Mobile Photo Log · Email/Telegram Alerts',
+            blob,
+            url: URL.createObjectURL(blob),
+            liveHref: '08_checklists_inspections.html'
+        };
+    }
+
+    async function buildAllSlides() {
+        const grid = document.getElementById('slides-grid');
+        const zipBtn = document.getElementById('btn-download-zip');
+        const regenBtn = document.getElementById('btn-regenerate');
+
+        zipBtn.disabled = true;
+        regenBtn.disabled = true;
+        grid.innerHTML = '<div style="color:#64748b; padding:24px; grid-column:1/-1; text-align:center;">Fetching live checklists and generating 1920&times;1080 PNG screenshots...</div>';
+
+        generatedSlides.forEach((s) => URL.revokeObjectURL(s.url));
+        generatedSlides = [];
+
+        try {
+            const [catsRes, itemsRes] = await Promise.all([
+                fetch('/api/checklist-categories'),
+                fetch('/api/checklist-items')
+            ]);
+            const categories = await catsRes.json();
+            const allItems = await itemsRes.json();
+
+            const activeCategories = (Array.isArray(categories) ? categories : [])
+                .filter((c) => String(c.status || 'Active').toLowerCase() === 'active');
+
+            // 1. Hub overview slide
+            generatedSlides.push(await renderHubSlide(activeCategories));
+
+            // 2. Each active checklist suite
+            let slideNum = 1;
+            for (const cat of activeCategories) {
+                const slug = String(cat.category_slug || '').trim().toLowerCase();
+                const items = (Array.isArray(allItems) ? allItems : []).filter(
+                    (it) => String(it.category || '').trim().toLowerCase() === slug
+                );
+                if (items.length === 0) continue;
+
+                const chunks = [];
+                for (let i = 0; i < items.length; i += ROWS_PER_SLIDE) {
+                    chunks.push(items.slice(i, i + ROWS_PER_SLIDE));
+                }
+
+                const liveHref = slug === 'tractor'
+                    ? '08_sub_checklist_tractor.html'
+                    : `08_sub_checklist_dynamic.html?category=${encodeURIComponent(slug)}`;
+                const prefix = String(slideNum).padStart(2, '0');
+                for (let p = 0; p < chunks.length; p++) {
+                    generatedSlides.push(
+                        await renderChecklistSlide(
+                            cat.title,
+                            slug,
+                            chunks[p],
+                            p,
+                            chunks.length,
+                            prefix,
+                            cat.border_color || '#1a365d',
+                            liveHref
+                        )
+                    );
+                }
+                slideNum++;
+            }
+
+            // 3. Defect reporting workflow slide
+            generatedSlides.push(await renderDefectWorkflowSlide());
+
+            // Render cards
+            grid.innerHTML = '';
+            generatedSlides.forEach((s) => {
+                const card = document.createElement('div');
+                card.className = 'slide-card';
+                card.innerHTML = `
+                    <img class="slide-preview" src="${s.url}" alt="${escapeHtml(s.title)}">
+                    <div class="slide-body">
+                        <div class="slide-meta">
+                            <h4>${escapeHtml(s.title)}</h4>
+                            <span>${escapeHtml(s.filename)} &middot; ${escapeHtml(s.subtitle)}</span>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <a class="btn-pack btn-blue" style="padding:6px 11px; font-size:8.2pt;" href="${s.url}" download="${escapeHtml(s.filename)}">⬇ PNG</a>
+                            ${s.liveHref ? `<a class="btn-pack btn-slate" style="padding:6px 10px; font-size:8.2pt;" href="${escapeHtml(s.liveHref)}">Open Live</a>` : ''}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            zipBtn.disabled = false;
+            setStatus(`Ready! Generated ${generatedSlides.length} checklist screenshots (1920×1080 PNG) from your live database.`);
+        } catch (err) {
+            grid.innerHTML = `<div style="color:#c53030; padding:24px; grid-column:1/-1; text-align:center;">Failed to load live checklists: ${escapeHtml(err.message)}</div>`;
+            setStatus('Error generating screenshots: ' + err.message, true);
+        } finally {
+            regenBtn.disabled = false;
+        }
+    }
+
+    async function copyVoiceover() {
+        const btn = document.getElementById('btn-copy-vo');
+        try {
+            const res = await fetch('/induction/Cathkin_Estates_Operator_Safety_Induction_Voiceover.txt');
+            const text = await res.text();
+            await navigator.clipboard.writeText(text);
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied!';
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+        } catch (err) {
+            setStatus('Could not copy automatically — please use Download .txt instead.', true);
+        }
+    }
+
+    // Minimal pure-JS ZIP (store method, zero dependencies)
+    const CRC_TABLE = (() => {
+        const table = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+            let c = n;
+            for (let k = 0; k < 8; k++) {
+                c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+            }
+            table[n] = c >>> 0;
+        }
+        return table;
+    })();
+
+    function crc32(bytes) {
+        let crc = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) {
+            crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+        }
+        return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function createZipBlob(files) {
+        const encoder = new TextEncoder();
+        const localParts = [];
+        const centralParts = [];
+        let offset = 0;
+
+        for (const f of files) {
+            const nameBytes = encoder.encode(f.name);
+            const data = f.data;
+            const crc = crc32(data);
+
+            const local = new Uint8Array(30 + nameBytes.length);
+            const lv = new DataView(local.buffer);
+            lv.setUint32(0, 0x04034b50, true);
+            lv.setUint16(4, 20, true);
+            lv.setUint16(6, 0x0800, true);
+            lv.setUint16(8, 0, true);
+            lv.setUint16(10, 0, true);
+            lv.setUint16(12, 0, true);
+            lv.setUint32(14, crc, true);
+            lv.setUint32(18, data.length, true);
+            lv.setUint32(22, data.length, true);
+            lv.setUint16(26, nameBytes.length, true);
+            lv.setUint16(28, 0, true);
+            local.set(nameBytes, 30);
+
+            localParts.push(local, data);
+
+            const central = new Uint8Array(46 + nameBytes.length);
+            const cv = new DataView(central.buffer);
+            cv.setUint32(0, 0x02014b50, true);
+            cv.setUint16(4, 20, true);
+            cv.setUint16(6, 20, true);
+            cv.setUint16(8, 0x0800, true);
+            cv.setUint16(10, 0, true);
+            cv.setUint16(12, 0, true);
+            cv.setUint16(14, 0, true);
+            cv.setUint32(16, crc, true);
+            cv.setUint32(20, data.length, true);
+            cv.setUint32(24, data.length, true);
+            cv.setUint16(28, nameBytes.length, true);
+            cv.setUint16(30, 0, true);
+            cv.setUint16(32, 0, true);
+            cv.setUint16(34, 0, true);
+            cv.setUint16(36, 0, true);
+            cv.setUint32(38, 0, true);
+            cv.setUint32(42, offset, true);
+            central.set(nameBytes, 46);
+
+            centralParts.push(central);
+            offset += local.length + data.length;
+        }
+
+        const cdSize = centralParts.reduce((acc, p) => acc + p.length, 0);
+        const end = new Uint8Array(22);
+        const ev = new DataView(end.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, files.length, true);
+        ev.setUint16(10, files.length, true);
+        ev.setUint32(12, cdSize, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
+
+        return new Blob([...localParts, ...centralParts, end], { type: 'application/zip' });
+    }
+
+    async function downloadAllAsZip() {
+        const btn = document.getElementById('btn-download-zip');
+        btn.disabled = true;
+        btn.textContent = 'Building ZIP...';
+        try {
+            const [voRes, mdRes] = await Promise.all([
+                fetch('/induction/Cathkin_Estates_Operator_Safety_Induction_Voiceover.txt'),
+                fetch('/induction/Cathkin_Estates_Operator_Safety_Induction_Script.md')
+            ]);
+
+            const entries = [
+                {
+                    name: 'Cathkin_Estates_Operator_Safety_Induction_Voiceover.txt',
+                    data: new Uint8Array(await voRes.arrayBuffer())
+                },
+                {
+                    name: 'Cathkin_Estates_Operator_Safety_Induction_Script.md',
+                    data: new Uint8Array(await mdRes.arrayBuffer())
+                }
+            ];
+
+            for (const slide of generatedSlides) {
+                entries.push({
+                    name: `checklist_screenshots/${slide.filename}`,
+                    data: new Uint8Array(await slide.blob.arrayBuffer())
+                });
+            }
+
+            const zipBlob = createZipBlob(entries);
+            const url = URL.createObjectURL(zipBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Cathkin_Estates_Induction_Video_Pack.zip';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            setStatus(`Downloaded Cathkin_Estates_Induction_Video_Pack.zip (${entries.length} files: 2 scripts + ${generatedSlides.length} screenshots).`);
+        } catch (err) {
+            setStatus('Failed to build ZIP: ' + err.message, true);
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '📦 Download Complete Pack (.zip)';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', buildAllSlides);
+</script>
+</body>
+</html>

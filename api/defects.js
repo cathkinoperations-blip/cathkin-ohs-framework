@@ -1,5 +1,6 @@
 import { Pool } from 'pg';
 import { notifyDefectLogged } from './notifications.js';
+import { notifyDefectLogged } from './notifications.js';
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
